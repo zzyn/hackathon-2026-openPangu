@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { api } from "@/lib/api";
 import type { Audit, Plan } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { useModelNames } from "@/components/meta-provider";
 
 type Row = Awaited<ReturnType<typeof api.plans>>["plans"][number];
 interface Detail {
@@ -21,6 +22,7 @@ interface Detail {
 }
 
 export default function HistoryPage() {
+  const model = useModelNames();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [active, setActive] = useState<number | null>(null);
   const [detail, setDetail] = useState<Detail | null>(null);
@@ -89,7 +91,7 @@ export default function HistoryPage() {
                   <span className="text-[11px] text-muted-foreground tabular-nums">#{r.id}</span>
                   <Badge variant={r.mode === "agent" ? "default" : "secondary"} className="px-1.5 py-0 text-[10px]">
                     <Bot />
-                    {r.mode === "agent" ? "openPangu" : "离线"}
+                    {r.mode === "agent" ? model.short : "离线"}
                   </Badge>
                   <span className="ml-auto text-[11px] text-muted-foreground">{r.created_at.slice(5, 16)}</span>
                 </div>

@@ -28,6 +28,7 @@ import { NEED_ICON, SourceChip, WeatherIcon, WeatherInline, money } from "./comm
 import { Answer, AuditBadges, CostPanel, SourcesPanel } from "./panels";
 import { RouteMap } from "./route-map";
 import { DayTimeline } from "./timeline";
+import { useModelNames } from "@/components/meta-provider";
 
 function Stat({ icon, label, value, sub }: { icon: ReactNode; label: string; value: ReactNode; sub?: ReactNode }) {
   return (
@@ -55,6 +56,7 @@ export function ResultView({
   mode: "agent" | "offline" | string;
   planId?: number | null;
 }) {
+  const model = useModelNames();
   const [dayIdx, setDayIdx] = useState(0);
   const [hover, setHover] = useState<string | null>(null);
   const day = plan.days[Math.min(dayIdx, plan.days.length - 1)];
@@ -73,7 +75,7 @@ export function ResultView({
               <div className="mb-1 flex flex-wrap items-center gap-1.5">
                 <Badge variant={mode === "agent" ? "default" : "secondary"}>
                   <Bot />
-                  {mode === "agent" ? "openPangu 编排" : "离线规则编排"}
+                  {mode === "agent" ? `${model.short} 编排` : "离线规则编排"}
                 </Badge>
                 {planId && <Badge variant="outline">已存入 SQLite · #{planId}</Badge>}
                 <Badge variant="outline">{plan.city.country}</Badge>
@@ -161,7 +163,7 @@ export function ResultView({
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-sm">
             <Bot className="size-4 text-primary" />
-            {mode === "agent" ? "openPangu 行程讲解" : "行程说明（模板生成）"}
+            {mode === "agent" ? `${model.short} 行程讲解` : "行程说明（模板生成）"}
           </CardTitle>
           <CardDescription>
             数字<span className="mx-1 underline decoration-success/60 decoration-dotted underline-offset-2">虚线下划</span>

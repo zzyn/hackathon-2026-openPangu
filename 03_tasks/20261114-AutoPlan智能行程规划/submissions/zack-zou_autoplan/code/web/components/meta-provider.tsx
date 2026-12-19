@@ -36,3 +36,12 @@ export function MetaProvider({ children }: { children: React.ReactNode }) {
 }
 
 export const useMeta = () => useContext(MetaContext);
+
+/** 页面上显示的模型名：以后端为准，加载完成前用中性的「大模型」，避免先闪一下错误的名字 */
+export function modelNames(meta: Meta | null): { label: string; short: string } {
+  if (!meta) return { label: "大模型", short: "模型" };
+  const label = meta.modelLabel ?? meta.model;
+  return { label, short: meta.modelShort ?? label.split("-")[0] };
+}
+
+export const useModelNames = () => modelNames(useMeta().meta);

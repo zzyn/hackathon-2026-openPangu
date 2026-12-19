@@ -263,6 +263,9 @@ export interface Meta {
   today: string;
   hasApiKey: boolean;
   model: string;
+  /** 模型全称与简称，由后端告知（openPangu 或 Cloudflare Workers AI）；旧版后端没有这两个字段 */
+  modelLabel?: string;
+  modelShort?: string;
   thinkingDefault: boolean;
   cities: { id: string; name: string; country: string; currency: string; originOnly: boolean }[];
   needs: Record<NeedKey, string>;

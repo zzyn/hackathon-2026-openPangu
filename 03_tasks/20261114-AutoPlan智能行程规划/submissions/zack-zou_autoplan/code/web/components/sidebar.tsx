@@ -74,7 +74,7 @@ export default function Sidebar() {
         <div className="mx-3 mb-3 rounded-lg border border-sidebar-border bg-background/60 p-3 text-xs">
           <div className="mb-1.5 flex items-center gap-1.5 font-medium">
             <Sparkles className="size-3.5 text-primary" />
-            {meta?.model ?? "openPangu-2.0-Flash"}
+            {meta?.modelLabel ?? meta?.model ?? "大模型"}
           </div>
           {error ? (
             <div className="text-destructive">{error}</div>

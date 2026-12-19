@@ -75,6 +75,8 @@ class Handler(SimpleHTTPRequestHandler):
                     "examples": [{"text": c.text, "label": c.label} for c in TEST_CASES],
                     "maxInputLen": MAX_INPUT_LEN, "today": str(today()),
                     "hasApiKey": bool(self.server.config.api_key), "model": self.server.config.model,
+                    # 页面据此显示当前模型；简称取型号前缀，如 openPangu-2.0-Flash → openPangu
+                    "modelLabel": self.server.config.model, "modelShort": self.server.config.model.split("-")[0],
                     "thinkingDefault": self.server.config.thinking,
                     "cities": [{"id": c["id"], "name": c["name"], "country": c["country"], "currency": c["currency"],
                                 "originOnly": bool(c["origin_only"])} for c in repo.cities()],

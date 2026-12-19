@@ -30,6 +30,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tip } from "@/components/ui/tooltip";
 import type { Meta, NeedKey, Party, Pace, Transport, TripRequest } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { modelNames } from "@/components/meta-provider";
 
 export interface FormState {
   city: string;
@@ -352,7 +353,7 @@ export function RequestForm(p: Props) {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm">
               <Sparkles className="size-4 text-primary" />
-              <span className="font-medium">openPangu 智能编排</span>
+              <span className="font-medium">{modelNames(meta).short} 智能编排</span>
               {!meta?.hasApiKey && <Badge variant="warning">未配置 Key</Badge>}
             </div>
             <Switch checked={!p.offline} onCheckedChange={(v) => p.onOffline(!v)} disabled={!meta?.hasApiKey} />

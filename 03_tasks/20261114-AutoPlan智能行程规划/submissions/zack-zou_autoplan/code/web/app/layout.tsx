@@ -8,7 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 export const metadata: Metadata = {
   title: "AutoPlan 智能行程规划",
-  description: "openPangu 驱动：理解需求 → 多站点路线 → 时间窗/天气/交通/住宿 → 可追溯的一天行程",
+  description: "大模型驱动：理解需求 → 多站点路线 → 时间窗/天气/交通/住宿 → 可追溯的一天行程",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

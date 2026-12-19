@@ -3,7 +3,7 @@
 import { Accessibility, BrainCircuit, Database, ShieldCheck, Sparkles } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { useMeta } from "@/components/meta-provider";
+import { useMeta, useModelNames } from "@/components/meta-provider";
 import { AgentTrace, EMPTY_TRACE, type TraceState } from "@/components/planner/agent-trace";
 import { EMPTY_FORM, formFromRequest, RequestForm, type FormKey, type FormState } from "@/components/planner/request-form";
 import { Answer, AuditBadges } from "@/components/planner/panels";
@@ -20,7 +20,7 @@ const FEATURES = [
   },
   {
     icon: BrainCircuit,
-    title: "openPangu 自主编排",
+    title: "大模型自主编排",
     desc: "模型在一轮对话内调用 6 个工具：理解需求 → 查天气/景点/交通/住宿 → 规划 → 讲解，可自行修正参数并重新规划。",
   },
   {
@@ -37,6 +37,7 @@ const FEATURES = [
 
 export default function PlannerPage() {
   const { meta } = useMeta();
+  const model = useModelNames();
   const [text, setText] = useState("");
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [dirty, setDirty] = useState<Set<FormKey>>(new Set());
@@ -229,7 +230,7 @@ export default function PlannerPage() {
             ) : final ? (
               <Card className="gap-3 px-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-sm font-semibold">{final.mode === "agent" ? "openPangu 回答" : "回答（模板生成）"}</div>
+                  <div className="text-sm font-semibold">{final.mode === "agent" ? `${model.short} 回答` : "回答（模板生成）"}</div>
                   <AuditBadges audit={final.audit} />
                 </div>
                 <Answer text={final.answer} audit={final.audit} />
@@ -242,7 +243,7 @@ export default function PlannerPage() {
                 <div className="absolute -top-16 -right-16 size-64 rounded-full bg-sky-400/10 blur-3xl" />
                 <div className="relative max-w-xl">
                   <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border bg-background/70 px-2.5 py-0.5 text-xs text-muted-foreground backdrop-blur">
-                    <Sparkles className="size-3 text-primary" /> openPangu-2.0-Flash · Function Calling
+                    <Sparkles className="size-3 text-primary" /> {model.label} · Function Calling
                   </div>
                   <h2 className="text-xl font-bold tracking-tight md:text-2xl">说一句话，得到一份每个数字都有出处的行程</h2>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
