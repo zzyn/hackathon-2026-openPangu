@@ -52,7 +52,7 @@
 
 | 作品 | 作者 | 简介 |
 |------|------|------|
-| [zack-zou_autoplan](./submissions/zack-zou_autoplan/README.md) | @Zack_Zou | 7 个工具 + 确定性规划器；SQLite 11 张表且每行数据外键指向来源；讲解数字逐一溯源、行程逐站回查数据库；Next.js 前端含时间线与路线地图 |
+| [zack-zou_autoplan](./submissions/zack-zou_autoplan/README.md) | @Zack_Zou | 7 个工具 + 确定性规划器；SQLite 11 张表且每行数据外键指向来源；讲解数字逐一溯源、行程逐站回查数据库；Next.js 前端含时间线与路线地图。[在线体验](https://autoplan.zzyn125.workers.dev)（Cloudflare Workers + D1 + GLM-4.7-Flash） |
 
 ## 📁 目录结构
 

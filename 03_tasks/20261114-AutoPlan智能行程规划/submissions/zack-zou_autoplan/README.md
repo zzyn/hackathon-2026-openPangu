@@ -113,9 +113,21 @@ zack-zou_autoplan/
     ├── cases.py             # 12 条评测用例（6 条基础 + 6 条压力用例）
     ├── tests/               # 29 个离线单元测试（含 mock 模型 SSE）
     ├── pyproject.toml       # uv 项目（Python ≥ 3.12，无第三方依赖）
-    └── web/                 # 前端：Next.js 16 + Tailwind v4 + radix-ui + lucide（pnpm）
+    └── web/                 # 前端：Next.js 16 + Tailwind v4 + radix-ui + lucide（pnpm），Cloudflare 版共用
         ├── app/             # 行程规划 / 规划历史 / 数据与来源
         └── components/      # ui/（shadcn 风格基础组件）、planner/（业务组件）、侧边栏、主题
+cloudflare/                  # Cloudflare Workers 部署版（见「☁️ Cloudflare 部署」）
+├── migrations/              # D1 迁移：表结构 + 种子数据（由 scripts/build_d1_seed.py 从 Python 版生成）
+├── src/
+│   ├── repo.ts              # 查询接口（对应 db.py）：每次请求从 D1 一次读入各表，规划历史读写 D1
+│   ├── request-parser.ts    # 需求解析（对应 request_parser.py）
+│   ├── planner.ts           # 确定性规划器（对应 planner.py）
+│   ├── tools.ts             # 7 个工具、数字溯源、数据库回查（对应 tools.py）
+│   ├── agent.ts             # 编排循环与离线编排（对应 agent.py）
+│   └── index.ts             # Worker 入口：与 server.py 相同的接口、Workers AI 流式 function calling、限流
+├── test/                    # 与 Python 版逐项比对 + 编排循环 / 接口测试（假模型 + 本地 D1）
+├── scripts/                 # build_d1_seed.py、gen_parity_fixtures.py
+└── cloudflare.config.ts     # Worker 名称、D1 / Workers AI / 限流绑定、模型、基准日期
 ```
 
 ## 🚀 运行指南
@@ -151,6 +163,32 @@ uv run python -m unittest discover tests                 # 单元测试
 ```
 
 可选环境变量：`OPENPANGU_MODEL`（默认 `openPangu-2.0-Flash`）、`OPENPANGU_THINKING`（默认 `on`）、`OPENPANGU_API_URL`、`AUTOPLAN_DB`（数据库路径）。
+
+## ☁️ Cloudflare 部署
+
+`cloudflare/` 是部署到 Cloudflare Workers 免费版的版本，在线地址：https://autoplan.zzyn125.workers.dev
+
+- **数据库**：Cloudflare D1（即 SQLite）。表结构、外键（每行数据必须指向来源）与 809 行种子数据由 `scripts/build_d1_seed.py` 直接用 Python 版 `db.py` 建库后导出，两边数据库一致；规划历史写入 D1 的 `plans` 表。规划器是同步算法，每次请求先把种子表一次读入内存（约 800 行，一次 D1 往返）。
+- **模型**：Workers 免费版用不了 openPangu，换成 Workers AI 的 `@cf/zai-org/glm-4.7-flash`（免费版可用、支持 function calling、中文思考），不需要另配 API Key。
+- **逻辑与 Python 版一致**：需求解析、规划器、7 个工具、数字溯源、数据库回查与编排循环逐模块移植，并复刻了 Python 的银行家舍入与 `:g` 数字格式。`test/parity.test.ts` 与 Python 版生成的标准答案逐项比对：88 条需求解析、14 次工具调用、12 条评测用例的完整离线规划（行程、讲解、数字溯源、回查），以及带页面确认字段的规划。
+- **接口与页面不变**：与 `server.py` 相同的 7 个接口，前端直接使用 `code/web/out` 的静态导出；页面上的模型名改由 `/api/meta` 返回（Python 版仍显示 openPangu）。
+- **基准日期**：天气样例只覆盖 2026-11-14 起 30 天，线上固定为 2026-11-14（与 Python 版 `AUTOPLAN_TODAY` 一致）。
+- **额度保护**：每个 IP 每分钟最多 3 次规划。Workers AI 免费额度每天 10,000 Neurons，与同账号下的分诊台、差旅 Agent 共用；AutoPlan 一次规划会带上较长的景点列表并多轮思考，比另外两个应用耗额度得多。额度用完后页面会提示改用「离线规则模式」（不调用模型，不产生费用），次日 UTC 0 点（北京时间 8 点）重置。
+
+```bash
+cd code/web && pnpm install && pnpm build    # 先构建前端
+cd ../../cloudflare
+npm install
+npm test                                     # 31 个测试（与 Python 版逐项比对 + 编排循环 + 本地 D1 接口）
+npm run check                                # 格式、lint、类型检查
+cf deploy                                    # 部署（首次会自动创建名为 autoplan 的 D1 数据库）
+cf d1 list                                   # 查到 autoplan 的 uuid
+cf d1 migrations apply <uuid>                # 建表并导入种子数据
+```
+
+Python 版的种子数据或表结构有改动时，用 `scripts/build_d1_seed.py` 生成新的迁移，并用 `scripts/gen_parity_fixtures.py` 重新生成比对用的标准答案（用法见脚本说明）。
+
+**实测**（2026-12-19，线上部署）：离线规则编排 12 条用例 **12/12** 与 Python 版逐项一致（行程、讲解、数字溯源、工具调用）。GLM 模型编排尚未在线上完成实测——当天测试三个应用时已用完 Workers AI 的每日免费额度。
 
 ## 🧪 测试结果
 
