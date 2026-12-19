@@ -52,12 +52,13 @@ const DISTRICTS = {
 					level: "province",
 					adcode: "110000",
 					center: "116.407387,39.904179",
+					// 与高德实际返回一致：直辖市下面还有一层市级的「北京城区」
 					districts: [
 						{
-							name: "东城区",
-							level: "district",
-							adcode: "110101",
-							center: "116.41,39.93",
+							name: "北京城区",
+							level: "city",
+							adcode: "110100",
+							center: "116.405285,39.904989",
 							districts: [],
 						},
 					],
@@ -89,7 +90,7 @@ describe("行政区划解析", () => {
 			["cn:420100", "武汉", "湖北省"],
 			["cn:422800", "恩施土家族苗族自治州", "湖北省"],
 			["cn:110000", "北京", "北京市"],
-			["cn:810000", "香港特别行政区", "香港特别行政区"],
+			["cn:810000", "香港", "香港特别行政区"],
 		]);
 		expect(origins[0]?.source).toBe("src_amap_district");
 	});
@@ -120,6 +121,21 @@ describe("出发地扩充（本地 D1）", () => {
 		const q = new URL(urls[0] ?? "").searchParams;
 		const params = Object.fromEntries([...q.entries()].filter(([k]) => k !== "sig"));
 		expect(q.get("sig")).toBe(amapSignature(params, CRED.secret));
+	});
+
+	it("刷新时删除本次没有返回的旧条目（如旧版解析留下的「北京城区」）", async () => {
+		await env.DB.prepare(
+			"INSERT INTO origin_cities (id, adcode, name, full_name, province, lat, lng, source, fetched_at)" +
+				" VALUES ('cn:110100', '110100', '北京城区', '北京城区', '北京市', 39.9, 116.4, 'src_amap_district', '2026-11-01T00:00:00.000Z')",
+		).run();
+		const later = Date.now() + 31 * 86_400_000; // 超过一个月，触发刷新
+		expect(await refreshOrigins(env.DB, CRED, fetcher, later)).toBe(4);
+		const stale = await env.DB.prepare(
+			"SELECT COUNT(*) AS n FROM origin_cities WHERE id = 'cn:110100'",
+		).first();
+		expect(stale).toEqual({ n: 0 });
+		const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM origin_cities").first();
+		expect(total).toEqual({ n: 4 });
 	});
 
 	it("全国城市可作为出发地；与数据库城市同名时以数据库为准；复现评测时不扩充", async () => {
@@ -177,7 +193,7 @@ describe("出发地扩充（本地 D1）", () => {
 		expect(origins).toEqual([
 			{ id: "cn:420100", name: "武汉", province: "湖北省" },
 			{ id: "cn:422800", name: "恩施土家族苗族自治州", province: "湖北省" },
-			{ id: "cn:810000", name: "香港特别行政区", province: "香港特别行政区" },
+			{ id: "cn:810000", name: "香港", province: "香港特别行政区" },
 		]);
 	});
 });

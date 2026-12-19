@@ -227,13 +227,17 @@ export function RequestForm(p: Props) {
               className="h-8 w-full cursor-pointer rounded-lg border border-input bg-background px-2 text-[13px] outline-none focus-visible:ring-3 focus-visible:ring-ring/30 dark:bg-input/30"
             >
               <option value="">已在当地</option>
-              {meta?.cities
-                .filter((c) => c.id !== form.city)
-                .map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
+              {(() => {
+                const known = meta?.cities
+                  .filter((c) => c.id !== form.city)
+                  .map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ));
+                // 有扩充的全国城市时，给数据库已有的城市加分组标题，与估算班次的城市区分开
+                return meta?.originCities?.length ? <optgroup label="已收录城际班次">{known}</optgroup> : known;
+              })()}
               {/* 扩充的全国城市按省份分组；这些城市的城际交通为估算班次 */}
               {Object.entries(
                 (meta?.originCities ?? []).reduce<Record<string, { id: string; name: string }[]>>((groups, c) => {

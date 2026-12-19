@@ -37,8 +37,14 @@ export function gcj02ToWgs84(lat: number, lng: number): [number, number] {
 }
 
 /** 简称：去掉末尾的「市」（「延边朝鲜族自治州」「大兴安岭地区」等保留全称）。 */
-export const shortName = (fullName: string) =>
-	fullName.endsWith("市") ? fullName.slice(0, -1) : fullName;
+export function shortName(fullName: string): string {
+	for (const suffix of ["特别行政区", "市"]) {
+		if (fullName.endsWith(suffix)) {
+			return fullName.slice(0, -suffix.length);
+		}
+	}
+	return fullName;
+}
 
 function toOrigin(node: unknown, province: string, fetchedAt: string): OriginCity | undefined {
 	const adcode = prop(node, "adcode");
@@ -76,8 +82,10 @@ export function parseDistricts(body: unknown, fetchedAt: string): Array<OriginCi
 	for (const country of children(body)) {
 		for (const province of children(country)) {
 			const provinceName = String(prop(province, "name") ?? "");
+			// 直辖市（北京市、天津市等）下面还有「北京城区」「重庆郊县」这类市级节点，整体计为一个城市；
+			// 特别行政区没有下级。其余省份逐个列出地级市
 			const cities = children(province).filter((c) => prop(c, "level") === "city");
-			const nodes = cities.length ? cities : [province];
+			const nodes = provinceName.endsWith("市") || !cities.length ? [province] : cities;
 			for (const node of nodes) {
 				const origin = toOrigin(node, provinceName, fetchedAt);
 				if (origin) {
@@ -116,7 +124,8 @@ export async function refreshOrigins(
 	if (prop(body, "status") !== "1") {
 		throw new Error(`高德返回 ${String(prop(body, "infocode"))} ${String(prop(body, "info"))}`);
 	}
-	const origins = parseDistricts(body, new Date(now).toISOString());
+	const fetchedAt = new Date(now).toISOString();
+	const origins = parseDistricts(body, fetchedAt);
 	if (!origins.length) {
 		throw new Error("行政区域查询没有返回城市");
 	}
@@ -130,6 +139,8 @@ export async function refreshOrigins(
 			)
 			.bind(o.id, o.adcode, o.name, o.full_name, o.province, o.lat, o.lng, o.source, o.fetched_at),
 	);
+	// 本次没有返回的旧条目（如行政区划调整、旧版解析留下的「北京城区」）一并删除
+	statements.push(db.prepare("DELETE FROM origin_cities WHERE fetched_at <> ?").bind(fetchedAt));
 	for (let i = 0; i < statements.length; i += 100) {
 		await db.batch(statements.slice(i, i + 100));
 	}
