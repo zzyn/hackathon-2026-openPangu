@@ -33,6 +33,7 @@ import { TOOL_SCHEMAS } from "./tools.ts";
 import { refreshWeather } from "./weather.ts";
 import { loadRoutes, refreshRoutes, routeCities } from "./amap.ts";
 import { refreshOrigins } from "./origins.ts";
+import { refreshOsm } from "./osm.ts";
 import { asString, errorMessage, isoDate, parseIsoDate, prop, todayInChina } from "./util.ts";
 
 const MAX_BODY = 8192;
@@ -68,7 +69,11 @@ async function openRepo(todayOverride?: unknown): Promise<{ repo: Repo; today: n
 	// 复现评测（固定了 today）时不扩充出发地、不估算城际交通，结果与 Python 版一致
 	const reproducible = parseIsoDate(asString(todayOverride) ?? "") !== undefined;
 	return {
-		repo: new Repo(data, { weatherFrom: isoDate(today), extendOrigins: !reproducible }),
+		repo: new Repo(data, {
+			weatherFrom: isoDate(today),
+			extendOrigins: !reproducible,
+			osm: !reproducible,
+		}),
 		today,
 	};
 }
@@ -114,8 +119,17 @@ export default {
 		}
 	},
 
-	/** 定时任务：分批刷新高德路程矩阵（每次最多 40 次调用，缺失或超过一个月的才抓取）。 */
+	/** 定时任务：每月刷新 OSM 设施与全国出发地，分批刷新高德路程矩阵（每次最多 40 次调用，缺失或超过一个月的才抓取）。 */
 	async scheduled(): Promise<void> {
+		// OSM 设施不需要 Key，与高德数据的刷新互不影响
+		try {
+			const osm = await refreshOsm(env.DB, await loadDataset(env.DB));
+			if (Object.keys(osm).length) {
+				console.log(`OSM 设施已刷新：${JSON.stringify(osm)}`);
+			}
+		} catch (error) {
+			console.warn(`OSM 设施刷新失败：${errorMessage(error)}`);
+		}
 		if (!env.AMAP_KEY || !env.AMAP_SECRET) {
 			console.warn("未配置 AMAP_KEY / AMAP_SECRET，跳过高德数据刷新");
 			return;

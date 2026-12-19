@@ -117,7 +117,7 @@ zack-zou_autoplan/
         ├── app/             # 行程规划 / 规划历史 / 数据与来源
         └── components/      # ui/（shadcn 风格基础组件）、planner/（业务组件）、侧边栏、主题
 cloudflare/                  # Cloudflare Workers 部署版（见「☁️ Cloudflare 部署」）
-├── migrations/              # D1 迁移：0001 表结构 + 种子数据（scripts/build_d1_seed.py 生成）、0002 实时天气、0003 路程矩阵、0004 全国出发地、0005 广州目的地（scripts/build_guangzhou_migration.py 生成）
+├── migrations/              # D1 迁移：0001 表结构 + 种子数据（scripts/build_d1_seed.py 生成）、0002 实时天气、0003 路程矩阵、0004 全国出发地、0005 广州目的地（scripts/build_guangzhou_migration.py 生成）、0006 OSM 设施
 ├── src/
 │   ├── repo.ts              # 查询接口（对应 db.py）：每次请求从 D1 一次读入各表，规划历史读写 D1
 │   ├── request-parser.ts    # 需求解析（对应 request_parser.py）
@@ -127,6 +127,7 @@ cloudflare/                  # Cloudflare Workers 部署版（见「☁️ Cloud
 │   ├── weather.ts           # Open-Meteo 实时天气：按需抓取、换算并缓存到 D1（仅 Cloudflare 版）
 │   ├── amap.ts              # 高德路径规划：签名、坐标转换、定时分批刷新路程矩阵（仅 Cloudflare 版）
 │   ├── origins.ts           # 出发地扩充：高德行政区划、城际估算班次（仅 Cloudflare 版）
+│   ├── osm.ts               # OSM 周边 AED / 无障碍厕所：Overpass 每月刷新、最近设施（仅 Cloudflare 版，东京）
 │   └── index.ts             # Worker 入口：与 server.py 相同的接口、Workers AI 流式 function calling、限流
 ├── test/                    # 与 Python 版逐项比对 + 编排循环 / 接口测试（假模型 + 本地 D1）
 ├── scripts/                 # build_d1_seed.py、gen_parity_fixtures.py
@@ -180,17 +181,18 @@ uv run python -m unittest discover tests                 # 单元测试
 - **高德路径规划（仅 Cloudflare 版，北京 / 杭州 / 上海 / 广州）**：定时任务（每 15 分钟）分批调用高德「距离测量」接口，为每个城市的景点、餐厅、酒店、车站与市中心建立驾车 / 步行的真实距离与耗时矩阵（约 3900 条），存入 D1，每月刷新；每次最多 40 次调用、相邻调用间隔 350 毫秒（高德个人开发者并发上限为每秒 3 次），全部建完约 150 次调用，远低于每月 15 万次的配额。规划时按城市读入矩阵：打车按真实驾车距离套用官方运价计费，步行用真实步行耗时（行动不便者按步速放宽），地铁仍按距离估算但改用真实驾车距离；公式中注明「高德驾车 / 步行路程」，来源为 `src_amap_route`。Key 与数字签名私钥存放在 Worker Secret（`AMAP_KEY` / `AMAP_SECRET`），数据库坐标（WGS-84）在请求前换算为 GCJ-02。东京及矩阵中没有的路段回退到原来的估算。
 - **全国出发地（仅 Cloudflare 版）**：定时任务每月调用一次高德「行政区域查询」，把全国地级行政区（约 370 个）存入 D1 的 `origin_cities`，页面的出发地下拉框按省份分组列出，「从武汉去杭州」这类说法也能识别出发地。数据库没有收录班次的线路，按两地直线距离估算高铁（1200 km 以内）或航班的时长并假设每小时一班，行程中标注「估算班次」；**票价不估算**（公式写明「票价未收录，请以 12306 / 航司为准」，不计入费用合计），估算规则登记为来源 `src_estimate_intercity`。
 - **广州目的地（仅 Cloudflare 版，半自动收录）**：`scripts/fetch_city_draft.py` 用高德「关键字搜索 / 周边搜索」生成草稿（坐标、地址、营业时间原文、餐厅人均），人工逐项核对官方渠道后写入 `scripts/build_guangzhou_migration.py`，生成迁移 0005；核对记录见 `cloudflare/drafts/guangzhou-review.md`。共 13 个景点（门票、开放时间、闭馆日来自官方或标明第三方，有冲突时取保守值；石室圣心大教堂开放规则不稳定，暂不上线）、14 家真实餐厅（高德，营业时间按多时段取最晚开门与最早打烊，人均标注「高德参考」）、3 家虚构样例酒店；出租车与地铁按广州官方运价。无障碍 / AED / 排队等字段没有核对，行程中写「无记录」。
+- **OSM 周边 AED 与无障碍厕所（仅 Cloudflare 版，东京）**：定时任务每月调用一次 OpenStreetMap Overpass API（无需 Key，主实例繁忙时换备用实例），取东京景点与餐厅 500 m 内的 AED（`emergency=defibrillator`）与无障碍厕所（`amenity=toilets` + `wheelchair`，或 `toilets:wheelchair`），存入 D1 的 `osm_facilities`。行程中每一站显示最近的 AED / 无障碍厕所及距离；勾选了对应需求时，需求标注里写明「OSM：约 N m 处有…」。OSM 是社区数据，没有记录不代表没有，所以只作为补充，不改变景点筛选和「是否满足需求」的判断；数据按 ODbL 授权，来源 `src_osm` 注明 © OpenStreetMap contributors。国内城市 OSM 记录过少（北京 20 km 内约 5 台 AED），暂不接入；复现评测（固定 today）时不附加。
 - **额度保护**：每个 IP 每分钟最多 3 次规划。Workers AI 免费额度每天 10,000 Neurons，与同账号下的分诊台、差旅 Agent 共用；AutoPlan 一次规划会带上较长的景点列表并多轮思考，比另外两个应用耗额度得多。额度用完后页面会提示改用「离线规则模式」（不调用模型，不产生费用），次日 UTC 0 点（北京时间 8 点）重置。
 
 ```bash
 cd code/web && pnpm install && pnpm build    # 先构建前端
 cd ../../cloudflare
 npm install
-npm test                                     # 59 个测试（与 Python 版逐项比对 + 编排循环 + 本地 D1 接口 + 实时天气 + 高德路径规划 + 出发地扩充 + 广州目的地）
+npm test                                     # 64 个测试（与 Python 版逐项比对 + 编排循环 + 本地 D1 接口 + 实时天气 + 高德路径规划 + 出发地扩充 + 广州目的地 + OSM 设施）
 npm run check                                # 格式、lint、类型检查
 cf deploy                                    # 部署（首次会自动创建名为 autoplan 的 D1 数据库）
 cf d1 list                                   # 查到 autoplan 的 uuid
-cf d1 migrations apply <uuid>                # 建表并导入种子数据；之后新增的迁移（0002–0005）需先于新代码执行
+cf d1 migrations apply <uuid>                # 建表并导入种子数据；之后新增的迁移（0002–0006）需先于新代码执行
 cf workers secrets update AMAP_KEY --worker autoplan --type secret_text --text "$AMAP_KEY"      # 高德 Key（值从环境变量读入，不写进命令历史）
 cf workers secrets update AMAP_SECRET --worker autoplan --type secret_text --text "$AMAP_SECRET" # 数字签名私钥
 ```

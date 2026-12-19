@@ -9,6 +9,8 @@ import { routeKey } from "./amap.ts";
 import type { RouteLeg, RouteMode, RouteTable } from "./amap.ts";
 import { estimateRoute } from "./origins.ts";
 import type { OriginCity } from "./origins.ts";
+import { nearestFacilities } from "./osm.ts";
+import type { Nearby, OsmFacility } from "./osm.ts";
 import { compareText } from "./util.ts";
 
 // ---------------------------------------------------------------- 表行（与 schema.sql 一一对应）
@@ -175,6 +177,8 @@ export type Dataset = {
 	intercity_departures: Array<DepartureRow>;
 	/** 全国地级行政区（可选出发地，高德行政区域查询，仅 Cloudflare 版） */
 	origin_cities?: Array<OriginCity>;
+	/** 景点与餐厅周边的 AED / 无障碍厕所（OpenStreetMap，仅 Cloudflare 版） */
+	osm_facilities?: Array<OsmFacility>;
 };
 
 export const SEED_TABLES = [
@@ -295,10 +299,11 @@ export class Repo {
 	/**
 	 * @param options.weatherFrom 只把该日期及以后的天气计入可用范围（线上为今天：数据库里还保留着过去日期的样例行）
 	 * @param options.extendOrigins 允许全国城市作为出发地，并为未收录班次的线路估算城际交通（复现评测时关闭）
+	 * @param options.osm 为每一站附上 OSM 周边设施（复现评测时关闭）
 	 */
 	constructor(
 		readonly data: Dataset,
-		private readonly options: { weatherFrom?: string; extendOrigins?: boolean } = {},
+		private readonly options: { weatherFrom?: string; extendOrigins?: boolean; osm?: boolean } = {},
 	) {
 		this.citiesByRow = data.cities.map(decodeCity);
 		this.citiesSorted = this.citiesByRow.toSorted(
@@ -325,6 +330,17 @@ export class Repo {
 				list.toSorted((a, b) => b.rating - a.rating || compareText(a.id, b.id)),
 			);
 		}
+	}
+
+	// ---------------------------------------------------------------- OSM 周边设施（仅 Cloudflare 版）
+
+	/** 某地点 500 m 内最近的 AED 与无障碍厕所；未开启、城市没有数据或半径内没有记录时返回 undefined。 */
+	nearby(cityId: string, at: { lat: number; lng: number }): Nearby | undefined {
+		if (!this.options.osm) {
+			return undefined;
+		}
+		const list = (this.data.osm_facilities ?? []).filter((f) => f.city_id === cityId);
+		return list.length ? nearestFacilities(list, at) : undefined;
 	}
 
 	// ---------------------------------------------------------------- 路程矩阵（高德，仅 Cloudflare 版）
@@ -494,7 +510,9 @@ function isPeriod(p: string): p is "morning" | "midday" | "afternoon" {
 /** 一次往返读出全部种子表（D1 batch），每次请求调用一次。 */
 export async function loadDataset(db: D1Database): Promise<Dataset> {
 	const results = await db.batch(
-		[...SEED_TABLES, "origin_cities"].map((t) => db.prepare(`SELECT * FROM ${t} ORDER BY rowid`)),
+		[...SEED_TABLES, "origin_cities", "osm_facilities"].map((t) =>
+			db.prepare(`SELECT * FROM ${t} ORDER BY rowid`),
+		),
 	);
 	const rows = (i: number) => results[i]?.results ?? [];
 	return {
@@ -512,6 +530,7 @@ export async function loadDataset(db: D1Database): Promise<Dataset> {
 		intercity_routes: rows(8).filter(isRow<RouteRow>),
 		intercity_departures: rows(9).filter(isRow<DepartureRow>),
 		origin_cities: rows(10).filter(isRow<OriginCity>),
+		osm_facilities: rows(11).filter(isRow<OsmFacility>),
 	};
 }
 

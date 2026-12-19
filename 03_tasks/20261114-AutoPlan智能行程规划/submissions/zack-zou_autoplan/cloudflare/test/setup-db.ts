@@ -5,6 +5,7 @@ import liveWeather from "../migrations/0002_live_weather.sql?raw";
 import amapRoutes from "../migrations/0003_amap_routes.sql?raw";
 import originCities from "../migrations/0004_origin_cities.sql?raw";
 import guangzhou from "../migrations/0005_guangzhou_destination.sql?raw";
+import osmFacilities from "../migrations/0006_osm_facilities.sql?raw";
 
 let applied = false;
 
@@ -12,7 +13,14 @@ export async function applyMigrations(): Promise<void> {
 	if (applied) {
 		return;
 	}
-	for (const migration of [schemaAndSeed, liveWeather, amapRoutes, originCities, guangzhou]) {
+	for (const migration of [
+		schemaAndSeed,
+		liveWeather,
+		amapRoutes,
+		originCities,
+		guangzhou,
+		osmFacilities,
+	]) {
 		const statements = migration
 			.split(/;\s*\n/)
 			.map((s) => s.replaceAll(/^--.*$/gm, "").trim())

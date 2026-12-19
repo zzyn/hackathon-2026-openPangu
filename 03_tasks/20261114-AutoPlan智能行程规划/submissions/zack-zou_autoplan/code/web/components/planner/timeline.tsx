@@ -5,9 +5,35 @@ import { Armchair, CheckCircle2, Clock, Hourglass, Plane, Sparkles, Ticket, Trai
 
 import { Badge } from "@/components/ui/badge";
 import { Tip } from "@/components/ui/tooltip";
-import type { DayPlan, DepartItem, IntercityItem, MealItem, NeedFlag, PlanItem, StopItem, TravelItem } from "@/lib/types";
+import type { DayPlan, DepartItem, IntercityItem, MealItem, Nearby, NeedFlag, PlanItem, StopItem, TravelItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { FACILITIES, IntensityDots, MODE_META, NEED_ICON, SourceChip, money } from "./common";
+
+const NEARBY_LABEL = { aed: "AED", accessible_toilet: "无障碍厕所" } as const;
+
+/** OSM 周边设施：最近的 AED / 无障碍厕所及距离（社区数据，没有记录不代表没有） */
+function NearbyChips({ nearby }: { nearby?: Nearby }) {
+  if (!nearby) return null;
+  const kinds = (["aed", "accessible_toilet"] as const).filter((k) => nearby[k]);
+  return (
+    <span className="flex flex-wrap items-center gap-1">
+      <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
+        附近 <SourceChip id="src_osm" />
+      </span>
+      {kinds.map((k) => {
+        const f = nearby[k]!;
+        return (
+          <Tip key={k} content={`OpenStreetMap：约 ${f.distance_m} m 处有${NEARBY_LABEL[k]}${f.name ? `（${f.name}）` : ""}。社区数据，出行前请向场馆确认`}>
+            <span className="inline-flex cursor-help items-center gap-1 rounded-md bg-sky-50 px-1.5 py-0.5 text-[11px] text-sky-700 dark:bg-sky-500/15 dark:text-sky-300 [&_svg]:size-3">
+              {NEED_ICON[k]}
+              {NEARBY_LABEL[k]} {f.distance_m} m
+            </span>
+          </Tip>
+        );
+      })}
+    </span>
+  );
+}
 
 function NeedFlags({ flags }: { flags: NeedFlag[] }) {
   if (!flags.length) return null;
@@ -182,6 +208,7 @@ function StopCard({ x, index, active, onHover }: { x: StopItem; index: number; a
               </span>
             </Tip>
           ))}
+          <NearbyChips nearby={x.nearby} />
           {x.why.length > 0 && (
             <span className="ml-auto flex flex-wrap gap-1">
               {x.why.map((w) => (
@@ -229,6 +256,7 @@ function MealRow({ x }: { x: MealItem }) {
           <span className="text-xs text-muted-foreground">{x.formula}</span>
         )}
         {x.source && <SourceChip id={x.source} />}
+        <NearbyChips nearby={x.nearby} />
         <div className="ml-auto">
           <NeedFlags flags={x.need_flags} />
         </div>

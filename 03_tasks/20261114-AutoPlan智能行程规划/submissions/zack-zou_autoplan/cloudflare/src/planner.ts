@@ -8,6 +8,8 @@
  */
 import { ROUTE_SOURCE, centerKey } from "./amap.ts";
 import { ESTIMATE_SOURCE } from "./origins.ts";
+import { OSM_SOURCE } from "./osm.ts";
+import type { Nearby } from "./osm.ts";
 import type { RouteLeg, RouteMode } from "./amap.ts";
 import type {
 	City,
@@ -163,6 +165,8 @@ export type StopItem = {
 		note: string;
 	};
 	need_flags: Array<NeedFlag>;
+	/** OSM 周边 500 m 内最近的 AED / 无障碍厕所（仅 Cloudflare 版，有记录时才出现） */
+	nearby?: Nearby;
 	why: Array<string>;
 	warnings: Array<string>;
 	sources: { hours: string; ticket: string; queue: string; walking: string; access: string };
@@ -183,6 +187,8 @@ export type MealItem = {
 	currency: string;
 	formula: string;
 	need_flags: Array<NeedFlag>;
+	/** OSM 周边 500 m 内最近的 AED / 无障碍厕所（仅 Cloudflare 版，有记录时才出现） */
+	nearby?: Nearby;
 	warnings: Array<string>;
 	source?: string;
 };
@@ -488,6 +494,32 @@ export class Planner {
 			}
 		}
 		return flags;
+	}
+
+	/**
+	 * OSM 周边设施：为 AED / 无障碍厕所需求补充「附近约 N m 有」的说明。
+	 * 只补充证据，不改变 ok（OSM 记录的是周边设施，不等于场馆自身有）。
+	 */
+	private withNearby(
+		at: { lat: number; lng: number },
+		flags: Array<NeedFlag>,
+	): { nearby?: Nearby; flags: Array<NeedFlag> } {
+		const nearby = this.repo.nearby(this.city.id, at);
+		if (!nearby) {
+			return { flags };
+		}
+		this.sources.add(OSM_SOURCE);
+		return {
+			nearby,
+			flags: flags.map((f) => {
+				const hit = f.need === "aed" || f.need === "accessible_toilet" ? nearby[f.need] : undefined;
+				if (!hit) {
+					return f;
+				}
+				const where = hit.name ? `（${hit.name}）` : "";
+				return { ...f, detail: `OSM：约 ${hit.distance_m} m 处有${f.label}${where}` };
+			}),
+		};
 	}
 
 	hardReasons(poi: Poi, date: number, strictSoft: boolean): Array<string> {
@@ -837,9 +869,11 @@ export class Planner {
 				warnings.push(`用户指定保留，但${reasons.join("、")}`);
 			}
 		}
-		const flags = this.needFlags(poi);
+		const { nearby, flags } = this.withNearby(poi, this.needFlags(poi));
 		warnings.push(
-			...flags.filter((f) => !f.ok && f.need !== "mobility").map((f) => `⚠ 此站无${f.label}记录`),
+			...flags
+				.filter((f) => !f.ok && f.need !== "mobility")
+				.map((f) => `⚠ 此站无${f.label}记录${f.detail ? `，${f.detail}` : ""}`),
 		);
 		if (flags.some((f) => f.need === "mobility" && !f.ok)) {
 			warnings.push("⚠ 步行强度高，建议借用轮椅或缩短游览");
@@ -890,6 +924,7 @@ export class Planner {
 				note: poi.access_note,
 			},
 			need_flags: flags,
+			...(nearby ? { nearby } : null),
 			why,
 			warnings,
 			sources: {
@@ -967,7 +1002,7 @@ export class Planner {
 			});
 		}
 		const g = groupSize(this.req);
-		const flags = this.needFlags(chosen);
+		const { nearby, flags } = this.withNearby(chosen, this.needFlags(chosen));
 		this.sources.add(chosen.source);
 		const isLocal = local.some((c) => chosen.cuisine.includes(c));
 		if (wantLocal && !isLocal) {
@@ -993,7 +1028,10 @@ export class Planner {
 				this.repo.sources([chosen.source])[0]?.kind === "api" ? "（高德参考）" : "（样例）"
 			}× ${g} 人`,
 			need_flags: flags,
-			warnings: flags.filter((f) => !f.ok).map((f) => `⚠ 餐厅无${f.label}记录`),
+			...(nearby ? { nearby } : null),
+			warnings: flags
+				.filter((f) => !f.ok)
+				.map((f) => `⚠ 餐厅无${f.label}记录${f.detail ? `，${f.detail}` : ""}`),
 			source: chosen.source,
 		});
 		return [s + MEAL_MIN, place];

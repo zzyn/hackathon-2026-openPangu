@@ -213,12 +213,27 @@ export function RequestForm(p: Props) {
 
         <div className="grid grid-cols-2 gap-3">
           <Field label="目的地" dirty={dirty.has("city")}>
-            <Segmented
-              size="sm"
+            {/* 目的地会逐步增加，分段按钮放不下，改为按国家分组的下拉框 */}
+            <select
               value={form.city}
-              options={dest.map((c) => ({ value: c.id, label: c.name }))}
-              onChange={(v) => p.onField("city", v)}
-            />
+              onChange={(e) => p.onField("city", e.target.value)}
+              className="h-8 w-full cursor-pointer rounded-lg border border-input bg-background px-2 text-[13px] outline-none focus-visible:ring-3 focus-visible:ring-ring/30 dark:bg-input/30"
+            >
+              {Object.entries(
+                dest.reduce<Record<string, typeof dest>>((groups, c) => {
+                  (groups[c.country] ??= []).push(c);
+                  return groups;
+                }, {}),
+              ).map(([country, list]) => (
+                <optgroup key={country} label={country}>
+                  {list.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
           </Field>
           <Field label="出发地（异地出行）" dirty={dirty.has("origin")}>
             <select

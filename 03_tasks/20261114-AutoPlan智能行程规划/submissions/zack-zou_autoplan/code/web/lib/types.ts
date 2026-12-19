@@ -53,6 +53,15 @@ export interface NeedFlag {
   detail?: string;
 }
 
+/** OSM 周边 500 m 内最近的设施（Cloudflare 版，仅东京等已接入城市，有记录时才出现） */
+export interface NearbyFacility {
+  name: string;
+  distance_m: number;
+  lat: number;
+  lng: number;
+}
+export type Nearby = Partial<Record<"aed" | "accessible_toilet", NearbyFacility>> & { radius_m: number };
+
 export interface Weather {
   city_id: string;
   date: string;
@@ -104,6 +113,7 @@ export interface StopItem {
     note: string;
   };
   need_flags: NeedFlag[];
+  nearby?: Nearby;
   why: string[];
   warnings: string[];
   sources: Record<"hours" | "ticket" | "queue" | "walking" | "access", string>;
@@ -124,6 +134,7 @@ export interface MealItem {
   currency: string;
   formula: string;
   need_flags: NeedFlag[];
+  nearby?: Nearby;
   warnings: string[];
   source?: string;
 }
