@@ -38,7 +38,13 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/api/meta":
-            self._send_json(200, metadata() | {"thinkingDefault": self.server.config.thinking})
+            config = self.server.config
+            self._send_json(200, metadata() | {
+                "thinkingDefault": config.thinking,
+                # 页面据此显示当前模型；简称取型号前缀，如 openPangu-2.0-Flash → openPangu
+                "modelLabel": config.model,
+                "modelShort": config.model.split("-")[0],
+            })
         else:
             super().do_GET()
 

@@ -29,8 +29,9 @@
   }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 16px 48px; }
   header { text-align: center; margin-bottom: 28px; }
-  h1 {
-    margin: 0 0 8px; font-size: 32px;
+  h1 { margin: 0 0 8px; font-size: 32px; }
+  /* 渐变只加在文字上：emoji 放进渐变裁剪区域会被染成一个色块 */
+  .h1-text {
     background: linear-gradient(90deg, #a78bfa, #818cf8);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
@@ -54,9 +55,14 @@
     background: linear-gradient(90deg, var(--accent-2), #6366f1);
   }
   #submit-btn:disabled { opacity: .6; cursor: wait; }
-  .input-meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .input-meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px 14px; margin-top: 10px; font-size: 13px; color: var(--muted);
+  }
+  .samples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  .samples-label { white-space: nowrap; }
   .samples button {
-    margin-right: 8px; padding: 2px 10px; font-size: 12px; cursor: pointer;
+    flex: none; padding: 2px 10px; font-size: 12px; cursor: pointer; white-space: nowrap;
     color: var(--muted); background: transparent; border: 1px solid #475569; border-radius: 999px;
   }
   .samples button:hover { color: var(--text); border-color: var(--accent); }
@@ -82,21 +88,22 @@
   .queues { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 20px; }
   .queue {
     background: var(--panel); border: 1px solid var(--panel-border); border-radius: 16px;
-    padding: 18px 14px; min-height: 240px; transition: border-color .3s, box-shadow .3s;
+    padding: 16px 14px; min-width: 0; transition: border-color .3s, box-shadow .3s;
   }
   .queue.active { border-color: var(--accent-2); box-shadow: 0 0 18px #3b82f644; }
   .queue-head {
     display: flex; align-items: center; gap: 10px;
-    padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--panel-border);
+    padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--panel-border);
   }
   .queue-icon { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; font-size: 18px; }
   .queue-name { font-weight: 600; flex: 1; }
   .queue-count { font-size: 12px; color: var(--muted); }
-  .queue-empty { text-align: center; color: #64748b; padding-top: 40px; font-size: 14px; }
+  /* 空队列只占一行，有工单后自然撑高 */
+  .queue-empty { text-align: center; color: #64748b; padding: 6px 0 2px; font-size: 13px; }
   .ticket {
     background: var(--inset); border-left: 3px solid var(--accent); border-radius: 8px;
     padding: 10px 12px; margin-bottom: 10px; font-size: 14px; line-height: 1.45;
-    animation: drop .35s ease-out;
+    overflow-wrap: anywhere; animation: drop .35s ease-out;
   }
   .ticket-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; color: var(--muted); }
   @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
@@ -112,7 +119,7 @@
 
   .think-toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; user-select: none; }
   .think-toggle input { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
-  .input-meta-right { display: flex; align-items: center; gap: 14px; }
+  .input-meta-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
 
   .thinking { margin-top: 16px; background: var(--inset); border: 1px solid #312e81; border-radius: 10px; }
   .thinking summary {
@@ -147,18 +154,28 @@
     .result-cell.reason { grid-column: span 2; }
   }
   @media (max-width: 520px) {
+    .wrap { padding: 20px 12px 36px; }
+    h1 { font-size: 26px; }
+    .panel { padding: 18px 16px; }
     .input-row { flex-direction: column; }
     #submit-btn { padding: 12px; }
-    .queues { grid-template-columns: 1fr; }
-    .queue { min-height: 0; }
+    /* 示例按钮在一行内横向滑动，不撑宽页面 */
+    .samples { flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .samples::-webkit-scrollbar { display: none; }
+    .result-cell { padding: 14px 10px; }
+    .result-cell .value { font-size: 22px; }
+    .queues { gap: 10px; }
+    .queue { padding: 12px 10px; }
+    .queue-icon { width: 28px; height: 28px; font-size: 15px; }
+    .queue-head { gap: 8px; padding-bottom: 10px; margin-bottom: 10px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>🎫 工单智能分诊台</h1>
-    <p>输入自然语言描述 → openPangu-2.0-Flash 自动判断部门 / 紧急度 / 判断依据</p>
+    <h1><span aria-hidden="true">🎫</span> <span class="h1-text">工单智能分诊台</span></h1>
+    <p>输入自然语言描述 → <span id="model-label">大模型</span>自动判断部门 / 紧急度 / 判断依据</p>
   </header>
 
   <section class="panel">
@@ -167,9 +184,13 @@
       <button id="submit-btn" type="submit">🔍 智能分诊</button>
     </form>
     <div class="input-meta">
-      <div class="samples">试试：
+      <!-- 每个部门一条示例，点几下就能看到工单分到 5 个队列 -->
+      <div class="samples"><span class="samples-label">试试：</span>
         <button type="button">我的电脑开不了机，下午要交报告</button>
         <button type="button">想咨询年假怎么申请</button>
+        <button type="button">上个月的差旅报销还没到账</button>
+        <button type="button">工位的椅子坏了，方便时换一把</button>
+        <button type="button">公司附近有什么好吃的</button>
       </div>
       <div class="input-meta-right">
         <label class="think-toggle" title="开启后模型先推理再作答，可实时查看思考过程，单次约 7~20 秒；关闭约 1~2 秒">
@@ -219,6 +240,7 @@
   const DEFAULT_STYLE = { icon: "📁", tint: "#64748b33" };
   let DEPTS = Object.keys(DEPT_STYLE);
   let MAX_LEN = 50;
+  let MODEL_SHORT = "模型";
 
   const $ = (id) => document.getElementById(id);
   const input = $("ticket-input");
@@ -305,7 +327,7 @@
       const secs = Math.floor((Date.now() - start) / 1000);
       $("r-dept").textContent = "…";
       $("r-urgency").textContent = "…";
-      $("r-reason").textContent = "openPangu 思考中… " + secs + "s";
+      $("r-reason").textContent = MODEL_SHORT + " 思考中… " + secs + "s";
     };
     tick();
     loadingTimer = setInterval(tick, 1000);
@@ -458,6 +480,8 @@
   document.querySelectorAll(".samples button").forEach((b) =>
     b.addEventListener("click", () => { input.value = b.textContent; updateCounter(); input.focus(); }));
   $("clear-btn").addEventListener("click", () => {
+    if (!tickets.length) return;
+    if (!confirm("确定清空全部 " + tickets.length + " 条分诊记录？清空后无法恢复。")) return;
     tickets = [];
     saveTickets();
     renderQueues();
@@ -473,6 +497,11 @@
       MAX_LEN = meta.maxInputLen;
       input.maxLength = MAX_LEN;
       if (loadThinkingPref() === null) thinkingToggle.checked = !!meta.thinkingDefault;
+      // 模型名由后端告知（openPangu 或 Cloudflare Workers AI），页面不写死，避免加载时先闪一下错误的名字
+      if (meta.modelLabel) {
+        $("model-label").textContent = meta.modelLabel + " ";
+        MODEL_SHORT = meta.modelShort || meta.modelLabel;
+      }
     } catch (e) {
       // 拿不到元数据时沿用内置默认值，页面仍可使用
       console.warn("加载 /api/meta 失败，使用默认部门列表", e);
