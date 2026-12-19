@@ -92,12 +92,13 @@ const KIND_LABEL: Record<Source["kind"], { label: string; variant: "success" | "
   official: { label: "官方公开信息", variant: "success", desc: "开放时间、闭馆日、票价、运价等，依据官网/主管部门公开信息整理" },
   sample: { label: "演示样例", variant: "warning", desc: "排队、无障碍标注、天气、酒店、餐厅等，为演示整理的样例，非实时数据" },
   constant: { label: "模型常量", variant: "brand", desc: "车速、步速、绕行系数等写在 planner.py 中的常量" },
+  api: { label: "实时接口", variant: "success", desc: "按需从外部接口获取并缓存的实时数据（如 Open-Meteo 天气预报），每行记录抓取时间" },
 };
 
 export function SourcesPanel({ ids }: { ids: string[] }) {
   const { sources } = useMeta();
   const list = ids.map((id) => sources[id]).filter(Boolean);
-  const groups = (["official", "sample", "constant"] as const).map((k) => [k, list.filter((s) => s.kind === k)] as const);
+  const groups = (["official", "api", "sample", "constant"] as const).map((k) => [k, list.filter((s) => s.kind === k)] as const);
   return (
     <div className="space-y-4">
       <p className="text-xs leading-relaxed text-muted-foreground">

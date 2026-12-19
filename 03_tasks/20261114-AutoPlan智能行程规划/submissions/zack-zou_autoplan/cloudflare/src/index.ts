@@ -3,7 +3,7 @@
  *
  *   GET  /api/meta              示例、城市、模型配置、基准日期
  *   POST /api/parse             {"text"} → 规则解析结果（前端用来预填表单）
- *   POST /api/plan/stream       {"text", "overrides"?, "offline"?, "thinking"?} → SSE 推送规划过程
+ *   POST /api/plan/stream       {"text", "overrides"?, "offline"?, "thinking"?, "today"?} → SSE 推送规划过程
  *   GET  /api/plans             规划历史（D1 plans 表）
  *   GET  /api/plans/<id>        某次规划的完整结果
  *   GET  /api/db/stats          各表行数
@@ -30,6 +30,7 @@ import {
 	requestToDict,
 } from "./request-parser.ts";
 import { TOOL_SCHEMAS } from "./tools.ts";
+import { refreshWeather } from "./weather.ts";
 import { asString, errorMessage, isoDate, parseIsoDate, prop, todayInChina } from "./util.ts";
 
 const MAX_BODY = 8192;
@@ -53,9 +54,16 @@ const OVERRIDE_KEYS = new Set([
 /** 每日免费额度用完（Workers AI 错误码 4006）时重试无意义，直接提示。 */
 const QUOTA_PATTERN = /4006|neurons|daily free allocation/i;
 
-/** 基准日期：天气样例覆盖 2026-11-14 起 30 天，部署时固定为 TODAY（与 Python 版 AUTOPLAN_TODAY 一致）。 */
-function today(): number {
-	return parseIsoDate(env.TODAY) ?? todayInChina();
+/**
+ * 读取数据库并保证实时天气足够新，返回 Repo。
+ * 基准日期默认为北京时间的今天；请求可传 today（YYYY-MM-DD）固定日期，用于复现评测
+ * （例如 2026-11-14 时使用数据库中的天气样例，结果与 Python 版一致）。
+ */
+async function openRepo(todayOverride?: unknown): Promise<{ repo: Repo; today: number }> {
+	const realToday = todayInChina();
+	const today = parseIsoDate(asString(todayOverride) ?? "") ?? realToday;
+	const data = await refreshWeather(env.DB, await loadDataset(env.DB), isoDate(realToday));
+	return { repo: new Repo(data, { weatherFrom: isoDate(today) }), today };
 }
 
 export default {
@@ -85,11 +93,11 @@ export default {
 async function handleGet(path: string, url: URL): Promise<Response> {
 	const db = env.DB;
 	if (path === "/api/meta") {
-		const repo = new Repo(await loadDataset(db));
+		const { repo, today } = await openRepo();
 		return json(200, {
 			examples: EXAMPLES,
 			maxInputLen: MAX_INPUT_LEN,
-			today: isoDate(today()),
+			today: isoDate(today),
 			hasApiKey: true,
 			model: env.MODEL_LABEL,
 			modelLabel: env.MODEL_LABEL,
@@ -160,10 +168,10 @@ async function handlePost(path: string, request: Request): Promise<Response> {
 		}
 	}
 	const body = await readBody(request);
-	const repo = new Repo(await loadDataset(env.DB));
+	const { repo, today } = await openRepo(prop(body, "today"));
 	if (path === "/api/parse") {
 		const text = validateInput(prop(body, "text"));
-		return json(200, { request: requestToDict(parseRequest(text, today(), repo)) });
+		return json(200, { request: requestToDict(parseRequest(text, today, repo)) });
 	}
 
 	const rawOverrides = prop(body, "overrides");
@@ -175,7 +183,7 @@ async function handlePost(path: string, request: Request): Promise<Response> {
 	const text = asString(prop(body, "text")) ?? "";
 	const options = {
 		repo,
-		today: today(),
+		today,
 		uiOverrides,
 		save: (record: Parameters<typeof savePlan>[1]) => savePlan(env.DB, record),
 	};

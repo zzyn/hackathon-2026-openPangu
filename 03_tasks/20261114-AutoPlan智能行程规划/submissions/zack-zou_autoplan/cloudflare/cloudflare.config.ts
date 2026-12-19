@@ -25,8 +25,6 @@ export default defineConfig({
 			MODEL: bindings.text("@cf/zai-org/glm-4.7-flash"),
 			MODEL_LABEL: bindings.text("GLM-4.7-Flash（Cloudflare Workers AI）"),
 			MODEL_SHORT: bindings.text("GLM"),
-			// 基准日期：天气样例覆盖 2026-11-14 起 30 天（与 Python 版 AUTOPLAN_TODAY 一致）
-			TODAY: bindings.text("2026-11-14"),
 			// 一次规划会多轮调用模型且工具结果较长，比差旅 Agent 更耗额度：每个 IP 每分钟最多 3 次
 			RATE_LIMITER: bindings.rateLimit({
 				namespace: "1003",

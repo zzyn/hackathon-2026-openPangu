@@ -85,6 +85,7 @@ const KIND_STYLE = {
   official: { label: "官方", cls: "bg-success-soft text-success" },
   sample: { label: "样例", cls: "bg-warning-soft text-warning" },
   constant: { label: "常量", cls: "bg-brand-soft text-primary" },
+  api: { label: "实时", cls: "bg-success-soft text-success" },
 } as const;
 
 /** 来源标签：悬停显示来源标题、覆盖内容与说明 */

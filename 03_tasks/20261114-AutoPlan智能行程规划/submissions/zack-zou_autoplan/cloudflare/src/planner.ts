@@ -1118,7 +1118,7 @@ export class Planner {
 			if (weather) {
 				this.sources.add(weather.source);
 			} else {
-				this.warnings.push(`${isoDate(d)} 不在天气样例范围（${lo}~${hi}），未考虑天气`);
+				this.warnings.push(`${isoDate(d)} 不在天气数据范围（${lo}~${hi}），未考虑天气`);
 			}
 			let planWeather: ScoringWeather = weather;
 			if (req.rain_expected && (weather === null || !weather.condition.includes("雨"))) {

@@ -28,7 +28,7 @@ import { NEED_ICON, SourceChip, WeatherIcon, WeatherInline, money } from "./comm
 import { Answer, AuditBadges, CostPanel, SourcesPanel } from "./panels";
 import { RouteMap } from "./route-map";
 import { DayTimeline } from "./timeline";
-import { useModelNames } from "@/components/meta-provider";
+import { useMeta, useModelNames } from "@/components/meta-provider";
 
 function Stat({ icon, label, value, sub }: { icon: ReactNode; label: string; value: ReactNode; sub?: ReactNode }) {
   return (
@@ -57,6 +57,9 @@ export function ResultView({
   planId?: number | null;
 }) {
   const model = useModelNames();
+  const { sources } = useMeta();
+  const firstWeather = plan.days[0].weather;
+  const weatherNote = firstWeather && sources[firstWeather.source]?.kind === "api" ? "Open-Meteo 实时预报" : "天气为样例数据";
   const [dayIdx, setDayIdx] = useState(0);
   const [hover, setHover] = useState<string | null>(null);
   const day = plan.days[Math.min(dayIdx, plan.days.length - 1)];
@@ -109,7 +112,7 @@ export function ResultView({
           icon={day.weather ? <WeatherIcon condition={day.weather.condition} /> : <CalendarDays />}
           label={`${plan.days[0].date} ${plan.days[0].weekday}`}
           value={plan.days[0].weather ? `${plan.days[0].weather.condition} ${plan.days[0].weather.temp_min}~${plan.days[0].weather.temp_max}℃` : "无天气数据"}
-          sub={plan.days.length > 1 ? `共 ${plan.days.length} 天` : "天气为样例数据"}
+          sub={plan.days.length > 1 ? `共 ${plan.days.length} 天 · ${weatherNote}` : weatherNote}
         />
         <Stat icon={<ListOrdered />} label="站点" value={`${stops} 个景点`} sub={`排队合计 ${plan.days.reduce((s, d) => s + d.stats.queue_min, 0)} 分钟`} />
         <Stat icon={<Footprints />} label="累计步行" value={`${(walk / 1000).toFixed(1)} km`} sub={`交通耗时 ${plan.days.reduce((s, d) => s + d.stats.travel_min, 0)} 分钟`} />

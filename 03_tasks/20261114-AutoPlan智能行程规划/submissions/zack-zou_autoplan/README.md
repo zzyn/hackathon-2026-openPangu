@@ -117,13 +117,14 @@ zack-zou_autoplan/
         ├── app/             # 行程规划 / 规划历史 / 数据与来源
         └── components/      # ui/（shadcn 风格基础组件）、planner/（业务组件）、侧边栏、主题
 cloudflare/                  # Cloudflare Workers 部署版（见「☁️ Cloudflare 部署」）
-├── migrations/              # D1 迁移：表结构 + 种子数据（由 scripts/build_d1_seed.py 从 Python 版生成）
+├── migrations/              # D1 迁移：0001 表结构 + 种子数据（由 scripts/build_d1_seed.py 生成）、0002 实时天气
 ├── src/
 │   ├── repo.ts              # 查询接口（对应 db.py）：每次请求从 D1 一次读入各表，规划历史读写 D1
 │   ├── request-parser.ts    # 需求解析（对应 request_parser.py）
 │   ├── planner.ts           # 确定性规划器（对应 planner.py）
 │   ├── tools.ts             # 7 个工具、数字溯源、数据库回查（对应 tools.py）
 │   ├── agent.ts             # 编排循环与离线编排（对应 agent.py）
+│   ├── weather.ts           # Open-Meteo 实时天气：按需抓取、换算并缓存到 D1（仅 Cloudflare 版）
 │   └── index.ts             # Worker 入口：与 server.py 相同的接口、Workers AI 流式 function calling、限流
 ├── test/                    # 与 Python 版逐项比对 + 编排循环 / 接口测试（假模型 + 本地 D1）
 ├── scripts/                 # build_d1_seed.py、gen_parity_fixtures.py
@@ -172,23 +173,27 @@ uv run python -m unittest discover tests                 # 单元测试
 - **模型**：Workers 免费版用不了 openPangu，换成 Workers AI 的 `@cf/zai-org/glm-4.7-flash`（免费版可用、支持 function calling、中文思考），不需要另配 API Key。
 - **逻辑与 Python 版一致**：需求解析、规划器、7 个工具、数字溯源、数据库回查与编排循环逐模块移植，并复刻了 Python 的银行家舍入与 `:g` 数字格式。`test/parity.test.ts` 与 Python 版生成的标准答案逐项比对：88 条需求解析、14 次工具调用、12 条评测用例的完整离线规划（行程、讲解、数字溯源、回查），以及带页面确认字段的规划。
 - **接口与页面不变**：与 `server.py` 相同的 7 个接口，前端直接使用 `code/web/out` 的静态导出；页面上的模型名改由 `/api/meta` 返回（Python 版仍显示 openPangu）。
-- **基准日期**：天气样例只覆盖 2026-11-14 起 30 天，线上固定为 2026-11-14（与 Python 版 `AUTOPLAN_TODAY` 一致）。
+- **实时天气（仅 Cloudflare 版）**：接入 [Open-Meteo](https://open-meteo.com/)（免费、无需 Key、数据采用 CC BY 4.0 许可）。每次请求开始时检查 4 个目的地城市的预报，超过 3 小时才合并成一次请求重新抓取，写入 D1 的 `weather` 表；抓取失败时沿用已有数据，不影响规划。每行实时天气都指向来源 `src_open_meteo`（新增的来源类型 `api`，页面显示为「实时接口」）并记录抓取时间；天气现象由 WMO 天气代码换算为中文，风力等级按蒲福风级换算，字段缺失的日期不入库。规划器、数字溯源与数据库回查无需改动。
+- **基准日期**：使用北京时间的真实今天，可规划今天起 16 天内的天气；更远的日期会提示「不在天气数据范围」。请求可传 `"today": "YYYY-MM-DD"` 固定基准日期用于复现评测：传 2026-11-14 时使用数据库中保留的天气样例，结果与 Python 版逐项一致。
 - **额度保护**：每个 IP 每分钟最多 3 次规划。Workers AI 免费额度每天 10,000 Neurons，与同账号下的分诊台、差旅 Agent 共用；AutoPlan 一次规划会带上较长的景点列表并多轮思考，比另外两个应用耗额度得多。额度用完后页面会提示改用「离线规则模式」（不调用模型，不产生费用），次日 UTC 0 点（北京时间 8 点）重置。
 
 ```bash
 cd code/web && pnpm install && pnpm build    # 先构建前端
 cd ../../cloudflare
 npm install
-npm test                                     # 31 个测试（与 Python 版逐项比对 + 编排循环 + 本地 D1 接口）
+npm test                                     # 40 个测试（与 Python 版逐项比对 + 编排循环 + 本地 D1 接口 + 实时天气）
 npm run check                                # 格式、lint、类型检查
 cf deploy                                    # 部署（首次会自动创建名为 autoplan 的 D1 数据库）
 cf d1 list                                   # 查到 autoplan 的 uuid
-cf d1 migrations apply <uuid>                # 建表并导入种子数据
+cf d1 migrations apply <uuid>                # 建表并导入种子数据；之后新增的迁移（如 0002 实时天气）需先于新代码执行
 ```
 
 Python 版的种子数据或表结构有改动时，用 `scripts/build_d1_seed.py` 生成新的迁移，并用 `scripts/gen_parity_fixtures.py` 重新生成比对用的标准答案（用法见脚本说明）。
 
-**实测**（2026-12-19，线上部署）：离线规则编排 12 条用例 **12/12** 与 Python 版逐项一致（行程、讲解、数字溯源、工具调用）。GLM 模型编排尚未在线上完成实测——当天测试三个应用时已用完 Workers AI 的每日免费额度。
+**实测**（2026-12-19，线上部署）：
+- 以 2026-11-14 为基准日期的离线规则编排 12 条用例 **12/12** 与 Python 版逐项一致（行程、讲解、数字溯源、工具调用；「天气样例」措辞改为「天气数据」除外）。
+- 实时天气：D1 写入 4 城市 × 16 天的 Open-Meteo 预报；「明天带爸妈在北京玩一天」按真实日期规划，使用实时天气（晴间多云 -10~0℃）并自动提示保暖，数字溯源与数据库回查（23/23）通过。
+- GLM 模型编排尚未在线上完成实测：当天测试三个应用时已用完 Workers AI 的每日免费额度。
 
 ## 🧪 测试结果
 

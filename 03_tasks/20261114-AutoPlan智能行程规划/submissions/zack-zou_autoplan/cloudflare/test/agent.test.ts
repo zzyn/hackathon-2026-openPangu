@@ -1,9 +1,9 @@
 /**
  * Agent 编排循环与接口层测试：用按剧本回复的假模型代替 Workers AI，不调用真实模型。
- * 接口测试使用本地模拟的 D1（执行与线上相同的迁移）。
+ * 接口测试使用本地模拟的 D1（执行与线上相同的迁移）与假的 Open-Meteo（替换全局 fetch，不发真实请求）。
  */
 import { exports } from "cloudflare:workers";
-import { beforeAll, describe, expect, it } from "vite-plus/test";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vite-plus/test";
 import {
 	AgentError,
 	RetryableError,
@@ -14,7 +14,8 @@ import {
 import type { ChatMessage, ModelCaller, ModelReply, PlanEvent } from "../src/agent.ts";
 import { Repo } from "../src/repo.ts";
 import type { Dataset } from "../src/repo.ts";
-import { parseIsoDate, prop } from "../src/util.ts";
+import { addDays, isoDate, parseIsoDate, prop, todayInChina } from "../src/util.ts";
+import { fakeOpenMeteo } from "./fake-open-meteo.ts";
 import fixtures from "./fixtures/python-parity.json";
 import { applyMigrations } from "./setup-db.ts";
 
@@ -189,16 +190,33 @@ const post = (path: string, body: object) =>
 		body: JSON.stringify(body),
 	});
 
-describe("接口（本地 D1）", () => {
-	beforeAll(applyMigrations);
+const REAL_TODAY = isoDate(todayInChina());
+
+/** 从 SSE 响应中取出最后一个事件（final）。 */
+// oxlint-disable-next-line quality/no-unknown-returns -- 测试辅助：结果交给 prop() 逐字段断言
+async function finalEvent(resp: Response): Promise<unknown> {
+	const frames = (await resp.text()).split("\n\n").filter((f) => f.startsWith("data: "));
+	const final: unknown = JSON.parse((frames.at(-1) ?? "data: null").slice(6));
+	return final;
+}
+
+describe("接口（本地 D1 + 假 Open-Meteo）", () => {
+	beforeAll(async () => {
+		await applyMigrations();
+		vi.stubGlobal("fetch", fakeOpenMeteo(REAL_TODAY).fetcher);
+	});
+	afterAll(() => {
+		vi.unstubAllGlobals();
+	});
 
 	it("GET /api/meta 返回城市、基准日期与模型名", async () => {
 		const resp = await exports.default.fetch("https://example.com/api/meta");
 		expect(resp.status).toBe(200);
 		const meta: unknown = await resp.json();
-		expect(prop(meta, "today")).toBe("2026-11-14");
+		// 基准日期为真实的今天，天气范围为今天起 16 天的实时预报
+		expect(prop(meta, "today")).toBe(REAL_TODAY);
 		expect(prop(meta, "modelLabel")).toContain("GLM");
-		expect(prop(meta, "weatherRange")).toEqual(["2026-11-14", "2026-12-13"]);
+		expect(prop(meta, "weatherRange")).toEqual([REAL_TODAY, isoDate(addDays(todayInChina(), 15))]);
 		const cities = prop(meta, "cities");
 		expect(Array.isArray(cities) ? cities.length : 0).toBe(6);
 	});
@@ -232,12 +250,36 @@ describe("接口（本地 D1）", () => {
 		expect(prop(prop(detail, "audit"), "ok")).toBe(true);
 	});
 
+	it("「明天」按真实日期规划，并使用 Open-Meteo 实时天气（回查通过）", async () => {
+		const final = await finalEvent(await post("/api/plan/stream", { text: TEXT, offline: true }));
+		const days = prop(prop(final, "plan"), "days");
+		const first: unknown = Array.isArray(days) ? days[0] : undefined;
+		expect(prop(first, "date")).toBe(isoDate(addDays(todayInChina(), 1)));
+		expect(prop(prop(first, "weather"), "source")).toBe("src_open_meteo");
+		expect(prop(prop(first, "weather"), "condition")).toBe("晴");
+		expect(prop(prop(prop(final, "audit"), "plan_checks"), "ok")).toBe(true);
+		const used = prop(prop(final, "plan"), "sources_used");
+		expect(Array.isArray(used) && used.includes("src_open_meteo")).toBe(true);
+	});
+
+	it("请求固定 today=2026-11-14 时使用数据库中的天气样例（与 Python 版一致，便于复现评测）", async () => {
+		const final = await finalEvent(
+			await post("/api/plan/stream", { text: TEXT, offline: true, today: "2026-11-14" }),
+		);
+		const days = prop(prop(final, "plan"), "days");
+		const first: unknown = Array.isArray(days) ? days[0] : undefined;
+		expect(prop(first, "date")).toBe("2026-11-15");
+		expect(prop(prop(first, "weather"), "source")).toBe("src_sample_weather");
+		// 样例天气不带抓取时间字段，结构与 Python 版一致
+		expect(prop(first, "weather")).not.toHaveProperty("fetched_at");
+	});
+
 	it("GET /api/db/stats 与 /api/db/table 可浏览数据库", async () => {
 		const stats: unknown = await (
 			await exports.default.fetch("https://example.com/api/db/stats")
 		).json();
 		expect(prop(prop(stats, "stats"), "pois")).toBe(46);
-		expect(prop(prop(stats, "stats"), "sources")).toBe(51);
+		expect(prop(prop(stats, "stats"), "sources")).toBe(52); // 51 条种子来源 + Open-Meteo
 		const table: unknown = await (
 			await exports.default.fetch("https://example.com/api/db/table/sources?limit=5")
 		).json();
@@ -248,7 +290,13 @@ describe("接口（本地 D1）", () => {
 	});
 
 	it("空需求返回 400，未知接口返回 404", async () => {
-		expect((await post("/api/plan/stream", { text: "" })).status).toBe(400);
+		expect((await post("/api/parse", { text: "" })).status).toBe(400);
 		expect((await exports.default.fetch("https://example.com/api/unknown")).status).toBe(404);
+	});
+
+	it("规划接口每个 IP 每分钟最多 3 次（前面的用例已用满），超出返回 429", async () => {
+		const resp = await post("/api/plan/stream", { text: TEXT, offline: true });
+		expect(resp.status).toBe(429);
+		expect(await resp.json()).toEqual({ error: "请求过于频繁，请稍后再试" });
 	});
 });

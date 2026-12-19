@@ -107,7 +107,7 @@ export function buildSystemPrompt(today: number, uiOverrides: Record<string, unk
 		? `\n用户已在页面上确认这些字段（规划器会强制采用，不要改动）：${JSON.stringify(uiOverrides)}\n`
 		: "";
 	return `你是旅行规划助手 AutoPlan。今天是 ${isoDate(today)}（周${WEEKDAY_CN[weekday(today)] ?? ""}）。
-你能用的数据全部来自一个 SQLite 数据库（景点开放时间、闭馆日、门票、排队时长、步行强度、无障碍/AED/停车标注、天气样例、酒店、城际班次），
+你能用的数据全部来自一个 SQLite 数据库（景点开放时间、闭馆日、门票、排队时长、步行强度、无障碍/AED/停车标注、天气（Open-Meteo 实时预报，覆盖今天起 16 天）、酒店、城际班次），
 每条数据都有来源 ID。你的任务是理解用户需求、调用工具，生成一天（或多天）清晰可执行的行程，并用中文讲解。
 ${confirmed}
 工作流程（如果用户只是要「找几个满足条件的地方」，parse_request 后直接调用 find_places 回答，不要生成行程；

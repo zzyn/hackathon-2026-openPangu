@@ -17,7 +17,7 @@ const TABLES: { name: string; label: string; desc: string; cols?: string[] }[] =
   { name: "pois", label: "景点", desc: "开放时间、闭馆日、门票、步行强度、无障碍/AED/停车，每组字段各自指向来源",
     cols: ["id", "name", "city_id", "open_time", "close_time", "last_entry", "closed_weekdays", "hours_source", "ticket_adult", "ticket_senior", "ticket_child", "ticket_source", "intensity", "walk_m", "walking_source", "wheelchair", "accessible_toilet", "aed", "parking", "elevator", "access_source"] },
   { name: "poi_queue", label: "排队时长", desc: "工作日/周末 × 上午/午间/下午" },
-  { name: "weather", label: "天气", desc: "逐日天气样例（演示数据）" },
+  { name: "weather", label: "天气", desc: "逐日天气：演示样例，或 Open-Meteo 实时预报（见来源与抓取时间）" },
   { name: "restaurants", label: "餐厅", desc: "虚构样例，含营业时间、人均与无障碍设施" },
   { name: "hotels", label: "酒店", desc: "虚构样例，含无障碍客房、停车、AED" },
   { name: "intercity_routes", label: "城际线路", desc: "高铁/航班线路、时长与票价" },
@@ -143,7 +143,7 @@ export default function DataPage() {
           <Card>
             <CardHeader>
               <CardTitle>sources · 数据来源登记表</CardTitle>
-              <CardDescription>官方公开信息 / 演示样例 / 代码常量三类，前端所有数据旁的来源标签都可悬停查看</CardDescription>
+              <CardDescription>官方公开信息 / 实时接口 / 演示样例 / 代码常量，前端所有数据旁的来源标签都可悬停查看</CardDescription>
             </CardHeader>
             <CardContent>
               <SourcesPanel ids={ids} />

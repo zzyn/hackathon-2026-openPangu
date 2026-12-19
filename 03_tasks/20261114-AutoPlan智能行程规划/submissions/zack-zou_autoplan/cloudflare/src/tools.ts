@@ -119,7 +119,8 @@ export const TOOL_SCHEMAS: Array<ToolSchema> = [
 		type: "function",
 		function: {
 			name: "get_weather",
-			description: "查询数据库中某城市某天的天气样例（天气、气温、降水概率、风力）。",
+			description:
+				"查询数据库中某城市某天的天气（Open-Meteo 实时预报的缓存，覆盖今天起 16 天）：天气、气温、降水概率、风力及来源。",
 			parameters: {
 				type: "object",
 				properties: {
@@ -356,7 +357,7 @@ export class Session {
 				city: c.name,
 				date: pyStr(date),
 				available: false,
-				note: `天气样例仅覆盖 ${lo}~${hi}`,
+				note: `天气数据仅覆盖 ${lo}~${hi}`,
 			};
 		}
 		return {

@@ -27,6 +27,13 @@ function normalizeError(result: unknown): unknown {
 	return result;
 }
 
+/** Cloudflare 版接入实时天气后，「天气样例」的措辞改为「天气数据」；比对时统一措辞。 */
+function canon<T>(value: T): T {
+	const text = JSON.stringify(value).replaceAll("天气数据", "天气样例");
+	const parsed: T = JSON.parse(text);
+	return parsed;
+}
+
 async function collect(stream: AsyncGenerator<PlanEvent>): Promise<Array<PlanEvent>> {
 	const events: Array<PlanEvent> = [];
 	for await (const e of stream) {
@@ -49,9 +56,10 @@ describe("工具返回与 Python 版一致", () => {
 	it(`${fixtures.tools.length} 次连续调用（同一会话）`, () => {
 		const session = new Session(repo, TODAY);
 		for (const { name, args, result } of fixtures.tools) {
-			expect(normalizeError(session.run(name, args)), `${name} ${JSON.stringify(args)}`).toEqual(
-				normalizeError(result),
-			);
+			expect(
+				canon(normalizeError(session.run(name, args))),
+				`${name} ${JSON.stringify(args)}`,
+			).toEqual(normalizeError(result));
 		}
 	});
 });
@@ -69,10 +77,10 @@ describe("离线编排与 Python 版一致（12 条评测用例）", () => {
 			const results = events
 				.filter((e) => e.type === "tool_result")
 				.map((e) => ({ name: e.name, result: e.result }));
-			expect(results).toEqual(c.toolResults);
-			expect(final.plan).toEqual(c.plan);
+			expect(canon(results)).toEqual(c.toolResults);
+			expect(canon(final.plan)).toEqual(c.plan);
 			expect(final.request).toEqual(c.request);
-			expect(final.answer).toBe(c.answer);
+			expect(canon(final.answer)).toBe(c.answer);
 			expect(final.audit).toEqual(c.audit);
 		});
 	}
@@ -88,8 +96,8 @@ describe("页面确认字段（ui overrides）与 Python 版一致", () => {
 			if (final?.type !== "final") {
 				throw new Error("没有 final 事件");
 			}
-			expect(final.plan).toEqual(c.plan);
-			expect(final.answer).toBe(c.answer);
+			expect(canon(final.plan)).toEqual(c.plan);
+			expect(canon(final.answer)).toBe(c.answer);
 			expect(final.audit).toEqual(c.audit);
 		});
 	}

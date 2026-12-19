@@ -236,7 +236,7 @@ export function RequestForm(p: Props) {
                 ))}
             </select>
           </Field>
-          <Field label="日期" dirty={dirty.has("date")} hint={meta ? `天气样例 ${meta.weatherRange[0].slice(5)}~${meta.weatherRange[1].slice(5)}` : undefined}>
+          <Field label="日期" dirty={dirty.has("date")} hint={meta ? `天气数据 ${meta.weatherRange[0].slice(5)}~${meta.weatherRange[1].slice(5)}` : undefined}>
             <Input
               type="date"
               value={form.date}

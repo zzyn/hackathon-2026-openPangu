@@ -134,6 +134,8 @@ export type WeatherRow = {
 	precip_prob: number;
 	wind_level: number;
 	source: string;
+	/** 实时天气的抓取时间（ISO 8601）；样例行为 null，比对用的 Python 原始行没有这一列 */
+	fetched_at?: string | null;
 };
 
 export type RouteRow = {
@@ -281,7 +283,13 @@ export class Repo {
 	private readonly poisByCity = new Map<string, Array<Poi>>();
 	private readonly poiById = new Map<string, Poi>();
 
-	constructor(readonly data: Dataset) {
+	/**
+	 * @param options.weatherFrom 只把该日期及以后的天气计入可用范围（线上为今天：数据库里还保留着过去日期的样例行）
+	 */
+	constructor(
+		readonly data: Dataset,
+		private readonly options: { weatherFrom?: string } = {},
+	) {
 		this.citiesByRow = data.cities.map(decodeCity);
 		this.citiesSorted = this.citiesByRow.toSorted(
 			(a, b) => a.origin_only - b.origin_only || compareText(a.id, b.id),
@@ -359,7 +367,11 @@ export class Repo {
 	}
 
 	weatherRange(): [string, string] {
-		const dates = this.data.weather.map((w) => w.date).toSorted(compareText);
+		const from = this.options.weatherFrom ?? "";
+		const dates = this.data.weather
+			.map((w) => w.date)
+			.filter((d) => d >= from)
+			.toSorted(compareText);
 		return [dates[0] ?? "", dates.at(-1) ?? ""];
 	}
 
@@ -433,10 +445,21 @@ export async function loadDataset(db: D1Database): Promise<Dataset> {
 		poi_queue: rows(4).filter(isRow<QueueRow>),
 		restaurants: rows(5).filter(isRow<RestaurantRow>),
 		hotels: rows(6).filter(isRow<HotelRow>),
-		weather: rows(7).filter(isRow<WeatherRow>),
+		// 样例行没有抓取时间：去掉值为 null 的 fetched_at，使其与 Python 版的天气行结构一致
+		weather: rows(7)
+			.filter(isRow<WeatherRow>)
+			.map(withoutNullFetchedAt),
 		intercity_routes: rows(8).filter(isRow<RouteRow>),
 		intercity_departures: rows(9).filter(isRow<DepartureRow>),
 	};
+}
+
+function withoutNullFetchedAt(row: WeatherRow): WeatherRow {
+	if (row.fetched_at !== null && row.fetched_at !== undefined) {
+		return row;
+	}
+	const { fetched_at: _unused, ...rest } = row;
+	return rest;
 }
 
 /** D1 返回的行与 schema 一致（表结构由迁移保证），这里只确认是对象。 */

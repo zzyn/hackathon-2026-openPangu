@@ -62,6 +62,8 @@ export interface Weather {
   precip_prob: number;
   wind_level: number;
   source: string;
+  /** 实时天气的抓取时间（Cloudflare 版），样例为空 */
+  fetched_at?: string | null;
 }
 
 export interface TravelItem {
@@ -250,7 +252,8 @@ export interface Audit {
 
 export interface Source {
   id: string;
-  kind: "official" | "sample" | "constant";
+  /** api：按需从外部接口获取的实时数据（Cloudflare 版的 Open-Meteo 天气） */
+  kind: "official" | "sample" | "constant" | "api";
   title: string;
   url: string;
   covers: string;
