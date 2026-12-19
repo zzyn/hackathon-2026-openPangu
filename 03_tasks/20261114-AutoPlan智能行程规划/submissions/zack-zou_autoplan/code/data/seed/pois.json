@@ -1,0 +1,3032 @@
+[
+ {
+  "id": "bj_gugong",
+  "city": "beijing",
+  "name": "故宫博物院",
+  "aliases": [
+   "故宫",
+   "紫禁城"
+  ],
+  "area": "东城·中轴线",
+  "lat": 39.9163,
+  "lng": 116.3972,
+  "tags": [
+   "历史",
+   "古建",
+   "博物馆"
+  ],
+  "indoor": false,
+  "rating": 5,
+  "visit_min": 180,
+  "hours": {
+   "open": "08:30",
+   "close": "16:30",
+   "last_entry": "15:30",
+   "closed_weekdays": [
+    0
+   ],
+   "note": "淡季时间；周一闭馆（法定节假日除外）；需提前实名预约",
+   "source": "src_dpm"
+  },
+  "ticket": {
+   "adult": 40,
+   "senior": 20,
+   "child": 20,
+   "note": "淡季票价；未成年人/学生半价示意",
+   "source": "src_dpm"
+  },
+  "queue": {
+   "weekday": [
+    20,
+    15,
+    10
+   ],
+   "weekend": [
+    40,
+    25,
+    15
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 3,
+   "walk_m": 3500,
+   "stairs": true,
+   "note": "中轴线南北约 1 km，常规游览步行 3 km 以上，砖石地面",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "中轴线设无障碍坡道，可免费借用轮椅；周边无社会停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_chnmuseum",
+  "city": "beijing",
+  "name": "中国国家博物馆",
+  "aliases": [
+   "国博",
+   "国家博物馆"
+  ],
+  "area": "东城·天安门广场东侧",
+  "lat": 39.905,
+  "lng": 116.401,
+  "tags": [
+   "历史",
+   "博物馆",
+   "亲子"
+  ],
+  "indoor": true,
+  "rating": 5,
+  "visit_min": 150,
+  "hours": {
+   "open": "09:00",
+   "close": "17:00",
+   "last_entry": "16:00",
+   "closed_weekdays": [
+    0
+   ],
+   "note": "周一闭馆；需提前预约",
+   "source": "src_chnmuseum"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费预约参观",
+   "source": "src_chnmuseum"
+  },
+  "queue": {
+   "weekday": [
+    25,
+    15,
+    10
+   ],
+   "weekend": [
+    45,
+    30,
+    20
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1800,
+   "stairs": false,
+   "note": "馆内平地，展厅间有电梯",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "提供轮椅借用与无障碍电梯；无对外停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_tiantan",
+  "city": "beijing",
+  "name": "天坛公园",
+  "aliases": [
+   "天坛",
+   "祈年殿"
+  ],
+  "area": "东城·天坛",
+  "lat": 39.8822,
+  "lng": 116.4066,
+  "tags": [
+   "历史",
+   "古建",
+   "公园"
+  ],
+  "indoor": false,
+  "rating": 5,
+  "visit_min": 120,
+  "hours": {
+   "open": "08:00",
+   "close": "17:00",
+   "last_entry": "16:30",
+   "closed_weekdays": [],
+   "note": "淡季景点开放时间（公园更早开门）",
+   "source": "src_bjparks"
+  },
+  "ticket": {
+   "adult": 28,
+   "senior": 14,
+   "child": 14,
+   "note": "淡季联票",
+   "source": "src_bjparks"
+  },
+  "queue": {
+   "weekday": [
+    10,
+    10,
+    5
+   ],
+   "weekend": [
+    20,
+    15,
+    10
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 2500,
+   "stairs": true,
+   "note": "丹陛桥平缓，祈年殿、圜丘有台阶",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "东门、南门附近有停车场；园内有电瓶车",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_summerpalace",
+  "city": "beijing",
+  "name": "颐和园",
+  "aliases": [
+   "颐和园",
+   "昆明湖"
+  ],
+  "area": "海淀·西北郊",
+  "lat": 39.9999,
+  "lng": 116.2755,
+  "tags": [
+   "历史",
+   "自然",
+   "园林",
+   "公园"
+  ],
+  "indoor": false,
+  "rating": 5,
+  "visit_min": 180,
+  "hours": {
+   "open": "06:30",
+   "close": "18:00",
+   "last_entry": "17:00",
+   "closed_weekdays": [],
+   "note": "淡季开放时间",
+   "source": "src_bjparks"
+  },
+  "ticket": {
+   "adult": 20,
+   "senior": 10,
+   "child": 10,
+   "note": "淡季大门票",
+   "source": "src_bjparks"
+  },
+  "queue": {
+   "weekday": [
+    10,
+    10,
+    5
+   ],
+   "weekend": [
+    20,
+    20,
+    10
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 3,
+   "walk_m": 4000,
+   "stairs": true,
+   "note": "园区大，万寿山登高台阶多；长廊段平缓",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "北宫门、新建宫门有停车场；长廊、湖岸可轮椅通行",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_jingshan",
+  "city": "beijing",
+  "name": "景山公园",
+  "aliases": [
+   "景山",
+   "万春亭"
+  ],
+  "area": "西城·故宫北侧",
+  "lat": 39.9255,
+  "lng": 116.397,
+  "tags": [
+   "历史",
+   "观景",
+   "公园"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 60,
+  "hours": {
+   "open": "06:30",
+   "close": "20:00",
+   "last_entry": "19:30",
+   "closed_weekdays": [],
+   "note": "淡季开放时间",
+   "source": "src_bjparks"
+  },
+  "ticket": {
+   "adult": 2,
+   "senior": 1,
+   "child": 1,
+   "note": "门票",
+   "source": "src_bjparks"
+  },
+  "queue": {
+   "weekday": [
+    5,
+    5,
+    5
+   ],
+   "weekend": [
+    10,
+    10,
+    10
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 3,
+   "walk_m": 1200,
+   "stairs": true,
+   "note": "登万春亭需爬坡台阶约 45 m 高差",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": false,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "登顶段无法轮椅通行",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_beihai",
+  "city": "beijing",
+  "name": "北海公园",
+  "aliases": [
+   "北海",
+   "白塔"
+  ],
+  "area": "西城·北海",
+  "lat": 39.9254,
+  "lng": 116.3893,
+  "tags": [
+   "历史",
+   "园林",
+   "自然",
+   "公园"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 90,
+  "hours": {
+   "open": "06:30",
+   "close": "20:00",
+   "last_entry": "19:30",
+   "closed_weekdays": [],
+   "note": "淡季开放时间",
+   "source": "src_bjparks"
+  },
+  "ticket": {
+   "adult": 5,
+   "senior": 3,
+   "child": 3,
+   "note": "淡季门票",
+   "source": "src_bjparks"
+  },
+  "queue": {
+   "weekday": [
+    5,
+    5,
+    5
+   ],
+   "weekend": [
+    10,
+    10,
+    5
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 2000,
+   "stairs": false,
+   "note": "环湖平路为主，琼华岛白塔有台阶",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "环湖路段平缓；东门附近有停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_shichahai",
+  "city": "beijing",
+  "name": "什刹海",
+  "aliases": [
+   "什刹海",
+   "后海",
+   "烟袋斜街"
+  ],
+  "area": "西城·什刹海",
+  "lat": 39.9405,
+  "lng": 116.3864,
+  "tags": [
+   "街区",
+   "美食",
+   "夜景",
+   "胡同"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 90,
+  "hours": {
+   "open": "00:00",
+   "close": "23:59",
+   "last_entry": "23:00",
+   "closed_weekdays": [],
+   "note": "开放街区，商户约 10:00–22:00",
+   "source": "src_bj_district"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费开放街区",
+   "source": "src_bj_district"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 2000,
+   "stairs": false,
+   "note": "环湖平路，胡同路面略不平",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "沿湖有公共厕所与座椅；周边停车位紧张",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_nanluogu",
+  "city": "beijing",
+  "name": "南锣鼓巷",
+  "aliases": [
+   "南锣鼓巷",
+   "南锣"
+  ],
+  "area": "东城·交道口",
+  "lat": 39.937,
+  "lng": 116.403,
+  "tags": [
+   "街区",
+   "美食",
+   "胡同",
+   "购物"
+  ],
+  "indoor": false,
+  "rating": 3,
+  "visit_min": 60,
+  "hours": {
+   "open": "00:00",
+   "close": "23:59",
+   "last_entry": "22:00",
+   "closed_weekdays": [],
+   "note": "开放街区，商户约 10:00–22:00",
+   "source": "src_bj_district"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费开放街区",
+   "source": "src_bj_district"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 800,
+   "stairs": false,
+   "note": "全长约 800 m 平路",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": false,
+   "note": "巷内人多时轮椅通行较慢；无停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_capmuseum",
+  "city": "beijing",
+  "name": "首都博物馆",
+  "aliases": [
+   "首博",
+   "首都博物馆"
+  ],
+  "area": "西城·复兴门外",
+  "lat": 39.9056,
+  "lng": 116.342,
+  "tags": [
+   "历史",
+   "博物馆",
+   "亲子"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 120,
+  "hours": {
+   "open": "09:00",
+   "close": "17:00",
+   "last_entry": "16:00",
+   "closed_weekdays": [
+    0
+   ],
+   "note": "周一闭馆；需预约",
+   "source": "src_capmuseum"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费预约参观",
+   "source": "src_capmuseum"
+  },
+  "queue": {
+   "weekday": [
+    10,
+    5,
+    5
+   ],
+   "weekend": [
+    20,
+    15,
+    10
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 1200,
+   "stairs": false,
+   "note": "馆内平地，展层间有电梯",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "地下停车场；提供轮椅借用",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_798",
+  "city": "beijing",
+  "name": "798 艺术区",
+  "aliases": [
+   "798",
+   "798艺术区"
+  ],
+  "area": "朝阳·酒仙桥",
+  "lat": 39.984,
+  "lng": 116.495,
+  "tags": [
+   "艺术",
+   "展览",
+   "购物"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 120,
+  "hours": {
+   "open": "10:00",
+   "close": "18:00",
+   "last_entry": "17:30",
+   "closed_weekdays": [
+    0
+   ],
+   "note": "园区全天开放，多数画廊周一休息",
+   "source": "src_bj_district"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "园区免费，个别展览另收费",
+   "source": "src_bj_district"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    5,
+    5,
+    5
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 2000,
+   "stairs": false,
+   "note": "园区平路",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "园区设收费停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_duanqiao",
+  "city": "hangzhou",
+  "name": "西湖·断桥白堤",
+  "aliases": [
+   "西湖",
+   "断桥",
+   "白堤"
+  ],
+  "area": "西湖·北山街",
+  "lat": 30.2588,
+  "lng": 120.1511,
+  "tags": [
+   "自然",
+   "湖景",
+   "公园"
+  ],
+  "indoor": false,
+  "rating": 5,
+  "visit_min": 75,
+  "hours": {
+   "open": "00:00",
+   "close": "23:59",
+   "last_entry": "23:00",
+   "closed_weekdays": [],
+   "note": "免费开放区域",
+   "source": "src_hz_westlake"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费",
+   "source": "src_hz_westlake"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1500,
+   "stairs": false,
+   "note": "白堤全长约 1 km，平路",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "沿湖设公共厕所与 AED 点位；北山街限行，停车难",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_leifeng",
+  "city": "hangzhou",
+  "name": "雷峰塔",
+  "aliases": [
+   "雷峰塔"
+  ],
+  "area": "西湖·南山路",
+  "lat": 30.2311,
+  "lng": 120.1485,
+  "tags": [
+   "历史",
+   "观景",
+   "古建"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 60,
+  "hours": {
+   "open": "08:00",
+   "close": "17:30",
+   "last_entry": "17:00",
+   "closed_weekdays": [],
+   "note": "11 月–次年 3 月开放时间",
+   "source": "src_hz_westlake"
+  },
+  "ticket": {
+   "adult": 40,
+   "senior": 20,
+   "child": 20,
+   "note": "门票",
+   "source": "src_hz_westlake"
+  },
+  "queue": {
+   "weekday": [
+    10,
+    15,
+    10
+   ],
+   "weekend": [
+    20,
+    30,
+    20
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 500,
+   "stairs": false,
+   "note": "有扶梯和观光电梯上塔",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "塔内电梯；南山路附近有停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_lingyin",
+  "city": "hangzhou",
+  "name": "灵隐寺·飞来峰",
+  "aliases": [
+   "灵隐寺",
+   "灵隐",
+   "飞来峰"
+  ],
+  "area": "西湖·灵隐",
+  "lat": 30.2408,
+  "lng": 120.101,
+  "tags": [
+   "历史",
+   "宗教",
+   "自然"
+  ],
+  "indoor": false,
+  "rating": 5,
+  "visit_min": 150,
+  "hours": {
+   "open": "07:00",
+   "close": "18:00",
+   "last_entry": "17:15",
+   "closed_weekdays": [],
+   "note": "开放时间",
+   "source": "src_hz_westlake"
+  },
+  "ticket": {
+   "adult": 75,
+   "senior": 30,
+   "child": 38,
+   "note": "飞来峰 45 元 + 灵隐寺香花券 30 元",
+   "source": "src_hz_westlake"
+  },
+  "queue": {
+   "weekday": [
+    15,
+    20,
+    10
+   ],
+   "weekend": [
+    30,
+    40,
+    20
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 3,
+   "walk_m": 3000,
+   "stairs": true,
+   "note": "寺内殿宇依山而建，台阶较多",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": false,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "殿宇间台阶多，轮椅难以通行；景区停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_zjmuseum",
+  "city": "hangzhou",
+  "name": "浙江省博物馆（孤山馆区）",
+  "aliases": [
+   "浙江省博物馆",
+   "浙博",
+   "孤山"
+  ],
+  "area": "西湖·孤山",
+  "lat": 30.2537,
+  "lng": 120.1458,
+  "tags": [
+   "历史",
+   "博物馆",
+   "亲子"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 90,
+  "hours": {
+   "open": "09:00",
+   "close": "17:00",
+   "last_entry": "16:30",
+   "closed_weekdays": [
+    0
+   ],
+   "note": "周一闭馆",
+   "source": "src_zjmuseum"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费",
+   "source": "src_zjmuseum"
+  },
+  "queue": {
+   "weekday": [
+    5,
+    5,
+    5
+   ],
+   "weekend": [
+    10,
+    10,
+    5
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 800,
+   "stairs": false,
+   "note": "展馆平地",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "孤山路无停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_teamuseum",
+  "city": "hangzhou",
+  "name": "中国茶叶博物馆（龙井馆区）",
+  "aliases": [
+   "茶叶博物馆",
+   "茶博",
+   "龙井"
+  ],
+  "area": "西湖·龙井",
+  "lat": 30.2367,
+  "lng": 120.1286,
+  "tags": [
+   "博物馆",
+   "自然",
+   "茶文化",
+   "亲子"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 90,
+  "hours": {
+   "open": "09:00",
+   "close": "16:30",
+   "last_entry": "16:00",
+   "closed_weekdays": [
+    0
+   ],
+   "note": "周一闭馆",
+   "source": "src_teamuseum"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费",
+   "source": "src_teamuseum"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    5,
+    5,
+    5
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1200,
+   "stairs": true,
+   "note": "馆区在茶园坡地，局部台阶",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "馆区停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_xixi",
+  "city": "hangzhou",
+  "name": "西溪国家湿地公园",
+  "aliases": [
+   "西溪",
+   "西溪湿地"
+  ],
+  "area": "西湖区·西溪",
+  "lat": 30.272,
+  "lng": 120.064,
+  "tags": [
+   "自然",
+   "公园",
+   "亲子"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 150,
+  "hours": {
+   "open": "08:00",
+   "close": "17:30",
+   "last_entry": "17:00",
+   "closed_weekdays": [],
+   "note": "11 月–次年 3 月开放时间",
+   "source": "src_xixi"
+  },
+  "ticket": {
+   "adult": 80,
+   "senior": 40,
+   "child": 40,
+   "note": "门票（不含摇橹船）",
+   "source": "src_xixi"
+  },
+  "queue": {
+   "weekday": [
+    5,
+    10,
+    5
+   ],
+   "weekend": [
+    15,
+    20,
+    10
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 2500,
+   "stairs": false,
+   "note": "木栈道为主，可乘电瓶船减少步行",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "周家村入口停车场；主干栈道可轮椅通行",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_hefang",
+  "city": "hangzhou",
+  "name": "河坊街",
+  "aliases": [
+   "河坊街",
+   "清河坊"
+  ],
+  "area": "上城·吴山",
+  "lat": 30.242,
+  "lng": 120.17,
+  "tags": [
+   "街区",
+   "美食",
+   "购物",
+   "历史"
+  ],
+  "indoor": false,
+  "rating": 3,
+  "visit_min": 75,
+  "hours": {
+   "open": "09:00",
+   "close": "22:00",
+   "last_entry": "21:30",
+   "closed_weekdays": [],
+   "note": "商户营业时间",
+   "source": "src_hz_westlake"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费开放街区",
+   "source": "src_hz_westlake"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 1000,
+   "stairs": false,
+   "note": "步行街平路",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "吴山广场地下停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_sudi",
+  "city": "hangzhou",
+  "name": "苏堤春晓",
+  "aliases": [
+   "苏堤"
+  ],
+  "area": "西湖·苏堤",
+  "lat": 30.245,
+  "lng": 120.142,
+  "tags": [
+   "自然",
+   "湖景",
+   "公园"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 75,
+  "hours": {
+   "open": "00:00",
+   "close": "23:59",
+   "last_entry": "23:00",
+   "closed_weekdays": [],
+   "note": "免费开放区域",
+   "source": "src_hz_westlake"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费",
+   "source": "src_hz_westlake"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 3,
+   "walk_m": 2800,
+   "stairs": true,
+   "note": "全长约 2.8 km，六座拱桥有坡度",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": false,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "拱桥坡陡，轮椅不便",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_sensoji",
+  "city": "tokyo",
+  "name": "浅草寺",
+  "aliases": [
+   "浅草寺",
+   "浅草",
+   "雷门"
+  ],
+  "area": "台东区·浅草",
+  "lat": 35.7148,
+  "lng": 139.7967,
+  "tags": [
+   "历史",
+   "宗教",
+   "街区",
+   "美食"
+  ],
+  "indoor": false,
+  "rating": 5,
+  "visit_min": 75,
+  "hours": {
+   "open": "06:30",
+   "close": "17:00",
+   "last_entry": "16:45",
+   "closed_weekdays": [],
+   "note": "本堂 10 月–次年 3 月开放时间，境内全天开放",
+   "source": "src_sensoji"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费参拜",
+   "source": "src_sensoji"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    5,
+    5
+   ],
+   "weekend": [
+    5,
+    10,
+    10
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 800,
+   "stairs": false,
+   "note": "仲见世商店街到本堂约 250 m 平路",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "本堂侧设电梯；周边为收费停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_skytree",
+  "city": "tokyo",
+  "name": "东京晴空塔",
+  "aliases": [
+   "晴空塔",
+   "天空树",
+   "Skytree"
+  ],
+  "area": "墨田区·押上",
+  "lat": 35.7101,
+  "lng": 139.8107,
+  "tags": [
+   "观景",
+   "夜景",
+   "购物",
+   "亲子"
+  ],
+  "indoor": true,
+  "rating": 5,
+  "visit_min": 90,
+  "hours": {
+   "open": "10:00",
+   "close": "22:00",
+   "last_entry": "21:00",
+   "closed_weekdays": [],
+   "note": "天望甲板营业时间",
+   "source": "src_skytree"
+  },
+  "ticket": {
+   "adult": 2400,
+   "senior": 2400,
+   "child": 950,
+   "note": "天望甲板工作日当日票样例",
+   "source": "src_skytree"
+  },
+  "queue": {
+   "weekday": [
+    15,
+    20,
+    25
+   ],
+   "weekend": [
+    30,
+    40,
+    45
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 600,
+   "stairs": false,
+   "note": "全程电梯",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "东京晴空街道停车场；无障碍专用通道",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_meiji",
+  "city": "tokyo",
+  "name": "明治神宫",
+  "aliases": [
+   "明治神宫",
+   "明治神宮"
+  ],
+  "area": "涩谷区·原宿",
+  "lat": 35.6764,
+  "lng": 139.6993,
+  "tags": [
+   "历史",
+   "宗教",
+   "自然",
+   "公园"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 75,
+  "hours": {
+   "open": "06:20",
+   "close": "16:20",
+   "last_entry": "16:00",
+   "closed_weekdays": [],
+   "note": "随日出日落调整，取 11 月样例",
+   "source": "src_meiji"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费参拜",
+   "source": "src_meiji"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    5,
+    5
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 2000,
+   "stairs": false,
+   "note": "鸟居至本殿约 1 km 砂石路",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "砂石路面轮椅较费力；设参拜者停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_ueno",
+  "city": "tokyo",
+  "name": "上野恩赐公园",
+  "aliases": [
+   "上野公园",
+   "上野"
+  ],
+  "area": "台东区·上野",
+  "lat": 35.7156,
+  "lng": 139.7745,
+  "tags": [
+   "自然",
+   "公园",
+   "亲子"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 60,
+  "hours": {
+   "open": "05:00",
+   "close": "23:00",
+   "last_entry": "22:30",
+   "closed_weekdays": [],
+   "note": "开放时间",
+   "source": "src_tokyo_parks"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费入园",
+   "source": "src_tokyo_parks"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1500,
+   "stairs": false,
+   "note": "园内平路",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "园内多处无障碍厕所",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_tnm",
+  "city": "tokyo",
+  "name": "东京国立博物馆",
+  "aliases": [
+   "东京国立博物馆",
+   "东博"
+  ],
+  "area": "台东区·上野",
+  "lat": 35.7188,
+  "lng": 139.7765,
+  "tags": [
+   "历史",
+   "博物馆",
+   "艺术"
+  ],
+  "indoor": true,
+  "rating": 5,
+  "visit_min": 120,
+  "hours": {
+   "open": "09:30",
+   "close": "17:00",
+   "last_entry": "16:30",
+   "closed_weekdays": [
+    0
+   ],
+   "note": "周一闭馆",
+   "source": "src_tnm"
+  },
+  "ticket": {
+   "adult": 1000,
+   "senior": 0,
+   "child": 0,
+   "note": "综合文化展；未满 18 岁及 70 岁以上免费",
+   "source": "src_tnm"
+  },
+  "queue": {
+   "weekday": [
+    5,
+    10,
+    5
+   ],
+   "weekend": [
+    10,
+    15,
+    10
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1500,
+   "stairs": false,
+   "note": "多栋展馆之间需步行",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "提供轮椅借用；无一般停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_teamlab",
+  "city": "tokyo",
+  "name": "teamLab Planets TOKYO",
+  "aliases": [
+   "teamLab",
+   "teamlab",
+   "丰洲"
+  ],
+  "area": "江东区·丰洲",
+  "lat": 35.6491,
+  "lng": 139.7898,
+  "tags": [
+   "艺术",
+   "展览",
+   "亲子"
+  ],
+  "indoor": true,
+  "rating": 5,
+  "visit_min": 90,
+  "hours": {
+   "open": "09:00",
+   "close": "22:00",
+   "last_entry": "21:00",
+   "closed_weekdays": [],
+   "note": "营业时间（偶有临时休馆）",
+   "source": "src_teamlab"
+  },
+  "ticket": {
+   "adult": 3800,
+   "senior": 3800,
+   "child": 1500,
+   "note": "当日票样例",
+   "source": "src_teamlab"
+  },
+  "queue": {
+   "weekday": [
+    15,
+    20,
+    20
+   ],
+   "weekend": [
+    30,
+    40,
+    40
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 800,
+   "stairs": false,
+   "note": "需赤足，部分区域涉水",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": false,
+   "note": "涉水区轮椅需走专用路线",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_shibuyasky",
+  "city": "tokyo",
+  "name": "SHIBUYA SKY",
+  "aliases": [
+   "涩谷SKY",
+   "SHIBUYA SKY",
+   "涩谷"
+  ],
+  "area": "涩谷区·涩谷站",
+  "lat": 35.6585,
+  "lng": 139.7022,
+  "tags": [
+   "观景",
+   "夜景",
+   "购物"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 60,
+  "hours": {
+   "open": "10:00",
+   "close": "22:30",
+   "last_entry": "21:20",
+   "closed_weekdays": [],
+   "note": "营业时间",
+   "source": "src_shibuya_sky"
+  },
+  "ticket": {
+   "adult": 2500,
+   "senior": 2500,
+   "child": 1200,
+   "note": "当日票样例",
+   "source": "src_shibuya_sky"
+  },
+  "queue": {
+   "weekday": [
+    10,
+    15,
+    30
+   ],
+   "weekend": [
+    20,
+    30,
+    45
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 400,
+   "stairs": false,
+   "note": "电梯直达",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "屋顶强风时关闭露天区域",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_tsukiji",
+  "city": "tokyo",
+  "name": "筑地场外市场",
+  "aliases": [
+   "筑地",
+   "筑地市场"
+  ],
+  "area": "中央区·筑地",
+  "lat": 35.6655,
+  "lng": 139.7707,
+  "tags": [
+   "美食",
+   "街区",
+   "购物"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 75,
+  "hours": {
+   "open": "07:00",
+   "close": "14:00",
+   "last_entry": "13:30",
+   "closed_weekdays": [
+    6,
+    2
+   ],
+   "note": "周日及部分周三休市（按休市处理）",
+   "source": "src_tsukiji"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费",
+   "source": "src_tsukiji"
+  },
+  "queue": {
+   "weekday": [
+    10,
+    15,
+    5
+   ],
+   "weekend": [
+    20,
+    25,
+    10
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1000,
+   "stairs": false,
+   "note": "巷道狭窄拥挤",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": false,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": false,
+   "note": "巷道狭窄，轮椅不便",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_lamatemple",
+  "city": "beijing",
+  "name": "雍和宫",
+  "aliases": [
+   "雍和宫"
+  ],
+  "area": "东城·雍和宫",
+  "lat": 39.947,
+  "lng": 116.417,
+  "tags": [
+   "历史",
+   "宗教",
+   "古建"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 90,
+  "hours": {
+   "open": "09:00",
+   "close": "16:30",
+   "last_entry": "16:00",
+   "closed_weekdays": [],
+   "note": "11 月–次年 3 月开放时间",
+   "source": "src_lamatemple"
+  },
+  "ticket": {
+   "adult": 25,
+   "senior": 13,
+   "child": 13,
+   "note": "门票",
+   "source": "src_lamatemple"
+  },
+  "queue": {
+   "weekday": [
+    10,
+    15,
+    10
+   ],
+   "weekend": [
+    25,
+    30,
+    20
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1200,
+   "stairs": true,
+   "note": "殿宇间有门槛和台阶",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": false,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "门槛较多，轮椅通行不便；周边停车困难",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_yuanmingyuan",
+  "city": "beijing",
+  "name": "圆明园遗址公园",
+  "aliases": [
+   "圆明园"
+  ],
+  "area": "海淀·圆明园",
+  "lat": 40.008,
+  "lng": 116.298,
+  "tags": [
+   "历史",
+   "自然",
+   "公园"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 150,
+  "hours": {
+   "open": "07:00",
+   "close": "17:30",
+   "last_entry": "16:30",
+   "closed_weekdays": [],
+   "note": "淡季开放时间",
+   "source": "src_yuanmingyuan"
+  },
+  "ticket": {
+   "adult": 10,
+   "senior": 5,
+   "child": 5,
+   "note": "大门票（西洋楼遗址另收费）",
+   "source": "src_yuanmingyuan"
+  },
+  "queue": {
+   "weekday": [
+    5,
+    10,
+    5
+   ],
+   "weekend": [
+    10,
+    15,
+    10
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 3,
+   "walk_m": 4000,
+   "stairs": false,
+   "note": "园区面积大，步行距离长；可乘电瓶车",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "主干道可轮椅通行；南门、东门有停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_cstm",
+  "city": "beijing",
+  "name": "中国科学技术馆",
+  "aliases": [
+   "科技馆",
+   "中国科技馆"
+  ],
+  "area": "朝阳·奥林匹克公园",
+  "lat": 40.004,
+  "lng": 116.392,
+  "tags": [
+   "博物馆",
+   "亲子",
+   "科学"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 150,
+  "hours": {
+   "open": "09:30",
+   "close": "17:00",
+   "last_entry": "16:00",
+   "closed_weekdays": [
+    0
+   ],
+   "note": "周一闭馆；需预约",
+   "source": "src_cstm"
+  },
+  "ticket": {
+   "adult": 30,
+   "senior": 15,
+   "child": 15,
+   "note": "主展厅门票",
+   "source": "src_cstm"
+  },
+  "queue": {
+   "weekday": [
+    20,
+    15,
+    10
+   ],
+   "weekend": [
+    40,
+    30,
+    20
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1500,
+   "stairs": false,
+   "note": "馆内平地，楼层间有电梯",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "提供轮椅借用；地下停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "bj_qianmen",
+  "city": "beijing",
+  "name": "前门大街",
+  "aliases": [
+   "前门",
+   "大栅栏"
+  ],
+  "area": "东城·前门",
+  "lat": 39.896,
+  "lng": 116.398,
+  "tags": [
+   "街区",
+   "美食",
+   "购物",
+   "历史"
+  ],
+  "indoor": false,
+  "rating": 3,
+  "visit_min": 60,
+  "hours": {
+   "open": "00:00",
+   "close": "23:59",
+   "last_entry": "22:00",
+   "closed_weekdays": [],
+   "note": "开放街区，商户约 10:00–22:00",
+   "source": "src_bj_district"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费开放街区",
+   "source": "src_bj_district"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 900,
+   "stairs": false,
+   "note": "步行街平路",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "步行街平整；周边停车紧张",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_botanical",
+  "city": "hangzhou",
+  "name": "杭州植物园",
+  "aliases": [
+   "植物园"
+  ],
+  "area": "西湖·玉泉",
+  "lat": 30.256,
+  "lng": 120.126,
+  "tags": [
+   "自然",
+   "公园",
+   "亲子"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 90,
+  "hours": {
+   "open": "07:00",
+   "close": "17:30",
+   "last_entry": "17:00",
+   "closed_weekdays": [],
+   "note": "开放时间",
+   "source": "src_hzbg"
+  },
+  "ticket": {
+   "adult": 10,
+   "senior": 5,
+   "child": 5,
+   "note": "门票",
+   "source": "src_hzbg"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    5,
+    0
+   ],
+   "weekend": [
+    5,
+    10,
+    5
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 2000,
+   "stairs": false,
+   "note": "园内道路平缓，局部坡道",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "桃源岭、玉泉门口有停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_silkmuseum",
+  "city": "hangzhou",
+  "name": "中国丝绸博物馆",
+  "aliases": [
+   "丝绸博物馆",
+   "丝博"
+  ],
+  "area": "西湖·玉皇山",
+  "lat": 30.226,
+  "lng": 120.155,
+  "tags": [
+   "博物馆",
+   "历史",
+   "艺术"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 90,
+  "hours": {
+   "open": "09:00",
+   "close": "17:00",
+   "last_entry": "16:30",
+   "closed_weekdays": [
+    0
+   ],
+   "note": "周一闭馆",
+   "source": "src_silkmuseum"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费",
+   "source": "src_silkmuseum"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    5,
+    0
+   ],
+   "weekend": [
+    5,
+    10,
+    5
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 900,
+   "stairs": false,
+   "note": "展馆平地",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "馆区停车场；提供轮椅借用",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_songcheng",
+  "city": "hangzhou",
+  "name": "宋城",
+  "aliases": [
+   "宋城",
+   "宋城千古情"
+  ],
+  "area": "西湖区·之江",
+  "lat": 30.174,
+  "lng": 120.105,
+  "tags": [
+   "历史",
+   "演出",
+   "亲子"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 180,
+  "hours": {
+   "open": "10:00",
+   "close": "21:00",
+   "last_entry": "19:30",
+   "closed_weekdays": [],
+   "note": "营业时间（演出场次以当日为准）",
+   "source": "src_songcheng"
+  },
+  "ticket": {
+   "adult": 320,
+   "senior": 320,
+   "child": 220,
+   "note": "含《宋城千古情》演出的样例价",
+   "source": "src_songcheng"
+  },
+  "queue": {
+   "weekday": [
+    15,
+    20,
+    20
+   ],
+   "weekend": [
+    30,
+    40,
+    40
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 2000,
+   "stairs": true,
+   "note": "仿古街区，部分台阶",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "景区大型停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "hz_hubin",
+  "city": "hangzhou",
+  "name": "湖滨步行街",
+  "aliases": [
+   "湖滨",
+   "湖滨步行街"
+  ],
+  "area": "上城·湖滨",
+  "lat": 30.258,
+  "lng": 120.165,
+  "tags": [
+   "街区",
+   "购物",
+   "美食",
+   "湖景"
+  ],
+  "indoor": false,
+  "rating": 3,
+  "visit_min": 60,
+  "hours": {
+   "open": "00:00",
+   "close": "23:59",
+   "last_entry": "22:00",
+   "closed_weekdays": [],
+   "note": "开放街区，商户约 10:00–22:00",
+   "source": "src_hz_westlake"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费开放街区",
+   "source": "src_hz_westlake"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 800,
+   "stairs": false,
+   "note": "步行街平路，紧邻西湖",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "湖滨银泰地下停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_tokyotower",
+  "city": "tokyo",
+  "name": "东京塔",
+  "aliases": [
+   "东京塔",
+   "東京タワー"
+  ],
+  "area": "港区·芝公园",
+  "lat": 35.6586,
+  "lng": 139.7454,
+  "tags": [
+   "观景",
+   "夜景",
+   "亲子"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 60,
+  "hours": {
+   "open": "09:00",
+   "close": "23:00",
+   "last_entry": "22:30",
+   "closed_weekdays": [],
+   "note": "主展望台营业时间",
+   "source": "src_tokyotower"
+  },
+  "ticket": {
+   "adult": 1200,
+   "senior": 1200,
+   "child": 700,
+   "note": "主展望台当日票样例",
+   "source": "src_tokyotower"
+  },
+  "queue": {
+   "weekday": [
+    10,
+    15,
+    20
+   ],
+   "weekend": [
+    20,
+    30,
+    40
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 400,
+   "stairs": false,
+   "note": "电梯直达",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "塔下有收费停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_ginza",
+  "city": "tokyo",
+  "name": "银座",
+  "aliases": [
+   "银座",
+   "銀座"
+  ],
+  "area": "中央区·银座",
+  "lat": 35.6717,
+  "lng": 139.765,
+  "tags": [
+   "购物",
+   "美食",
+   "街区"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 90,
+  "hours": {
+   "open": "00:00",
+   "close": "23:59",
+   "last_entry": "21:00",
+   "closed_weekdays": [],
+   "note": "开放街区，商户约 11:00–20:00；周末中央通步行者天国",
+   "source": "src_tokyo_district"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费开放街区",
+   "source": "src_tokyo_district"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 1500,
+   "stairs": false,
+   "note": "平整人行道",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "百货商场内有无障碍厕所与停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_miraikan",
+  "city": "tokyo",
+  "name": "日本科学未来馆",
+  "aliases": [
+   "未来馆",
+   "Miraikan"
+  ],
+  "area": "江东区·台场",
+  "lat": 35.6192,
+  "lng": 139.7764,
+  "tags": [
+   "博物馆",
+   "科学",
+   "亲子"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 120,
+  "hours": {
+   "open": "10:00",
+   "close": "17:00",
+   "last_entry": "16:30",
+   "closed_weekdays": [
+    1
+   ],
+   "note": "周二闭馆",
+   "source": "src_miraikan"
+  },
+  "ticket": {
+   "adult": 630,
+   "senior": 630,
+   "child": 210,
+   "note": "常设展门票",
+   "source": "src_miraikan"
+  },
+  "queue": {
+   "weekday": [
+    10,
+    10,
+    5
+   ],
+   "weekend": [
+    20,
+    20,
+    10
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 1000,
+   "stairs": false,
+   "note": "馆内平地，电梯连通",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "提供轮椅借用；台场周边有停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "tyo_shinjukugyoen",
+  "city": "tokyo",
+  "name": "新宿御苑",
+  "aliases": [
+   "新宿御苑"
+  ],
+  "area": "新宿区·新宿",
+  "lat": 35.6852,
+  "lng": 139.7101,
+  "tags": [
+   "自然",
+   "公园",
+   "园林"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 90,
+  "hours": {
+   "open": "09:00",
+   "close": "16:00",
+   "last_entry": "15:30",
+   "closed_weekdays": [
+    0
+   ],
+   "note": "10 月–次年 3 月开放时间；周一闭园",
+   "source": "src_shinjukugyoen"
+  },
+  "ticket": {
+   "adult": 500,
+   "senior": 250,
+   "child": 0,
+   "note": "门票（儿童与长者优惠为样例）",
+   "source": "src_shinjukugyoen"
+  },
+  "queue": {
+   "weekday": [
+    5,
+    10,
+    5
+   ],
+   "weekend": [
+    10,
+    15,
+    10
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 2500,
+   "stairs": false,
+   "note": "园内道路平坦，面积较大",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "大木户门旁有收费停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "sh_bund",
+  "city": "shanghai",
+  "name": "外滩",
+  "aliases": [
+   "外滩"
+  ],
+  "area": "黄浦·中山东一路",
+  "lat": 31.24,
+  "lng": 121.49,
+  "tags": [
+   "历史",
+   "夜景",
+   "观景",
+   "街区"
+  ],
+  "indoor": false,
+  "rating": 5,
+  "visit_min": 75,
+  "hours": {
+   "open": "00:00",
+   "close": "23:59",
+   "last_entry": "23:00",
+   "closed_weekdays": [],
+   "note": "开放区域",
+   "source": "src_sh_district"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费",
+   "source": "src_sh_district"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1500,
+   "stairs": true,
+   "note": "观景平台需上台阶，平台上为平路",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "观景平台有坡道；周边停车困难",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "sh_yuyuan",
+  "city": "shanghai",
+  "name": "豫园",
+  "aliases": [
+   "豫园",
+   "城隍庙"
+  ],
+  "area": "黄浦·老城厢",
+  "lat": 31.2272,
+  "lng": 121.4921,
+  "tags": [
+   "历史",
+   "园林",
+   "古建"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 90,
+  "hours": {
+   "open": "09:00",
+   "close": "16:30",
+   "last_entry": "16:00",
+   "closed_weekdays": [],
+   "note": "淡季开放时间",
+   "source": "src_yuyuan"
+  },
+  "ticket": {
+   "adult": 30,
+   "senior": 15,
+   "child": 15,
+   "note": "淡季门票",
+   "source": "src_yuyuan"
+  },
+  "queue": {
+   "weekday": [
+    15,
+    20,
+    15
+   ],
+   "weekend": [
+    30,
+    40,
+    30
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1200,
+   "stairs": true,
+   "note": "园林内假山、台阶、门槛较多",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": false,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "园林内轮椅不便；周边为老城厢，停车困难",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "sh_museum",
+  "city": "shanghai",
+  "name": "上海博物馆（人民广场馆）",
+  "aliases": [
+   "上海博物馆",
+   "上博"
+  ],
+  "area": "黄浦·人民广场",
+  "lat": 31.2286,
+  "lng": 121.4752,
+  "tags": [
+   "博物馆",
+   "历史",
+   "艺术"
+  ],
+  "indoor": true,
+  "rating": 5,
+  "visit_min": 120,
+  "hours": {
+   "open": "09:00",
+   "close": "17:00",
+   "last_entry": "16:00",
+   "closed_weekdays": [],
+   "note": "需预约；节假日安排以官网为准",
+   "source": "src_shmuseum"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费预约参观",
+   "source": "src_shmuseum"
+  },
+  "queue": {
+   "weekday": [
+    15,
+    20,
+    15
+   ],
+   "weekend": [
+    30,
+    40,
+    30
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 1200,
+   "stairs": false,
+   "note": "馆内平地，楼层间有电梯",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "提供轮椅借用；人民广场地下停车场需步行",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "sh_pearl",
+  "city": "shanghai",
+  "name": "东方明珠",
+  "aliases": [
+   "东方明珠",
+   "明珠塔"
+  ],
+  "area": "浦东·陆家嘴",
+  "lat": 31.2397,
+  "lng": 121.4998,
+  "tags": [
+   "观景",
+   "夜景",
+   "亲子"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 90,
+  "hours": {
+   "open": "09:00",
+   "close": "21:00",
+   "last_entry": "20:30",
+   "closed_weekdays": [],
+   "note": "营业时间",
+   "source": "src_orientalpearl"
+  },
+  "ticket": {
+   "adult": 199,
+   "senior": 199,
+   "child": 100,
+   "note": "观光层门票样例",
+   "source": "src_orientalpearl"
+  },
+  "queue": {
+   "weekday": [
+    20,
+    30,
+    30
+   ],
+   "weekend": [
+    40,
+    50,
+    50
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 600,
+   "stairs": false,
+   "note": "电梯直达",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "塔下有收费停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "sh_tower",
+  "city": "shanghai",
+  "name": "上海中心大厦观光厅",
+  "aliases": [
+   "上海中心",
+   "上海之巅"
+  ],
+  "area": "浦东·陆家嘴",
+  "lat": 31.2335,
+  "lng": 121.5055,
+  "tags": [
+   "观景",
+   "夜景"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 75,
+  "hours": {
+   "open": "09:00",
+   "close": "21:00",
+   "last_entry": "20:00",
+   "closed_weekdays": [],
+   "note": "营业时间",
+   "source": "src_shanghaitower"
+  },
+  "ticket": {
+   "adult": 180,
+   "senior": 180,
+   "child": 90,
+   "note": "观光厅门票样例",
+   "source": "src_shanghaitower"
+  },
+  "queue": {
+   "weekday": [
+    15,
+    20,
+    25
+   ],
+   "weekend": [
+    30,
+    40,
+    45
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 500,
+   "stairs": false,
+   "note": "超高速电梯直达",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "大厦地下停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "sh_sstm",
+  "city": "shanghai",
+  "name": "上海科技馆",
+  "aliases": [
+   "科技馆",
+   "上海科技馆"
+  ],
+  "area": "浦东·世纪广场",
+  "lat": 31.2195,
+  "lng": 121.5434,
+  "tags": [
+   "博物馆",
+   "科学",
+   "亲子"
+  ],
+  "indoor": true,
+  "rating": 4,
+  "visit_min": 150,
+  "hours": {
+   "open": "09:00",
+   "close": "17:15",
+   "last_entry": "15:30",
+   "closed_weekdays": [
+    0
+   ],
+   "note": "周一闭馆",
+   "source": "src_sstm"
+  },
+  "ticket": {
+   "adult": 45,
+   "senior": 22,
+   "child": 22,
+   "note": "门票",
+   "source": "src_sstm"
+  },
+  "queue": {
+   "weekday": [
+    20,
+    15,
+    10
+   ],
+   "weekend": [
+    40,
+    30,
+    20
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1800,
+   "stairs": false,
+   "note": "馆内平地，展区较大",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true,
+   "elevator": true,
+   "rest_seats": true,
+   "note": "提供轮椅借用；地下停车场",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "sh_tianzifang",
+  "city": "shanghai",
+  "name": "田子坊",
+  "aliases": [
+   "田子坊"
+  ],
+  "area": "黄浦·泰康路",
+  "lat": 31.2084,
+  "lng": 121.469,
+  "tags": [
+   "街区",
+   "艺术",
+   "美食",
+   "购物"
+  ],
+  "indoor": false,
+  "rating": 3,
+  "visit_min": 60,
+  "hours": {
+   "open": "10:00",
+   "close": "22:00",
+   "last_entry": "21:30",
+   "closed_weekdays": [],
+   "note": "商户营业时间",
+   "source": "src_sh_district"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费开放街区",
+   "source": "src_sh_district"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 1,
+   "walk_m": 700,
+   "stairs": false,
+   "note": "石库门弄堂，路面略窄",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": false,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": false,
+   "note": "弄堂狭窄，轮椅不便",
+   "source": "src_sample_access"
+  }
+ },
+ {
+  "id": "sh_wukang",
+  "city": "shanghai",
+  "name": "武康路",
+  "aliases": [
+   "武康路",
+   "武康大楼"
+  ],
+  "area": "徐汇·衡复风貌区",
+  "lat": 31.2069,
+  "lng": 121.4392,
+  "tags": [
+   "历史",
+   "街区",
+   "建筑"
+  ],
+  "indoor": false,
+  "rating": 4,
+  "visit_min": 75,
+  "hours": {
+   "open": "00:00",
+   "close": "23:59",
+   "last_entry": "22:00",
+   "closed_weekdays": [],
+   "note": "开放街区",
+   "source": "src_sh_district"
+  },
+  "ticket": {
+   "adult": 0,
+   "senior": 0,
+   "child": 0,
+   "note": "免费开放街区",
+   "source": "src_sh_district"
+  },
+  "queue": {
+   "weekday": [
+    0,
+    0,
+    0
+   ],
+   "weekend": [
+    0,
+    0,
+    0
+   ],
+   "source": "src_sample_queue"
+  },
+  "walking": {
+   "intensity": 2,
+   "walk_m": 1800,
+   "stairs": false,
+   "note": "梧桐小路平缓，适合慢走",
+   "source": "src_sample_walking"
+  },
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": false,
+   "aed": false,
+   "parking": false,
+   "elevator": false,
+   "rest_seats": true,
+   "note": "沿街缺少公共无障碍厕所；停车困难",
+   "source": "src_sample_access"
+  }
+ }
+]

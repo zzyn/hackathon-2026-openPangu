@@ -1,0 +1,410 @@
+[
+  {
+    "id": "src_dpm",
+    "kind": "official",
+    "title": "故宫博物院官网 · 参观须知",
+    "url": "https://www.dpm.org.cn/",
+    "covers": "开放时间、周一闭馆、淡季票价、实名预约",
+    "note": "淡季（11/1–3/31）规则，按官网公开信息整理"
+  },
+  {
+    "id": "src_chnmuseum",
+    "kind": "official",
+    "title": "中国国家博物馆官网 · 参观指南",
+    "url": "https://www.chnmuseum.cn/",
+    "covers": "开放时间、周一闭馆、免费预约",
+    "note": "按官网公开信息整理"
+  },
+  {
+    "id": "src_bjparks",
+    "kind": "official",
+    "title": "北京市公园管理中心 · 市属公园开放时间与票价",
+    "url": "https://gygl.beijing.gov.cn/",
+    "covers": "天坛、颐和园、景山、北海淡季开放时间与门票",
+    "note": "淡季规则，按公开信息整理"
+  },
+  {
+    "id": "src_capmuseum",
+    "kind": "official",
+    "title": "首都博物馆官网",
+    "url": "https://www.capitalmuseum.org.cn/",
+    "covers": "开放时间、周一闭馆、免费预约",
+    "note": "按官网公开信息整理"
+  },
+  {
+    "id": "src_bj_district",
+    "kind": "official",
+    "title": "北京市文化和旅游局 · 街区与景区介绍",
+    "url": "https://whlyj.beijing.gov.cn/",
+    "covers": "什刹海、南锣鼓巷、798 艺术区等开放街区",
+    "note": "开放街区无门票，营业时间指主要商户"
+  },
+  {
+    "id": "src_hz_westlake",
+    "kind": "official",
+    "title": "杭州西湖风景名胜区管委会官网",
+    "url": "https://westlake.hangzhou.gov.cn/",
+    "covers": "西湖免费开放区域、雷峰塔、灵隐飞来峰、苏堤开放时间与票价",
+    "note": "按公开信息整理"
+  },
+  {
+    "id": "src_zjmuseum",
+    "kind": "official",
+    "title": "浙江省博物馆官网",
+    "url": "https://www.zhejiangmuseum.com/",
+    "covers": "孤山馆区开放时间、周一闭馆、免费",
+    "note": "按官网公开信息整理"
+  },
+  {
+    "id": "src_teamuseum",
+    "kind": "official",
+    "title": "中国茶叶博物馆官网",
+    "url": "https://www.teamuseum.cn/",
+    "covers": "龙井馆区开放时间、周一闭馆、免费",
+    "note": "按官网公开信息整理"
+  },
+  {
+    "id": "src_xixi",
+    "kind": "official",
+    "title": "杭州西溪国家湿地公园官网",
+    "url": "https://www.xixiwetland.com.cn/",
+    "covers": "开放时间、门票",
+    "note": "按公开信息整理"
+  },
+  {
+    "id": "src_sensoji",
+    "kind": "official",
+    "title": "浅草寺官网",
+    "url": "https://www.senso-ji.jp/",
+    "covers": "本堂开放时间（10–3 月）、免费参拜",
+    "note": "按官网公开信息整理"
+  },
+  {
+    "id": "src_skytree",
+    "kind": "official",
+    "title": "东京晴空塔官网",
+    "url": "https://www.tokyo-skytree.jp/",
+    "covers": "营业时间、天望甲板门票",
+    "note": "票价随日期浮动，此处取工作日当日票样例"
+  },
+  {
+    "id": "src_meiji",
+    "kind": "official",
+    "title": "明治神宫官网",
+    "url": "https://www.meijijingu.or.jp/",
+    "covers": "开门时间随日出日落调整（取 11 月样例）、免费参拜",
+    "note": "按官网公开信息整理"
+  },
+  {
+    "id": "src_tnm",
+    "kind": "official",
+    "title": "东京国立博物馆官网",
+    "url": "https://www.tnm.jp/",
+    "covers": "开放时间、周一闭馆、综合文化展票价与免费对象",
+    "note": "按官网公开信息整理"
+  },
+  {
+    "id": "src_tokyo_parks",
+    "kind": "official",
+    "title": "东京都公园协会 · 上野恩赐公园",
+    "url": "https://www.tokyo-park.or.jp/",
+    "covers": "开放时间、免费入园",
+    "note": "按公开信息整理"
+  },
+  {
+    "id": "src_teamlab",
+    "kind": "official",
+    "title": "teamLab Planets TOKYO 官网",
+    "url": "https://www.teamlab.art/e/planets/",
+    "covers": "营业时间、门票",
+    "note": "票价随日期浮动，此处取样例价"
+  },
+  {
+    "id": "src_shibuya_sky",
+    "kind": "official",
+    "title": "SHIBUYA SKY 官网",
+    "url": "https://www.shibuya-scramble-square.com/sky/",
+    "covers": "营业时间、门票",
+    "note": "票价随时段浮动，此处取样例价"
+  },
+  {
+    "id": "src_tsukiji",
+    "kind": "official",
+    "title": "筑地场外市场官网",
+    "url": "https://www.tsukiji.or.jp/",
+    "covers": "营业时间、周日及部分周三休市",
+    "note": "按官网公开信息整理"
+  },
+  {
+    "id": "src_lamatemple",
+    "kind": "official",
+    "title": "雍和宫官网",
+    "url": "https://www.yonghegong.cn/",
+    "covers": "开放时间、门票",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_yuanmingyuan",
+    "kind": "official",
+    "title": "圆明园遗址公园官网",
+    "url": "http://www.yuanmingyuanpark.cn/",
+    "covers": "淡季开放时间、门票",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_cstm",
+    "kind": "official",
+    "title": "中国科学技术馆官网",
+    "url": "https://www.cstm.org.cn/",
+    "covers": "开放时间、周一闭馆、门票",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_hzbg",
+    "kind": "official",
+    "title": "杭州植物园官网",
+    "url": "http://www.hzbg.cn/",
+    "covers": "开放时间、门票",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_silkmuseum",
+    "kind": "official",
+    "title": "中国丝绸博物馆官网",
+    "url": "https://www.chinasilkmuseum.com/",
+    "covers": "开放时间、周一闭馆、免费",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_songcheng",
+    "kind": "official",
+    "title": "宋城景区官网",
+    "url": "https://www.songcn.com/",
+    "covers": "营业时间、门票（含演出）",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_tokyotower",
+    "kind": "official",
+    "title": "东京塔官网",
+    "url": "https://www.tokyotower.co.jp/",
+    "covers": "营业时间、主展望台门票",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_miraikan",
+    "kind": "official",
+    "title": "日本科学未来馆官网",
+    "url": "https://www.miraikan.jst.go.jp/",
+    "covers": "开放时间、周二闭馆、门票",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_shinjukugyoen",
+    "kind": "official",
+    "title": "新宿御苑（日本环境省）",
+    "url": "https://www.env.go.jp/garden/shinjukugyoen/",
+    "covers": "10 月–3 月开放时间、周一闭园、门票",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_tokyo_district",
+    "kind": "sample",
+    "title": "东京开放街区（样例）",
+    "url": "",
+    "covers": "银座等开放街区",
+    "note": "开放街区无门票，营业时间指主要商户"
+  },
+  {
+    "id": "src_sh_district",
+    "kind": "official",
+    "title": "上海市文化和旅游局 · 景区与街区",
+    "url": "https://whlyj.sh.gov.cn/",
+    "covers": "外滩、南京路、田子坊、武康路等开放街区",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_yuyuan",
+    "kind": "official",
+    "title": "豫园官网",
+    "url": "https://www.yugarden.com.cn/",
+    "covers": "开放时间、门票",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_shmuseum",
+    "kind": "official",
+    "title": "上海博物馆官网",
+    "url": "https://www.shanghaimuseum.net/",
+    "covers": "人民广场馆开放时间、免费预约",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_orientalpearl",
+    "kind": "official",
+    "title": "东方明珠官网",
+    "url": "https://www.orientalpearltower.com/",
+    "covers": "营业时间、观光门票",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_shanghaitower",
+    "kind": "official",
+    "title": "上海中心大厦观光厅官网",
+    "url": "https://www.shanghaitower.com/",
+    "covers": "营业时间、观光厅门票",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_sstm",
+    "kind": "official",
+    "title": "上海科技馆官网",
+    "url": "https://www.sstm.org.cn/",
+    "covers": "开放时间、周一闭馆、门票",
+    "note": "按公开信息整理，未逐条核对官网，见 docs/data-verification.md"
+  },
+  {
+    "id": "src_12306",
+    "kind": "official",
+    "title": "中国铁路 12306 · 车次与票价查询",
+    "url": "https://www.12306.cn/",
+    "covers": "城际高铁二等座票价区间、运行时长",
+    "note": "班次编号为样例（非真实车次），票价取公开票价区间中的样例值"
+  },
+  {
+    "id": "src_flight_sample",
+    "kind": "sample",
+    "title": "航班样例（演示数据）",
+    "url": "",
+    "covers": "上海—东京、上海—北京航班时刻与票价",
+    "note": "航班号为样例，价格为演示估值，非实时报价"
+  },
+  {
+    "id": "src_bj_taxi",
+    "kind": "official",
+    "title": "北京市交通委员会 · 出租汽车运价",
+    "url": "https://jtw.beijing.gov.cn/",
+    "covers": "起步价 13 元/3 km，续程 2.3 元/km",
+    "note": "未计夜间与低速等候费"
+  },
+  {
+    "id": "src_bj_subway",
+    "kind": "official",
+    "title": "北京地铁 · 计程票价规则",
+    "url": "https://www.bjsubway.com/",
+    "covers": "6 km 内 3 元，6–12 km 4 元，12–22 km 5 元，22–32 km 6 元",
+    "note": "按公开规则整理"
+  },
+  {
+    "id": "src_hz_taxi",
+    "kind": "sample",
+    "title": "杭州出租车运价（样例）",
+    "url": "",
+    "covers": "起步价与续程单价",
+    "note": "取公开报道中的运价样例，以实际计价器为准"
+  },
+  {
+    "id": "src_hz_metro",
+    "kind": "sample",
+    "title": "杭州地铁计程票价（样例）",
+    "url": "https://www.hzmetro.com/",
+    "covers": "分段票价",
+    "note": "按分段计价规则整理的样例"
+  },
+  {
+    "id": "src_sh_taxi",
+    "kind": "sample",
+    "title": "上海出租车运价（样例）",
+    "url": "",
+    "covers": "起步价与续程单价",
+    "note": "上海仅作为出发地，规划中未使用；取公开报道中的运价样例，以实际计价器为准"
+  },
+  {
+    "id": "src_sh_metro",
+    "kind": "sample",
+    "title": "上海地铁计程票价（样例）",
+    "url": "",
+    "covers": "分段票价",
+    "note": "上海仅作为出发地，规划中未使用；按分段计价规则整理的样例"
+  },
+  {
+    "id": "src_origin_fares",
+    "kind": "sample",
+    "title": "出发城市市内运价（样例）",
+    "url": "",
+    "covers": "广州、南京的出租车与地铁运价",
+    "note": "这些城市仅作为出发地，规划中未使用；为满足表结构填写的样例值"
+  },
+  {
+    "id": "src_tokyo_taxi",
+    "kind": "official",
+    "title": "东京出租车协会 · 运价",
+    "url": "https://www.taxi-tokyo.or.jp/",
+    "covers": "起步约 1.096 km 500 日元，之后每 255 m 100 日元",
+    "note": "未计时间距离并用费"
+  },
+  {
+    "id": "src_tokyo_metro",
+    "kind": "official",
+    "title": "东京地铁 · 票价",
+    "url": "https://www.tokyometro.jp/",
+    "covers": "IC 卡分段票价",
+    "note": "取分段票价样例"
+  },
+  {
+    "id": "src_sample_queue",
+    "kind": "sample",
+    "title": "排队时长样例",
+    "url": "",
+    "covers": "工作日/周末 × 上午/午间/下午 的入场排队估值（分钟）",
+    "note": "作者依据公开游记与平台热度整理的演示估值，非实时数据"
+  },
+  {
+    "id": "src_sample_walking",
+    "kind": "sample",
+    "title": "步行强度样例",
+    "url": "",
+    "covers": "园区内步行距离、强度等级（1 低 / 2 中 / 3 高）、是否有台阶",
+    "note": "依据景区平面图与公开介绍估算，未实地测量"
+  },
+  {
+    "id": "src_sample_access",
+    "kind": "sample",
+    "title": "无障碍 / AED / 停车标注样例",
+    "url": "",
+    "covers": "轮椅通行、无障碍厕所、AED、停车场、电梯、休息座椅",
+    "note": "依据场馆公开服务介绍整理，未实地核验；出行前请致电场馆确认"
+  },
+  {
+    "id": "src_sample_weather",
+    "kind": "sample",
+    "title": "天气样例（演示数据）",
+    "url": "",
+    "covers": "2026-11-14 至 2026-12-13 逐日天气",
+    "note": "演示用模拟天气，非真实预报；接入真实天气接口时替换 weather 表即可"
+  },
+  {
+    "id": "src_sample_hotel",
+    "kind": "sample",
+    "title": "酒店样例（虚构）",
+    "url": "",
+    "covers": "酒店名称、位置、价格、无障碍客房、停车、AED",
+    "note": "酒店为虚构样例，价格为演示估值"
+  },
+  {
+    "id": "src_sample_restaurant",
+    "kind": "sample",
+    "title": "餐厅样例（虚构）",
+    "url": "",
+    "covers": "餐厅名称、位置、营业时间、人均、无障碍设施",
+    "note": "餐厅为虚构样例，人均为演示估值"
+  },
+  {
+    "id": "src_model_constants",
+    "kind": "constant",
+    "title": "交通与体力模型常量（planner.py）",
+    "url": "",
+    "covers": "步行/打车/地铁/自驾速度、绕行系数、行动不便者步速、休息时长",
+    "note": "写在代码常量中，可审查、可调整"
+  }
+]

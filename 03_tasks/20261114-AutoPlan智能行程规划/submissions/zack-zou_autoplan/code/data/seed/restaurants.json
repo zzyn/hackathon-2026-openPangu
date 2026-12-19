@@ -1,0 +1,578 @@
+[
+ {
+  "id": "r_bj_wfj",
+  "city": "beijing",
+  "name": "王府井·京味小馆（样例）",
+  "cuisine": "京菜/烤鸭",
+  "lat": 39.914,
+  "lng": 116.411,
+  "open": "10:30",
+  "close": "21:30",
+  "avg_price": 120,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_bj_qm",
+  "city": "beijing",
+  "name": "前门·老字号面馆（样例）",
+  "cuisine": "炸酱面/小吃",
+  "lat": 39.899,
+  "lng": 116.398,
+  "open": "10:00",
+  "close": "21:00",
+  "avg_price": 45,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": false,
+   "aed": false,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_bj_sch",
+  "city": "beijing",
+  "name": "什刹海·湖畔饭庄（样例）",
+  "cuisine": "京菜",
+  "lat": 39.938,
+  "lng": 116.39,
+  "open": "11:00",
+  "close": "22:00",
+  "avg_price": 110,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_bj_jingshan",
+  "city": "beijing",
+  "name": "景山·宫廷点心铺（样例）",
+  "cuisine": "点心/小吃",
+  "lat": 39.924,
+  "lng": 116.399,
+  "open": "09:30",
+  "close": "20:00",
+  "avg_price": 60,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_bj_tiantan",
+  "city": "beijing",
+  "name": "天坛东门·家常菜馆（样例）",
+  "cuisine": "家常菜",
+  "lat": 39.883,
+  "lng": 116.418,
+  "open": "10:30",
+  "close": "21:00",
+  "avg_price": 70,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_bj_yhy",
+  "city": "beijing",
+  "name": "颐和园北宫门·农家菜（样例）",
+  "cuisine": "农家菜",
+  "lat": 40.003,
+  "lng": 116.276,
+  "open": "10:30",
+  "close": "20:30",
+  "avg_price": 80,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_bj_798",
+  "city": "beijing",
+  "name": "798·工厂咖啡简餐（样例）",
+  "cuisine": "西式简餐",
+  "lat": 39.9835,
+  "lng": 116.494,
+  "open": "10:00",
+  "close": "20:00",
+  "avg_price": 90,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_bj_fxm",
+  "city": "beijing",
+  "name": "复兴门·素食餐厅（样例）",
+  "cuisine": "素食",
+  "lat": 39.907,
+  "lng": 116.346,
+  "open": "11:00",
+  "close": "21:00",
+  "avg_price": 85,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_hz_gushan",
+  "city": "hangzhou",
+  "name": "孤山·湖畔杭帮菜（样例）",
+  "cuisine": "杭帮菜",
+  "lat": 30.253,
+  "lng": 120.145,
+  "open": "11:00",
+  "close": "20:30",
+  "avg_price": 150,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_hz_hefang",
+  "city": "hangzhou",
+  "name": "河坊街·片儿川面馆（样例）",
+  "cuisine": "面食/小吃",
+  "lat": 30.243,
+  "lng": 120.169,
+  "open": "09:00",
+  "close": "21:00",
+  "avg_price": 40,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": false,
+   "aed": false,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_hz_lingyin",
+  "city": "hangzhou",
+  "name": "灵隐·素斋馆（样例）",
+  "cuisine": "素斋",
+  "lat": 30.242,
+  "lng": 120.106,
+  "open": "10:30",
+  "close": "18:00",
+  "avg_price": 60,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_hz_longjing",
+  "city": "hangzhou",
+  "name": "龙井村·茶农菜（样例）",
+  "cuisine": "农家菜",
+  "lat": 30.234,
+  "lng": 120.125,
+  "open": "10:30",
+  "close": "20:00",
+  "avg_price": 90,
+  "access": {
+   "wheelchair": false,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_hz_xixi",
+  "city": "hangzhou",
+  "name": "西溪·湿地鱼庄（样例）",
+  "cuisine": "杭帮菜",
+  "lat": 30.27,
+  "lng": 120.068,
+  "open": "10:30",
+  "close": "20:30",
+  "avg_price": 100,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_hz_hubin",
+  "city": "hangzhou",
+  "name": "湖滨·江南小厨（样例）",
+  "cuisine": "杭帮菜",
+  "lat": 30.257,
+  "lng": 120.163,
+  "open": "10:30",
+  "close": "21:30",
+  "avg_price": 95,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_tyo_asakusa",
+  "city": "tokyo",
+  "name": "浅草·天妇罗食堂（样例）",
+  "cuisine": "天妇罗",
+  "lat": 35.712,
+  "lng": 139.796,
+  "open": "11:00",
+  "close": "20:30",
+  "avg_price": 2200,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_tyo_ueno",
+  "city": "tokyo",
+  "name": "上野·荞麦面屋（样例）",
+  "cuisine": "荞麦面",
+  "lat": 35.713,
+  "lng": 139.774,
+  "open": "11:00",
+  "close": "21:00",
+  "avg_price": 1300,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_tyo_shibuya",
+  "city": "tokyo",
+  "name": "涩谷·拉面横丁（样例）",
+  "cuisine": "拉面",
+  "lat": 35.659,
+  "lng": 139.701,
+  "open": "11:00",
+  "close": "23:00",
+  "avg_price": 1200,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_tyo_tsukiji",
+  "city": "tokyo",
+  "name": "筑地·海鲜丼（样例）",
+  "cuisine": "海鲜",
+  "lat": 35.665,
+  "lng": 139.771,
+  "open": "07:00",
+  "close": "14:00",
+  "avg_price": 3000,
+  "access": {
+   "wheelchair": false,
+   "accessible_toilet": false,
+   "aed": false,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_tyo_toyosu",
+  "city": "tokyo",
+  "name": "丰洲·寿司餐厅（样例）",
+  "cuisine": "寿司",
+  "lat": 35.651,
+  "lng": 139.793,
+  "open": "10:30",
+  "close": "21:00",
+  "avg_price": 2800,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_tyo_harajuku",
+  "city": "tokyo",
+  "name": "原宿·家庭洋食（样例）",
+  "cuisine": "洋食",
+  "lat": 35.67,
+  "lng": 139.703,
+  "open": "11:00",
+  "close": "21:30",
+  "avg_price": 1600,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_bj_yonghe",
+  "city": "beijing",
+  "name": "雍和宫·素斋小馆（样例）",
+  "cuisine": "素食",
+  "lat": 39.946,
+  "lng": 116.416,
+  "open": "10:30",
+  "close": "20:30",
+  "avg_price": 75,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_bj_qmdj",
+  "city": "beijing",
+  "name": "前门大街·烤鸭老店（样例）",
+  "cuisine": "京菜/烤鸭",
+  "lat": 39.8955,
+  "lng": 116.3985,
+  "open": "10:30",
+  "close": "21:30",
+  "avg_price": 150,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_hz_songcheng",
+  "city": "hangzhou",
+  "name": "宋城·杭帮小吃街（样例）",
+  "cuisine": "杭帮菜",
+  "lat": 30.1745,
+  "lng": 120.106,
+  "open": "10:00",
+  "close": "20:30",
+  "avg_price": 70,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_hz_yuquan",
+  "city": "hangzhou",
+  "name": "玉泉·湖畔茶餐厅（样例）",
+  "cuisine": "杭帮菜",
+  "lat": 30.255,
+  "lng": 120.128,
+  "open": "10:30",
+  "close": "20:00",
+  "avg_price": 85,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_tyo_ginza",
+  "city": "tokyo",
+  "name": "银座·寿司割烹（样例）",
+  "cuisine": "寿司",
+  "lat": 35.671,
+  "lng": 139.7655,
+  "open": "11:30",
+  "close": "21:30",
+  "avg_price": 4500,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_tyo_odaiba",
+  "city": "tokyo",
+  "name": "台场·拉面广场（样例）",
+  "cuisine": "拉面",
+  "lat": 35.625,
+  "lng": 139.775,
+  "open": "11:00",
+  "close": "21:00",
+  "avg_price": 1300,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_sh_yuyuan",
+  "city": "shanghai",
+  "name": "豫园·本帮菜馆（样例）",
+  "cuisine": "本帮菜",
+  "lat": 31.2265,
+  "lng": 121.4915,
+  "open": "10:30",
+  "close": "21:00",
+  "avg_price": 130,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_sh_bund",
+  "city": "shanghai",
+  "name": "外滩·江景餐厅（样例）",
+  "cuisine": "本帮菜",
+  "lat": 31.2385,
+  "lng": 121.4895,
+  "open": "11:00",
+  "close": "22:00",
+  "avg_price": 260,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_sh_peoples",
+  "city": "shanghai",
+  "name": "人民广场·小笼包店（样例）",
+  "cuisine": "小笼包/点心",
+  "lat": 31.23,
+  "lng": 121.476,
+  "open": "07:00",
+  "close": "20:00",
+  "avg_price": 50,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": false,
+   "aed": false,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_sh_lujiazui",
+  "city": "shanghai",
+  "name": "陆家嘴·粤菜酒家（样例）",
+  "cuisine": "粤菜",
+  "lat": 31.237,
+  "lng": 121.502,
+  "open": "11:00",
+  "close": "21:30",
+  "avg_price": 180,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_sh_xuhui",
+  "city": "shanghai",
+  "name": "衡复·西式简餐（样例）",
+  "cuisine": "西式简餐",
+  "lat": 31.2075,
+  "lng": 121.44,
+  "open": "10:00",
+  "close": "21:00",
+  "avg_price": 110,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": false,
+   "parking": false
+  },
+  "source": "src_sample_restaurant"
+ },
+ {
+  "id": "r_sh_sstm",
+  "city": "shanghai",
+  "name": "世纪广场·家常菜馆（样例）",
+  "cuisine": "本帮菜",
+  "lat": 31.22,
+  "lng": 121.542,
+  "open": "10:30",
+  "close": "20:30",
+  "avg_price": 90,
+  "access": {
+   "wheelchair": true,
+   "accessible_toilet": true,
+   "aed": true,
+   "parking": true
+  },
+  "source": "src_sample_restaurant"
+ }
+]

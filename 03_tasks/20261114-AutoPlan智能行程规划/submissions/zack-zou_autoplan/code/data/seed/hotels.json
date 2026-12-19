@@ -1,0 +1,218 @@
+[
+ {
+  "id": "h_bj_wfj",
+  "city": "beijing",
+  "name": "王府井·晨光酒店（样例）",
+  "area": "东城·王府井",
+  "lat": 39.915,
+  "lng": 116.41,
+  "tier": "舒适型",
+  "rating": 4.6,
+  "price_per_night": 680,
+  "access": {
+   "accessible_room": true,
+   "parking": true,
+   "aed": true,
+   "elevator": true
+  },
+  "source": "src_sample_hotel"
+ },
+ {
+  "id": "h_bj_qm",
+  "city": "beijing",
+  "name": "前门·胡同院落客栈（样例）",
+  "area": "东城·前门",
+  "lat": 39.897,
+  "lng": 116.399,
+  "tier": "经济型",
+  "rating": 4.4,
+  "price_per_night": 420,
+  "access": {
+   "accessible_room": false,
+   "parking": false,
+   "aed": false,
+   "elevator": false
+  },
+  "source": "src_sample_hotel"
+ },
+ {
+  "id": "h_bj_nz",
+  "city": "beijing",
+  "name": "南站·畅行酒店（样例）",
+  "area": "丰台·北京南站",
+  "lat": 39.868,
+  "lng": 116.38,
+  "tier": "经济型",
+  "rating": 4.2,
+  "price_per_night": 360,
+  "access": {
+   "accessible_room": true,
+   "parking": true,
+   "aed": false,
+   "elevator": true
+  },
+  "source": "src_sample_hotel"
+ },
+ {
+  "id": "h_hz_hb",
+  "city": "hangzhou",
+  "name": "湖滨·望湖酒店（样例）",
+  "area": "上城·湖滨",
+  "lat": 30.258,
+  "lng": 120.164,
+  "tier": "高档型",
+  "rating": 4.7,
+  "price_per_night": 880,
+  "access": {
+   "accessible_room": true,
+   "parking": true,
+   "aed": true,
+   "elevator": true
+  },
+  "source": "src_sample_hotel"
+ },
+ {
+  "id": "h_hz_east",
+  "city": "hangzhou",
+  "name": "东站·便捷酒店（样例）",
+  "area": "上城·杭州东站",
+  "lat": 30.289,
+  "lng": 120.21,
+  "tier": "经济型",
+  "rating": 4.3,
+  "price_per_night": 320,
+  "access": {
+   "accessible_room": true,
+   "parking": true,
+   "aed": false,
+   "elevator": true
+  },
+  "source": "src_sample_hotel"
+ },
+ {
+  "id": "h_tyo_asakusa",
+  "city": "tokyo",
+  "name": "浅草·河畔酒店（样例）",
+  "area": "台东区·浅草",
+  "lat": 35.711,
+  "lng": 139.795,
+  "tier": "舒适型",
+  "rating": 4.5,
+  "price_per_night": 18000,
+  "access": {
+   "accessible_room": true,
+   "parking": false,
+   "aed": true,
+   "elevator": true
+  },
+  "source": "src_sample_hotel"
+ },
+ {
+  "id": "h_tyo_ueno",
+  "city": "tokyo",
+  "name": "上野·商务酒店（样例）",
+  "area": "台东区·上野",
+  "lat": 35.712,
+  "lng": 139.777,
+  "tier": "经济型",
+  "rating": 4.2,
+  "price_per_night": 12000,
+  "access": {
+   "accessible_room": false,
+   "parking": false,
+   "aed": false,
+   "elevator": true
+  },
+  "source": "src_sample_hotel"
+ },
+ {
+  "id": "h_tyo_station",
+  "city": "tokyo",
+  "name": "东京站·丸之内酒店（样例）",
+  "area": "千代田区·丸之内",
+  "lat": 35.6812,
+  "lng": 139.766,
+  "tier": "高档型",
+  "rating": 4.8,
+  "price_per_night": 32000,
+  "access": {
+   "accessible_room": true,
+   "parking": true,
+   "aed": true,
+   "elevator": true
+  },
+  "source": "src_sample_hotel"
+ },
+ {
+  "id": "h_sh_bund",
+  "city": "shanghai",
+  "name": "外滩·江畔酒店（样例）",
+  "area": "黄浦·外滩",
+  "lat": 31.237,
+  "lng": 121.488,
+  "tier": "高档型",
+  "rating": 4.7,
+  "price_per_night": 980,
+  "access": {
+   "accessible_room": true,
+   "parking": true,
+   "aed": true,
+   "elevator": true
+  },
+  "source": "src_sample_hotel"
+ },
+ {
+  "id": "h_sh_peoples",
+  "city": "shanghai",
+  "name": "人民广场·城市酒店（样例）",
+  "area": "黄浦·人民广场",
+  "lat": 31.231,
+  "lng": 121.473,
+  "tier": "舒适型",
+  "rating": 4.5,
+  "price_per_night": 620,
+  "access": {
+   "accessible_room": true,
+   "parking": false,
+   "aed": true,
+   "elevator": true
+  },
+  "source": "src_sample_hotel"
+ },
+ {
+  "id": "h_sh_hongqiao",
+  "city": "shanghai",
+  "name": "虹桥·商旅酒店（样例）",
+  "area": "闵行·虹桥枢纽",
+  "lat": 31.196,
+  "lng": 121.323,
+  "tier": "经济型",
+  "rating": 4.2,
+  "price_per_night": 380,
+  "access": {
+   "accessible_room": true,
+   "parking": true,
+   "aed": false,
+   "elevator": true
+  },
+  "source": "src_sample_hotel"
+ },
+ {
+  "id": "h_hz_xixi",
+  "city": "hangzhou",
+  "name": "西溪·湿地度假酒店（样例）",
+  "area": "西湖区·西溪",
+  "lat": 30.27,
+  "lng": 120.07,
+  "tier": "舒适型",
+  "rating": 4.5,
+  "price_per_night": 560,
+  "access": {
+   "accessible_room": true,
+   "parking": true,
+   "aed": true,
+   "elevator": true
+  },
+  "source": "src_sample_hotel"
+ }
+]

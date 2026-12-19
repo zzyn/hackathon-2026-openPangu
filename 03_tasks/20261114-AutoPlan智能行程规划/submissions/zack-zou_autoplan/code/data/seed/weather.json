@@ -1,0 +1,1202 @@
+[
+{
+"city": "beijing",
+"date": "2026-11-14",
+"condition": "晴",
+"temp_min": 0,
+"temp_max": 11,
+"precip_prob": 8,
+"wind_level": 5,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-15",
+"condition": "晴",
+"temp_min": 0,
+"temp_max": 12,
+"precip_prob": 0,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-16",
+"condition": "多云",
+"temp_min": -2,
+"temp_max": 10,
+"precip_prob": 12,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-17",
+"condition": "阴",
+"temp_min": -1,
+"temp_max": 11,
+"precip_prob": 33,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-18",
+"condition": "晴",
+"temp_min": 0,
+"temp_max": 10,
+"precip_prob": 2,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-19",
+"condition": "小雨",
+"temp_min": -1,
+"temp_max": 8,
+"precip_prob": 73,
+"wind_level": 5,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-20",
+"condition": "中雨",
+"temp_min": 0,
+"temp_max": 10,
+"precip_prob": 86,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-21",
+"condition": "晴",
+"temp_min": 0,
+"temp_max": 10,
+"precip_prob": 7,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-22",
+"condition": "晴",
+"temp_min": 0,
+"temp_max": 9,
+"precip_prob": 1,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-23",
+"condition": "多云",
+"temp_min": -2,
+"temp_max": 11,
+"precip_prob": 20,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-24",
+"condition": "小雨",
+"temp_min": -2,
+"temp_max": 6,
+"precip_prob": 77,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-25",
+"condition": "晴",
+"temp_min": -3,
+"temp_max": 8,
+"precip_prob": 2,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-26",
+"condition": "多云",
+"temp_min": -2,
+"temp_max": 10,
+"precip_prob": 16,
+"wind_level": 5,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-27",
+"condition": "晴",
+"temp_min": -3,
+"temp_max": 10,
+"precip_prob": 9,
+"wind_level": 5,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-28",
+"condition": "多云",
+"temp_min": 0,
+"temp_max": 9,
+"precip_prob": 13,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-29",
+"condition": "晴",
+"temp_min": -1,
+"temp_max": 9,
+"precip_prob": 1,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-11-30",
+"condition": "小雨",
+"temp_min": -1,
+"temp_max": 7,
+"precip_prob": 73,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-01",
+"condition": "晴",
+"temp_min": -3,
+"temp_max": 9,
+"precip_prob": 9,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-02",
+"condition": "阴",
+"temp_min": -3,
+"temp_max": 10,
+"precip_prob": 31,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-03",
+"condition": "小雨",
+"temp_min": -4,
+"temp_max": 8,
+"precip_prob": 76,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-04",
+"condition": "多云",
+"temp_min": -4,
+"temp_max": 9,
+"precip_prob": 15,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-05",
+"condition": "晴",
+"temp_min": -3,
+"temp_max": 8,
+"precip_prob": 2,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-06",
+"condition": "阴",
+"temp_min": -2,
+"temp_max": 8,
+"precip_prob": 32,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-07",
+"condition": "晴",
+"temp_min": -2,
+"temp_max": 8,
+"precip_prob": 9,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-08",
+"condition": "小雨",
+"temp_min": -4,
+"temp_max": 7,
+"precip_prob": 74,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-09",
+"condition": "小雨",
+"temp_min": -5,
+"temp_max": 4,
+"precip_prob": 70,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-10",
+"condition": "小雨",
+"temp_min": -3,
+"temp_max": 4,
+"precip_prob": 70,
+"wind_level": 5,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-11",
+"condition": "晴",
+"temp_min": -3,
+"temp_max": 9,
+"precip_prob": 1,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-12",
+"condition": "多云",
+"temp_min": -4,
+"temp_max": 5,
+"precip_prob": 14,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "beijing",
+"date": "2026-12-13",
+"condition": "多云",
+"temp_min": -4,
+"temp_max": 8,
+"precip_prob": 15,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-14",
+"condition": "多云",
+"temp_min": 7,
+"temp_max": 18,
+"precip_prob": 20,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-15",
+"condition": "多云",
+"temp_min": 8,
+"temp_max": 17,
+"precip_prob": 12,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-16",
+"condition": "小雨",
+"temp_min": 10,
+"temp_max": 14,
+"precip_prob": 71,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-17",
+"condition": "多云",
+"temp_min": 8,
+"temp_max": 17,
+"precip_prob": 13,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-18",
+"condition": "晴",
+"temp_min": 7,
+"temp_max": 16,
+"precip_prob": 10,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-19",
+"condition": "多云",
+"temp_min": 8,
+"temp_max": 16,
+"precip_prob": 15,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-20",
+"condition": "多云",
+"temp_min": 9,
+"temp_max": 19,
+"precip_prob": 19,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-21",
+"condition": "小雨",
+"temp_min": 8,
+"temp_max": 16,
+"precip_prob": 77,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-22",
+"condition": "多云",
+"temp_min": 6,
+"temp_max": 17,
+"precip_prob": 19,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-23",
+"condition": "晴",
+"temp_min": 10,
+"temp_max": 17,
+"precip_prob": 3,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-24",
+"condition": "阴",
+"temp_min": 7,
+"temp_max": 15,
+"precip_prob": 32,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-25",
+"condition": "多云",
+"temp_min": 6,
+"temp_max": 15,
+"precip_prob": 17,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-26",
+"condition": "晴",
+"temp_min": 5,
+"temp_max": 15,
+"precip_prob": 5,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-27",
+"condition": "晴",
+"temp_min": 6,
+"temp_max": 15,
+"precip_prob": 8,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-28",
+"condition": "晴",
+"temp_min": 5,
+"temp_max": 16,
+"precip_prob": 6,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-29",
+"condition": "晴",
+"temp_min": 6,
+"temp_max": 17,
+"precip_prob": 4,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-11-30",
+"condition": "晴",
+"temp_min": 8,
+"temp_max": 17,
+"precip_prob": 6,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-01",
+"condition": "多云",
+"temp_min": 6,
+"temp_max": 14,
+"precip_prob": 18,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-02",
+"condition": "小雨",
+"temp_min": 5,
+"temp_max": 14,
+"precip_prob": 71,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-03",
+"condition": "多云",
+"temp_min": 7,
+"temp_max": 17,
+"precip_prob": 18,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-04",
+"condition": "晴",
+"temp_min": 4,
+"temp_max": 15,
+"precip_prob": 5,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-05",
+"condition": "多云",
+"temp_min": 7,
+"temp_max": 16,
+"precip_prob": 16,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-06",
+"condition": "晴",
+"temp_min": 5,
+"temp_max": 13,
+"precip_prob": 1,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-07",
+"condition": "阴",
+"temp_min": 4,
+"temp_max": 14,
+"precip_prob": 31,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-08",
+"condition": "多云",
+"temp_min": 6,
+"temp_max": 16,
+"precip_prob": 20,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-09",
+"condition": "中雨",
+"temp_min": 7,
+"temp_max": 12,
+"precip_prob": 94,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-10",
+"condition": "晴",
+"temp_min": 5,
+"temp_max": 13,
+"precip_prob": 3,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-11",
+"condition": "小雨",
+"temp_min": 6,
+"temp_max": 12,
+"precip_prob": 75,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-12",
+"condition": "晴",
+"temp_min": 6,
+"temp_max": 14,
+"precip_prob": 10,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "hangzhou",
+"date": "2026-12-13",
+"condition": "多云",
+"temp_min": 7,
+"temp_max": 13,
+"precip_prob": 20,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-14",
+"condition": "晴",
+"temp_min": 10,
+"temp_max": 15,
+"precip_prob": 8,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-15",
+"condition": "阴",
+"temp_min": 8,
+"temp_max": 18,
+"precip_prob": 31,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-16",
+"condition": "小雨",
+"temp_min": 10,
+"temp_max": 14,
+"precip_prob": 70,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-17",
+"condition": "晴",
+"temp_min": 10,
+"temp_max": 17,
+"precip_prob": 10,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-18",
+"condition": "晴",
+"temp_min": 7,
+"temp_max": 14,
+"precip_prob": 6,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-19",
+"condition": "晴",
+"temp_min": 8,
+"temp_max": 15,
+"precip_prob": 5,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-20",
+"condition": "晴",
+"temp_min": 10,
+"temp_max": 18,
+"precip_prob": 2,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-21",
+"condition": "中雨",
+"temp_min": 7,
+"temp_max": 12,
+"precip_prob": 88,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-22",
+"condition": "多云",
+"temp_min": 9,
+"temp_max": 14,
+"precip_prob": 11,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-23",
+"condition": "阴",
+"temp_min": 8,
+"temp_max": 16,
+"precip_prob": 33,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-24",
+"condition": "小雨",
+"temp_min": 7,
+"temp_max": 12,
+"precip_prob": 80,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-25",
+"condition": "小雨",
+"temp_min": 8,
+"temp_max": 14,
+"precip_prob": 74,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-26",
+"condition": "多云",
+"temp_min": 6,
+"temp_max": 16,
+"precip_prob": 15,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-27",
+"condition": "阴",
+"temp_min": 8,
+"temp_max": 14,
+"precip_prob": 31,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-28",
+"condition": "多云",
+"temp_min": 5,
+"temp_max": 16,
+"precip_prob": 17,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-29",
+"condition": "晴",
+"temp_min": 5,
+"temp_max": 13,
+"precip_prob": 0,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-11-30",
+"condition": "小雨",
+"temp_min": 5,
+"temp_max": 11,
+"precip_prob": 76,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-01",
+"condition": "多云",
+"temp_min": 7,
+"temp_max": 15,
+"precip_prob": 14,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-02",
+"condition": "多云",
+"temp_min": 5,
+"temp_max": 15,
+"precip_prob": 11,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-03",
+"condition": "晴",
+"temp_min": 5,
+"temp_max": 12,
+"precip_prob": 8,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-04",
+"condition": "多云",
+"temp_min": 5,
+"temp_max": 15,
+"precip_prob": 16,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-05",
+"condition": "多云",
+"temp_min": 6,
+"temp_max": 13,
+"precip_prob": 15,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-06",
+"condition": "晴",
+"temp_min": 4,
+"temp_max": 15,
+"precip_prob": 7,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-07",
+"condition": "晴",
+"temp_min": 6,
+"temp_max": 14,
+"precip_prob": 0,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-08",
+"condition": "阴",
+"temp_min": 3,
+"temp_max": 12,
+"precip_prob": 35,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-09",
+"condition": "晴",
+"temp_min": 5,
+"temp_max": 12,
+"precip_prob": 10,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-10",
+"condition": "小雨",
+"temp_min": 4,
+"temp_max": 12,
+"precip_prob": 76,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-11",
+"condition": "晴",
+"temp_min": 4,
+"temp_max": 13,
+"precip_prob": 0,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-12",
+"condition": "多云",
+"temp_min": 5,
+"temp_max": 15,
+"precip_prob": 14,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "tokyo",
+"date": "2026-12-13",
+"condition": "多云",
+"temp_min": 5,
+"temp_max": 12,
+"precip_prob": 14,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-14",
+"condition": "晴",
+"temp_min": 10,
+"temp_max": 18,
+"precip_prob": 7,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-15",
+"condition": "多云",
+"temp_min": 10,
+"temp_max": 18,
+"precip_prob": 12,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-16",
+"condition": "多云",
+"temp_min": 10,
+"temp_max": 16,
+"precip_prob": 11,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-17",
+"condition": "小雨",
+"temp_min": 9,
+"temp_max": 15,
+"precip_prob": 71,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-18",
+"condition": "小雨",
+"temp_min": 8,
+"temp_max": 16,
+"precip_prob": 75,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-19",
+"condition": "多云",
+"temp_min": 10,
+"temp_max": 15,
+"precip_prob": 15,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-20",
+"condition": "多云",
+"temp_min": 8,
+"temp_max": 16,
+"precip_prob": 10,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-21",
+"condition": "小雨",
+"temp_min": 7,
+"temp_max": 16,
+"precip_prob": 75,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-22",
+"condition": "晴",
+"temp_min": 9,
+"temp_max": 14,
+"precip_prob": 3,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-23",
+"condition": "多云",
+"temp_min": 8,
+"temp_max": 15,
+"precip_prob": 17,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-24",
+"condition": "阴",
+"temp_min": 6,
+"temp_max": 14,
+"precip_prob": 26,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-25",
+"condition": "小雨",
+"temp_min": 9,
+"temp_max": 13,
+"precip_prob": 74,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-26",
+"condition": "晴",
+"temp_min": 6,
+"temp_max": 16,
+"precip_prob": 2,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-27",
+"condition": "小雨",
+"temp_min": 8,
+"temp_max": 12,
+"precip_prob": 79,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-28",
+"condition": "多云",
+"temp_min": 7,
+"temp_max": 14,
+"precip_prob": 18,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-29",
+"condition": "晴",
+"temp_min": 6,
+"temp_max": 16,
+"precip_prob": 7,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-11-30",
+"condition": "多云",
+"temp_min": 8,
+"temp_max": 16,
+"precip_prob": 20,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-01",
+"condition": "多云",
+"temp_min": 5,
+"temp_max": 13,
+"precip_prob": 19,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-02",
+"condition": "晴",
+"temp_min": 5,
+"temp_max": 16,
+"precip_prob": 3,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-03",
+"condition": "阴",
+"temp_min": 8,
+"temp_max": 16,
+"precip_prob": 25,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-04",
+"condition": "小雨",
+"temp_min": 4,
+"temp_max": 13,
+"precip_prob": 76,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-05",
+"condition": "多云",
+"temp_min": 5,
+"temp_max": 15,
+"precip_prob": 18,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-06",
+"condition": "多云",
+"temp_min": 4,
+"temp_max": 13,
+"precip_prob": 14,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-07",
+"condition": "多云",
+"temp_min": 4,
+"temp_max": 15,
+"precip_prob": 11,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-08",
+"condition": "晴",
+"temp_min": 4,
+"temp_max": 15,
+"precip_prob": 3,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-09",
+"condition": "中雨",
+"temp_min": 5,
+"temp_max": 10,
+"precip_prob": 92,
+"wind_level": 4,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-10",
+"condition": "多云",
+"temp_min": 5,
+"temp_max": 14,
+"precip_prob": 20,
+"wind_level": 3,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-11",
+"condition": "晴",
+"temp_min": 6,
+"temp_max": 13,
+"precip_prob": 4,
+"wind_level": 1,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-12",
+"condition": "多云",
+"temp_min": 4,
+"temp_max": 12,
+"precip_prob": 20,
+"wind_level": 2,
+"source": "src_sample_weather"
+},
+{
+"city": "shanghai",
+"date": "2026-12-13",
+"condition": "阴",
+"temp_min": 4,
+"temp_max": 12,
+"precip_prob": 26,
+"wind_level": 2,
+"source": "src_sample_weather"
+}
+]

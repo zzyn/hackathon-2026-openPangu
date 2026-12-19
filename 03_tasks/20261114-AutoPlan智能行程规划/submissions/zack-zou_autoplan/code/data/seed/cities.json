@@ -1,0 +1,57 @@
+[
+  {
+    "id": "beijing", "local_cuisines": ["京菜", "烤鸭", "炸酱面"], "name": "北京", "country": "中国", "currency": "CNY", "lat": 39.9087, "lng": 116.3975,
+    "taxi": {"base_fare": 13, "base_km": 3, "per_km": 2.3, "source": "src_bj_taxi"},
+    "metro": {"tiers": [[6, 3], [12, 4], [22, 5], [32, 6]], "extra_per_20km": 1, "source": "src_bj_subway"},
+    "hubs": [
+      {"id": "bj_south", "name": "北京南站", "kind": "rail", "lat": 39.8652, "lng": 116.3786},
+      {"id": "bj_pek", "name": "北京首都国际机场", "kind": "air", "lat": 40.0799, "lng": 116.6031}
+    ]
+  },
+  {
+    "id": "hangzhou", "local_cuisines": ["杭帮菜", "片儿川"], "name": "杭州", "country": "中国", "currency": "CNY", "lat": 30.2741, "lng": 120.1551,
+    "taxi": {"base_fare": 13, "base_km": 3, "per_km": 2.5, "source": "src_hz_taxi"},
+    "metro": {"tiers": [[4, 2], [8, 3], [12, 4], [18, 5], [24, 6]], "extra_per_20km": 1, "source": "src_hz_metro"},
+    "hubs": [
+      {"id": "hz_east", "name": "杭州东站", "kind": "rail", "lat": 30.2905, "lng": 120.2125},
+      {"id": "hz_hgh", "name": "杭州萧山国际机场", "kind": "air", "lat": 30.2295, "lng": 120.4344}
+    ]
+  },
+  {
+    "id": "tokyo", "local_cuisines": ["天妇罗", "寿司", "荞麦面", "拉面", "海鲜"], "name": "东京", "country": "日本", "currency": "JPY", "lat": 35.6812, "lng": 139.7671,
+    "taxi": {"base_fare": 500, "base_km": 1.096, "per_km": 392, "source": "src_tokyo_taxi"},
+    "metro": {"tiers": [[6, 180], [11, 210], [19, 260], [27, 300], [40, 330]], "extra_per_20km": 0, "source": "src_tokyo_metro"},
+    "hubs": [
+      {"id": "tyo_hnd", "name": "羽田机场", "kind": "air", "lat": 35.5494, "lng": 139.7798}
+    ]
+  },
+  {
+    "id": "shanghai", "local_cuisines": ["本帮菜"], "name": "上海", "country": "中国", "currency": "CNY", "lat": 31.2304, "lng": 121.4737,
+    "taxi": {"base_fare": 16, "base_km": 3, "per_km": 2.7, "source": "src_sh_taxi"},
+    "metro": {"tiers": [[6, 3], [16, 4], [26, 5]], "extra_per_20km": 1, "source": "src_sh_metro"},
+    "hubs": [
+      {"id": "sh_hongqiao", "name": "上海虹桥站", "kind": "rail", "lat": 31.1945, "lng": 121.3203},
+      {"id": "sh_pvg", "name": "上海浦东国际机场", "kind": "air", "lat": 31.1443, "lng": 121.8083}
+    ]
+  },
+  {
+    "id": "guangzhou", "local_cuisines": ["粤菜", "早茶"], "name": "广州", "country": "中国", "currency": "CNY", "lat": 23.1291, "lng": 113.2644,
+    "taxi": {"base_fare": 12, "base_km": 3, "per_km": 2.6, "source": "src_origin_fares"},
+    "metro": {"tiers": [[4, 2], [12, 4], [24, 6]], "extra_per_20km": 1, "source": "src_origin_fares"},
+    "origin_only": true,
+    "hubs": [
+      {"id": "gz_south", "name": "广州南站", "kind": "rail", "lat": 22.9902, "lng": 113.2683},
+      {"id": "gz_can", "name": "广州白云国际机场", "kind": "air", "lat": 23.3924, "lng": 113.2988}
+    ]
+  },
+  {
+    "id": "nanjing", "local_cuisines": ["金陵菜", "鸭血粉丝汤"], "name": "南京", "country": "中国", "currency": "CNY", "lat": 32.0603, "lng": 118.7969,
+    "taxi": {"base_fare": 11, "base_km": 3, "per_km": 2.4, "source": "src_origin_fares"},
+    "metro": {"tiers": [[10, 2], [16, 3], [22, 4]], "extra_per_20km": 1, "source": "src_origin_fares"},
+    "origin_only": true,
+    "hubs": [
+      {"id": "nj_south", "name": "南京南站", "kind": "rail", "lat": 31.9692, "lng": 118.7976},
+      {"id": "nj_nkg", "name": "南京禄口国际机场", "kind": "air", "lat": 31.7420, "lng": 118.8620}
+    ]
+  }
+]

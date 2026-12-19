@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>差旅方案编排 Agent</title>
+<style>
+  :root {
+    --bg: #0f172a; --bg-grad: #1e293b; --panel: #1e293bcc; --border: #334155; --inset: #0b1222;
+    --text: #e5e7eb; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #6366f1;
+    --ok: #22c55e; --warn: #f59e0b; --bad: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(160deg, var(--bg) 0%, var(--bg-grad) 100%) fixed;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 16px 48px; }
+  header { text-align: center; margin-bottom: 24px; }
+  h1 { margin: 0 0 6px; font-size: 30px; background: linear-gradient(90deg, #38bdf8, #818cf8);
+       -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  .panel h2 { margin: 0 0 14px; font-size: 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+  .panel h2 small { font-weight: 400; color: var(--muted); font-size: 12px; }
+
+  .input-row { display: flex; gap: 10px; }
+  #req { flex: 1; min-width: 0; padding: 13px 16px; font-size: 16px; color: var(--text); background: var(--inset);
+         border: 1.5px solid #475569; border-radius: 10px; outline: none; }
+  #req:focus { border-color: var(--accent); }
+  #go { padding: 0 26px; font-size: 16px; font-weight: 600; color: #fff; border: none; border-radius: 10px; cursor: pointer;
+        background: linear-gradient(90deg, #0ea5e9, var(--accent-2)); white-space: nowrap; }
+  #go:disabled { opacity: .6; cursor: wait; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; font-size: 13px; color: var(--muted); align-items: center; }
+  .opts label { cursor: pointer; user-select: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chips button { padding: 4px 10px; font-size: 12px; color: var(--muted); background: transparent; cursor: pointer;
+                  border: 1px solid #475569; border-radius: 999px; }
+  .chips button:hover { color: var(--text); border-color: var(--accent); }
+  #error { margin-top: 10px; color: #fca5a5; font-size: 14px; min-height: 1em; }
+  #status { color: var(--muted); font-size: 13px; }
+
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .step { background: var(--inset); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; font-size: 13px; color: var(--muted); }
+  .step b { display: block; font-size: 18px; margin-bottom: 2px; }
+  .step.active { border-color: var(--accent); color: var(--text); animation: pulse 1.2s ease-in-out infinite; }
+  .step.done { border-color: var(--ok); color: var(--text); }
+  .step.done b::after { content: " ✓"; color: var(--ok); font-size: 14px; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 3px #38bdf833; } }
+
+  #log { margin: 12px 0 0; padding: 0; list-style: none; font-size: 13px; font-family: ui-monospace, Menlo, monospace; }
+  #log li { padding: 5px 0; border-bottom: 1px dashed #334155; color: var(--muted); word-break: break-all; }
+  #log li .fn { color: var(--accent); }
+  #log li.err { color: #fca5a5; }
+
+  details.think { margin-top: 12px; }
+  details.think summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  #thinking { white-space: pre-wrap; font-size: 13px; color: #a5b4fc; max-height: 220px; overflow: auto;
+              background: var(--inset); border-radius: 8px; padding: 10px; margin-top: 8px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .card { background: var(--inset); border-radius: 10px; padding: 14px; }
+  .card .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .card .main { font-size: 18px; font-weight: 700; }
+  .card .sub { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+  .price { color: var(--accent); }
+  .budget { margin-top: 12px; }
+  .bar { height: 12px; background: #334155; border-radius: 999px; overflow: hidden; display: flex; }
+  .bar span { height: 100%; }
+  .bar .f { background: #38bdf8; } .bar .h { background: #a78bfa; }
+  .legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+  .badge.ok { background: #14532d; color: #86efac; } .badge.bad { background: #7f1d1d; color: #fca5a5; }
+  .badge.mode { background: #1e3a8a; color: #bfdbfe; font-weight: 400; }
+  #answer { line-height: 1.75; font-size: 15px; }
+  #answer h3 { font-size: 15px; margin: 14px 0 4px; color: #93c5fd; }
+  #answer ul { margin: 4px 0; padding-left: 20px; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 720px) {
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+    .input-row { flex-direction: column; }
+    #go { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>差旅方案编排 Agent</h1>
+    <p>一句话描述出差需求，openPangu 自动 查航班 → 查酒店 → 算预算 → 输出方案</p>
+  </header>
+
+  <section class="panel">
+    <div class="input-row">
+      <input id="req" maxlength="100" placeholder="例如：下周三从北京去深圳见客户，两天，预算5000">
+      <button id="go">生成方案</button>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="thinking" checked> 🧠 深度思考</label>
+      <label><input type="checkbox" id="offline"> 离线规则模式（不调用模型）</label>
+      <span id="status"></span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="error"></div>
+  </section>
+
+  <section class="panel">
+    <h2>编排过程 <small id="elapsed"></small></h2>
+    <div class="steps">
+      <div class="step" data-step="parse_trip"><b>① 解析</b>需求理解</div>
+      <div class="step" data-step="search_flight"><b>② 查航班</b>去程 + 返程</div>
+      <div class="step" data-step="search_hotel"><b>③ 查酒店</b>按晚数</div>
+      <div class="step" data-step="calc_budget"><b>④ 算预算</b>与预算比对</div>
+      <div class="step" data-step="final"><b>⑤ 出方案</b>推荐组合</div>
+    </div>
+    <ul id="log"></ul>
+    <details class="think hidden" id="think-box" open>
+      <summary>思考过程 <span id="think-len"></span></summary>
+      <div id="thinking"></div>
+    </details>
+  </section>
+
+  <section class="panel hidden" id="result">
+    <h2>推荐方案 <span><span class="badge mode" id="mode"></span> <span class="badge" id="verdict"></span></span></h2>
+    <div class="grid">
+      <div class="card"><div class="label">去程航班</div><div class="main" id="out-main"></div><div class="sub" id="out-sub"></div></div>
+      <div class="card"><div class="label">返程航班</div><div class="main" id="back-main"></div><div class="sub" id="back-sub"></div></div>
+      <div class="card"><div class="label">酒店</div><div class="main" id="hotel-main"></div><div class="sub" id="hotel-sub"></div></div>
+    </div>
+    <div class="card budget">
+      <div class="label">预算核算</div>
+      <div class="bar"><span class="f" id="bar-f"></span><span class="h" id="bar-h"></span></div>
+      <div class="legend"><span id="formula"></span><span id="remain"></span></div>
+    </div>
+    <div class="card budget"><div class="label">Agent 方案说明</div><div id="answer"></div></div>
+  </section>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const STEP_ORDER = ["parse_trip", "search_flight", "search_hotel", "calc_budget", "final"];
+let timer = null;
+
+function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+async function init() {
+  if (load("thinking") !== null) $("thinking").checked = load("thinking") === "1";
+  $("thinking").onchange = () => store("thinking", $("thinking").checked ? "1" : "0");
+  try {
+    const meta = await (await fetch("/api/meta")).json();
+    meta.examples.forEach((t) => {
+      const b = document.createElement("button");
+      b.textContent = t;
+      b.onclick = () => { $("req").value = t; $("req").focus(); };
+      $("chips").appendChild(b);
+    });
+    if (!meta.hasApiKey) {
+      $("offline").checked = true;
+      $("offline").disabled = true;
+      $("status").textContent = "服务端未配置 OPENPANGU_API_KEY，仅可使用离线模式";
+    } else {
+      $("status").textContent = "模型：" + meta.model;
+    }
+  } catch (e) { $("error").textContent = "无法连接服务"; }
+  // 支持 ?q=需求 直接发起规划，便于分享演示链接
+  const q = new URLSearchParams(location.search).get("q");
+  if (q) { $("req").value = q; run(); }
+}
+
+function setStep(name) {
+  const idx = STEP_ORDER.indexOf(name);
+  document.querySelectorAll(".step").forEach((el) => {
+    const i = STEP_ORDER.indexOf(el.dataset.step);
+    el.classList.toggle("done", i < idx || (name === "done"));
+    el.classList.toggle("active", i === idx && name !== "done");
+  });
+}
+
+function summarize(name, r) {
+  if (r.error) return "错误：" + r.error;
+  if (name === "parse_trip") return `${r.origin ?? "?"}→${r.destination ?? "?"}，${r.depart_date ?? "?"} 出发，${r.days ?? "?"} 天 ${r.nights ?? "?"} 晚，预算 ¥${r.budget ?? "?"}`;
+  if (name === "search_flight") { const f = r.flights[0]; return `${r.count} 个航班，最低 ¥${f.price}（${f.flight_no} ${f.depart_time}）`; }
+  if (name === "search_hotel") return `${r.count} 家酒店，¥${r.hotels[0].price_per_night} 起/晚`;
+  if (name === "calc_budget") return r.formula;
+  return "";
+}
+
+function logLine(html, cls) {
+  const li = document.createElement("li");
+  li.innerHTML = html;
+  if (cls) li.className = cls;
+  $("log").appendChild(li);
+  return li;
+}
+
+function renderMarkdown(md) {
+  const out = [];
+  let inList = false;
+  for (const raw of md.split("\n")) {
+    const line = raw.trim();
+    const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    if (/^[-*] /.test(line)) {
+      if (!inList) { out.push("<ul>"); inList = true; }
+      out.push("<li>" + inline(line.slice(2)) + "</li>");
+      continue;
+    }
+    if (inList) { out.push("</ul>"); inList = false; }
+    if (/^#{1,6} /.test(line)) out.push("<h3>" + inline(line.replace(/^#+ /, "")) + "</h3>");
+    else if (line) out.push("<div>" + inline(line) + "</div>");
+  }
+  if (inList) out.push("</ul>");
+  return out.join("");
+}
+
+function renderFinal(ev) {
+  $("result").classList.remove("hidden");
+  $("mode").textContent = ev.mode === "agent" ? "openPangu 编排" : "离线规则编排";
+  $("answer").innerHTML = renderMarkdown(ev.answer);
+  const p = ev.plan;
+  document.querySelectorAll(".grid, .budget:not(:last-child)").forEach((el) => el.classList.toggle("hidden", !p));
+  if (!p) { $("verdict").textContent = ""; $("verdict").className = "badge"; return; }
+  const flight = (f, m, s) => {
+    $(m).innerHTML = `${esc(f.flight_no)} <span class="price">¥${f.price}</span>`;
+    $(s).innerHTML = `${esc(f.airline)}<br>${esc(f.date)} ${esc(f.depart_time)} → ${esc(f.arrive_time)}<br>余票 ${f.seats_left}`;
+  };
+  flight(p.outbound, "out-main", "out-sub");
+  flight(p.return, "back-main", "back-sub");
+  if (p.hotel) {
+    $("hotel-main").innerHTML = `${esc(p.hotel.name)}`;
+    $("hotel-sub").innerHTML = `${esc(p.hotel.tier)} · 评分 ${p.hotel.rating} · ${esc(p.hotel.district)}<br><span class="price">¥${p.hotel.price_per_night}</span> × ${p.nights} 晚 = ¥${p.hotel_total}`;
+  } else {
+    $("hotel-main").textContent = "无需住宿";
+    $("hotel-sub").textContent = "当天往返";
+  }
+  const scale = Math.max(p.total, p.budget);
+  $("bar-f").style.width = (p.flight_total / scale * 100) + "%";
+  $("bar-h").style.width = (p.hotel_total / scale * 100) + "%";
+  $("formula").textContent = p.formula;
+  $("remain").textContent = p.within_budget ? `结余 ¥${p.remaining}` : `超出 ¥${p.over_amount}`;
+  $("verdict").textContent = p.within_budget ? "✅ 预算内" : "⚠️ 超标";
+  $("verdict").className = "badge " + (p.within_budget ? "ok" : "bad");
+}
+
+async function run() {
+  const text = $("req").value.trim();
+  if (!text) { $("error").textContent = "请输入差旅需求"; return; }
+  $("error").textContent = "";
+  $("log").innerHTML = "";
+  $("thinking").textContent = "";
+  $("think-len").textContent = "";
+  $("think-box").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("go").disabled = true;
+  setStep("parse_trip");
+  const started = Date.now();
+  timer = setInterval(() => { $("elapsed").textContent = ((Date.now() - started) / 1000).toFixed(0) + " 秒"; }, 500);
+  let pending = null;
+  try {
+    const resp = await fetch("/api/plan/stream", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, thinking: $("thinking").checked, offline: $("offline").checked }),
+    });
+    if (!resp.ok) { const e = await resp.json().catch(() => ({})); throw new Error(e.error || "请求失败：" + resp.status); }
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+        if (!chunk.startsWith("data: ")) continue;
+        const ev = JSON.parse(chunk.slice(6));
+        if (ev.type === "reasoning") {
+          $("think-box").classList.remove("hidden");
+          $("thinking").textContent += ev.delta;
+          $("thinking").scrollTop = $("thinking").scrollHeight;
+          $("think-len").textContent = `（${$("thinking").textContent.length} 字）`;
+        } else if (ev.type === "retry") {
+          logLine("↻ " + esc(ev.message) + "，正在重试…", "err");
+        } else if (ev.type === "tool_call") {
+          setStep(ev.name);
+          const args = Object.entries(ev.arguments).map(([k, v]) => `${k}=${esc(v)}`).join(", ");
+          pending = logLine(`→ <span class="fn">${esc(ev.name)}</span>(${args})`);
+        } else if (ev.type === "tool_result") {
+          const s = summarize(ev.name, ev.result);
+          if (pending) pending.innerHTML += `<br>&nbsp;&nbsp;← ${esc(s)}`;
+          if (ev.result.error && pending) pending.classList.add("err");
+        } else if (ev.type === "final") {
+          setStep("done");
+          renderFinal(ev);
+        } else if (ev.type === "error") {
+          throw new Error(ev.message);
+        }
+      }
+    }
+  } catch (e) {
+    $("error").textContent = e.message;
+    document.querySelectorAll(".step.active").forEach((el) => el.classList.remove("active"));
+  } finally {
+    clearInterval(timer);
+    $("go").disabled = false;
+  }
+}
+
+$("go").onclick = run;
+$("req").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) run(); });
+init();
+</script>
+</body>
+</html>

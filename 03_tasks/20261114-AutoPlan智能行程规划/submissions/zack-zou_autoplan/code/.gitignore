@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+# 临时数据库：由 db.py 根据 data/seed/*.json 重建
+*.db
+*.db-journal
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo

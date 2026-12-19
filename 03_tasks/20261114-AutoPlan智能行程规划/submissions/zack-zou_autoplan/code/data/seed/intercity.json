@@ -1,0 +1,614 @@
+[
+  {
+    "id": "rail_sh_hz",
+    "from": "shanghai",
+    "to": "hangzhou",
+    "mode": "高铁",
+    "from_hub": "sh_hongqiao",
+    "to_hub": "hz_east",
+    "duration_min": 50,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 73,
+      "senior": 73,
+      "child": 37
+    },
+    "currency": "CNY",
+    "code_prefix": "样例G-HZ",
+    "outbound": [
+      "06:50",
+      "07:20",
+      "07:45",
+      "08:15",
+      "08:40",
+      "09:10",
+      "09:40",
+      "10:20",
+      "15:30",
+      "16:10",
+      "16:45",
+      "17:20",
+      "17:55",
+      "18:30",
+      "19:05",
+      "19:40",
+      "20:20",
+      "21:00"
+    ],
+    "inbound": [
+      "06:50",
+      "07:20",
+      "07:45",
+      "08:15",
+      "08:40",
+      "09:10",
+      "09:40",
+      "10:20",
+      "15:30",
+      "16:10",
+      "16:45",
+      "17:20",
+      "17:55",
+      "18:30",
+      "19:05",
+      "19:40",
+      "20:20",
+      "21:00"
+    ],
+    "source": "src_12306"
+  },
+  {
+    "id": "rail_sh_bj",
+    "from": "shanghai",
+    "to": "beijing",
+    "mode": "高铁",
+    "from_hub": "sh_hongqiao",
+    "to_hub": "bj_south",
+    "duration_min": 270,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 604,
+      "senior": 604,
+      "child": 302
+    },
+    "currency": "CNY",
+    "code_prefix": "样例G-BJ",
+    "outbound": [
+      "07:00",
+      "08:00",
+      "09:00",
+      "10:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00"
+    ],
+    "inbound": [
+      "07:00",
+      "08:00",
+      "09:00",
+      "10:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00"
+    ],
+    "source": "src_12306"
+  },
+  {
+    "id": "air_sh_bj",
+    "from": "shanghai",
+    "to": "beijing",
+    "mode": "飞机",
+    "from_hub": "sh_pvg",
+    "to_hub": "bj_pek",
+    "duration_min": 135,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 1100,
+      "senior": 1100,
+      "child": 550
+    },
+    "currency": "CNY",
+    "code_prefix": "样例MU-BJ",
+    "outbound": [
+      "07:30",
+      "09:30",
+      "12:30",
+      "14:00",
+      "15:30",
+      "17:00",
+      "19:30"
+    ],
+    "inbound": [
+      "07:30",
+      "09:30",
+      "12:30",
+      "14:00",
+      "15:30",
+      "17:00",
+      "19:30"
+    ],
+    "source": "src_flight_sample"
+  },
+  {
+    "id": "air_sh_tyo",
+    "from": "shanghai",
+    "to": "tokyo",
+    "mode": "飞机",
+    "from_hub": "sh_pvg",
+    "to_hub": "tyo_hnd",
+    "duration_min": 175,
+    "tz_shift_min": 60,
+    "price": {
+      "adult": 2600,
+      "senior": 2600,
+      "child": 2000
+    },
+    "currency": "CNY",
+    "code_prefix": "样例NH-TYO",
+    "outbound": [
+      "08:30",
+      "13:00",
+      "14:30",
+      "19:00"
+    ],
+    "inbound": [
+      "08:30",
+      "13:00",
+      "14:30",
+      "19:00"
+    ],
+    "source": "src_flight_sample"
+  },
+  {
+    "id": "rail_hz_bj",
+    "from": "hangzhou",
+    "to": "beijing",
+    "mode": "高铁",
+    "from_hub": "hz_east",
+    "to_hub": "bj_south",
+    "duration_min": 300,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 626,
+      "senior": 626,
+      "child": 313
+    },
+    "currency": "CNY",
+    "code_prefix": "样例G-HB",
+    "outbound": [
+      "07:15",
+      "09:15",
+      "11:15",
+      "12:30",
+      "14:30",
+      "16:30"
+    ],
+    "inbound": [
+      "07:15",
+      "09:15",
+      "11:15",
+      "12:30",
+      "14:30",
+      "16:30"
+    ],
+    "source": "src_12306"
+  },
+  {
+    "id": "air_bj_tyo",
+    "from": "beijing",
+    "to": "tokyo",
+    "mode": "飞机",
+    "from_hub": "bj_pek",
+    "to_hub": "tyo_hnd",
+    "duration_min": 200,
+    "tz_shift_min": 60,
+    "price": {
+      "adult": 2800,
+      "senior": 2800,
+      "child": 2200
+    },
+    "currency": "CNY",
+    "code_prefix": "样例CA-TYO",
+    "outbound": [
+      "08:30",
+      "12:30",
+      "13:30",
+      "17:30"
+    ],
+    "inbound": [
+      "08:30",
+      "12:30",
+      "13:30",
+      "17:30"
+    ],
+    "source": "src_flight_sample"
+  },
+  {
+    "id": "air_hz_tyo",
+    "from": "hangzhou",
+    "to": "tokyo",
+    "mode": "飞机",
+    "from_hub": "hz_hgh",
+    "to_hub": "tyo_hnd",
+    "duration_min": 170,
+    "tz_shift_min": 60,
+    "price": {
+      "adult": 2400,
+      "senior": 2400,
+      "child": 1800
+    },
+    "currency": "CNY",
+    "code_prefix": "样例MU-HTY",
+    "outbound": [
+      "09:00",
+      "13:00",
+      "14:00",
+      "18:30"
+    ],
+    "inbound": [
+      "09:00",
+      "13:00",
+      "14:00",
+      "18:30"
+    ],
+    "source": "src_flight_sample"
+  },
+  {
+    "id": "air_hz_bj",
+    "from": "hangzhou",
+    "to": "beijing",
+    "mode": "飞机",
+    "from_hub": "hz_hgh",
+    "to_hub": "bj_pek",
+    "duration_min": 140,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 1000,
+      "senior": 1000,
+      "child": 500
+    },
+    "currency": "CNY",
+    "code_prefix": "样例CA-HB",
+    "outbound": [
+      "07:40",
+      "09:30",
+      "11:40",
+      "14:30",
+      "16:40",
+      "19:30"
+    ],
+    "inbound": [
+      "07:40",
+      "09:30",
+      "11:40",
+      "14:30",
+      "16:40",
+      "19:30"
+    ],
+    "source": "src_flight_sample"
+  },
+  {
+    "id": "rail_gz_bj",
+    "from": "guangzhou",
+    "to": "beijing",
+    "mode": "高铁",
+    "from_hub": "gz_south",
+    "to_hub": "bj_south",
+    "duration_min": 480,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 862,
+      "senior": 862,
+      "child": 431
+    },
+    "currency": "CNY",
+    "code_prefix": "样例G-GB",
+    "outbound": [
+      "07:00",
+      "08:00",
+      "10:00",
+      "13:00"
+    ],
+    "inbound": [
+      "07:00",
+      "08:00",
+      "10:00",
+      "13:00"
+    ],
+    "source": "src_12306"
+  },
+  {
+    "id": "air_gz_bj",
+    "from": "guangzhou",
+    "to": "beijing",
+    "mode": "飞机",
+    "from_hub": "gz_can",
+    "to_hub": "bj_pek",
+    "duration_min": 195,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 1300,
+      "senior": 1300,
+      "child": 650
+    },
+    "currency": "CNY",
+    "code_prefix": "样例CZ-GB",
+    "outbound": [
+      "07:30",
+      "10:30",
+      "11:00",
+      "14:30",
+      "15:00",
+      "19:00"
+    ],
+    "inbound": [
+      "07:30",
+      "10:30",
+      "11:00",
+      "14:30",
+      "15:00",
+      "19:00"
+    ],
+    "source": "src_flight_sample"
+  },
+  {
+    "id": "air_gz_hz",
+    "from": "guangzhou",
+    "to": "hangzhou",
+    "mode": "飞机",
+    "from_hub": "gz_can",
+    "to_hub": "hz_hgh",
+    "duration_min": 135,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 900,
+      "senior": 900,
+      "child": 450
+    },
+    "currency": "CNY",
+    "code_prefix": "样例CZ-GH",
+    "outbound": [
+      "07:20",
+      "10:30",
+      "12:20",
+      "15:30",
+      "17:20",
+      "20:00"
+    ],
+    "inbound": [
+      "07:20",
+      "10:30",
+      "12:20",
+      "15:30",
+      "17:20",
+      "20:00"
+    ],
+    "source": "src_flight_sample"
+  },
+  {
+    "id": "air_gz_tyo",
+    "from": "guangzhou",
+    "to": "tokyo",
+    "mode": "飞机",
+    "from_hub": "gz_can",
+    "to_hub": "tyo_hnd",
+    "duration_min": 240,
+    "tz_shift_min": 60,
+    "price": {
+      "adult": 3000,
+      "senior": 3000,
+      "child": 2300
+    },
+    "currency": "CNY",
+    "code_prefix": "样例CZ-GT",
+    "outbound": [
+      "08:00",
+      "13:30",
+      "14:00",
+      "18:00"
+    ],
+    "inbound": [
+      "08:00",
+      "13:30",
+      "14:00",
+      "18:00"
+    ],
+    "source": "src_flight_sample"
+  },
+  {
+    "id": "rail_nj_hz",
+    "from": "nanjing",
+    "to": "hangzhou",
+    "mode": "高铁",
+    "from_hub": "nj_south",
+    "to_hub": "hz_east",
+    "duration_min": 75,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 117,
+      "senior": 117,
+      "child": 59
+    },
+    "currency": "CNY",
+    "code_prefix": "样例G-NH",
+    "outbound": [
+      "06:45",
+      "07:15",
+      "07:45",
+      "08:20",
+      "09:00",
+      "15:30",
+      "16:30",
+      "17:30",
+      "18:30",
+      "19:30",
+      "20:30"
+    ],
+    "inbound": [
+      "06:45",
+      "07:15",
+      "07:45",
+      "08:20",
+      "09:00",
+      "15:30",
+      "16:30",
+      "17:30",
+      "18:30",
+      "19:30",
+      "20:30"
+    ],
+    "source": "src_12306"
+  },
+  {
+    "id": "rail_nj_bj",
+    "from": "nanjing",
+    "to": "beijing",
+    "mode": "高铁",
+    "from_hub": "nj_south",
+    "to_hub": "bj_south",
+    "duration_min": 225,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 443,
+      "senior": 443,
+      "child": 222
+    },
+    "currency": "CNY",
+    "code_prefix": "样例G-NB",
+    "outbound": [
+      "07:00",
+      "08:30",
+      "10:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "16:00",
+      "18:00"
+    ],
+    "inbound": [
+      "07:00",
+      "08:30",
+      "10:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "16:00",
+      "18:00"
+    ],
+    "source": "src_12306"
+  },
+  {
+    "id": "air_nj_tyo",
+    "from": "nanjing",
+    "to": "tokyo",
+    "mode": "飞机",
+    "from_hub": "nj_nkg",
+    "to_hub": "tyo_hnd",
+    "duration_min": 165,
+    "tz_shift_min": 60,
+    "price": {
+      "adult": 2500,
+      "senior": 2500,
+      "child": 1900
+    },
+    "currency": "CNY",
+    "code_prefix": "样例NH-NT",
+    "outbound": [
+      "09:30",
+      "14:30"
+    ],
+    "inbound": [
+      "09:30",
+      "14:30"
+    ],
+    "source": "src_flight_sample"
+  },
+  {
+    "id": "rail_nj_sh",
+    "from": "nanjing",
+    "to": "shanghai",
+    "mode": "高铁",
+    "from_hub": "nj_south",
+    "to_hub": "sh_hongqiao",
+    "duration_min": 70,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 135,
+      "senior": 135,
+      "child": 68
+    },
+    "currency": "CNY",
+    "code_prefix": "样例G-NS",
+    "outbound": [
+      "06:40",
+      "07:10",
+      "07:40",
+      "08:10",
+      "08:45",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ],
+    "inbound": [
+      "06:40",
+      "07:10",
+      "07:40",
+      "08:10",
+      "08:45",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00"
+    ],
+    "source": "src_12306"
+  },
+  {
+    "id": "air_gz_sh",
+    "from": "guangzhou",
+    "to": "shanghai",
+    "mode": "飞机",
+    "from_hub": "gz_can",
+    "to_hub": "sh_pvg",
+    "duration_min": 140,
+    "tz_shift_min": 0,
+    "price": {
+      "adult": 1000,
+      "senior": 1000,
+      "child": 500
+    },
+    "currency": "CNY",
+    "code_prefix": "样例CZ-GS",
+    "outbound": [
+      "07:30",
+      "10:00",
+      "11:30",
+      "15:00",
+      "16:30",
+      "19:30"
+    ],
+    "inbound": [
+      "07:30",
+      "10:00",
+      "11:30",
+      "15:00",
+      "16:30",
+      "19:30"
+    ],
+    "source": "src_flight_sample"
+  }
+]
