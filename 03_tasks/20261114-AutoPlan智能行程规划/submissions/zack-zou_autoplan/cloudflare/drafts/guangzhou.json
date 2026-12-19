@@ -1,0 +1,1452 @@
+{
+	"city": "guangzhou",
+	"pois": [
+		{
+			"id": "gz_cantontower",
+			"city": "guangzhou",
+			"name": "广州塔",
+			"aliases": [],
+			"area": "海珠区",
+			"lat": 23.10903,
+			"lng": 113.3191,
+			"tags": ["观景", "夜景", "地标"],
+			"indoor": true,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B00140WBI1",
+				"name": "广州塔",
+				"type": "风景名胜;风景名胜;国家级景点|购物服务;服装鞋帽皮具店;服装鞋帽皮具店",
+				"address": "赤岗街道新鸿社区阅江西路222号",
+				"district": "海珠区",
+				"business_area": "赤岗",
+				"location_gcj02": "113.324521,23.106428",
+				"rating": "4.8",
+				"opentime": "周一至周日 09:30-22:30 最晚进入22:00",
+				"tel": "020-89338222"
+			}
+		},
+		{
+			"id": "gz_chenclan",
+			"city": "guangzhou",
+			"name": "广东民间工艺博物馆",
+			"aliases": [],
+			"area": "荔湾区",
+			"lat": 23.12983,
+			"lng": 113.24012,
+			"tags": ["历史", "古建", "艺术"],
+			"indoor": true,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B00140B59N",
+				"name": "广东民间工艺博物馆",
+				"type": "科教文化服务;博物馆;博物馆",
+				"address": "恩龙里34号",
+				"district": "荔湾区",
+				"business_area": "康王路",
+				"location_gcj02": "113.245448,23.127150",
+				"rating": "4.3",
+				"opentime": "04-15至10-15 周一,周三至周日 09:00-18:00 最晚进入17:30；04-15至10-15 周二 全天关闭；10-16至04-14 周一,周三至周日 09:00-17:30 最晚进入17:00；10-16至04-14 周二 全天关闭；每周二闭馆，法定节假日除外。",
+				"tel": "020-81819653"
+			}
+		},
+		{
+			"id": "gz_yuexiu",
+			"city": "guangzhou",
+			"name": "越秀公园",
+			"aliases": [],
+			"area": "越秀区",
+			"lat": 23.14277,
+			"lng": 113.26023,
+			"tags": ["自然", "公园", "历史"],
+			"indoor": false,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B00140BNNF",
+				"name": "越秀公园",
+				"type": "风景名胜;公园广场;公园",
+				"address": "解放北路988号",
+				"district": "越秀区",
+				"business_area": "解放北",
+				"location_gcj02": "113.265561,23.140096",
+				"rating": "4.8",
+				"opentime": "周一至周日 06:00-22:00 最晚进入21:30",
+				"tel": "020-86661950"
+			}
+		},
+		{
+			"id": "gz_shamian",
+			"city": "guangzhou",
+			"name": "沙面岛",
+			"aliases": [],
+			"area": "荔湾区",
+			"lat": 23.1105,
+			"lng": 113.23913,
+			"tags": ["历史", "街区", "古建"],
+			"indoor": false,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B00140NZ25",
+				"name": "沙面岛",
+				"type": "地名地址信息;自然地名;岛屿",
+				"address": "荔湾区",
+				"district": "荔湾区",
+				"business_area": "沙面",
+				"location_gcj02": "113.244450,23.107810"
+			}
+		},
+		{
+			"id": "gz_beijinglu",
+			"city": "guangzhou",
+			"name": "北京路步行街",
+			"aliases": [],
+			"area": "越秀区",
+			"lat": 23.12362,
+			"lng": 113.26235,
+			"tags": ["购物", "街区", "美食"],
+			"indoor": false,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B00141RH20",
+				"name": "北京路步行街",
+				"type": "风景名胜;风景名胜;风景名胜",
+				"address": "北京路(地铁1,2号线公园前站E出口步行170米)",
+				"district": "越秀区",
+				"business_area": "建设",
+				"location_gcj02": "113.267679,23.120946",
+				"rating": "4.8",
+				"opentime": "周一至周日 00:00-24:00",
+				"tel": "020-83195442"
+			}
+		},
+		{
+			"id": "gz_baiyunshan",
+			"city": "guangzhou",
+			"name": "白云山风景名胜区",
+			"aliases": [],
+			"area": "白云区",
+			"lat": 23.18287,
+			"lng": 113.29167,
+			"tags": ["自然", "观景"],
+			"indoor": false,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B0014014AD",
+				"name": "广州市白云山风景名胜区",
+				"type": "风景名胜;风景名胜;国家级景点",
+				"address": "广园中路801号",
+				"district": "白云区",
+				"business_area": "白云大道",
+				"location_gcj02": "113.297041,23.180245",
+				"rating": "4.7",
+				"opentime": "周一至周日 00:00-24:00；南门和西门全天开放；北门开放时间:07:00-22:00",
+				"tel": "020-37222222"
+			}
+		},
+		{
+			"id": "gz_gdmuseum",
+			"city": "guangzhou",
+			"name": "广东省博物馆",
+			"aliases": [],
+			"area": "天河区",
+			"lat": 23.11736,
+			"lng": 113.32094,
+			"tags": ["博物馆", "历史", "亲子"],
+			"indoor": true,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B00140U6L3",
+				"name": "广东省博物馆",
+				"type": "科教文化服务;博物馆;博物馆",
+				"address": "珠江东路2号(大剧院地铁站B口步行180米)",
+				"district": "天河区",
+				"business_area": "高德置地",
+				"location_gcj02": "113.326369,23.114763",
+				"rating": "4.7",
+				"opentime": "7月-8月 周二至周日 09:00-21:00开放 最晚进入20:00； 1月-6月, 9月-12月 周二至周日 09:00-17:00开放 最晚进入16:00 周一 不开放(法定节假日除外)",
+				"tel": "020-38046886"
+			}
+		},
+		{
+			"id": "gz_nanyue",
+			"city": "guangzhou",
+			"name": "西汉南越王博物馆",
+			"aliases": [],
+			"area": "越秀区",
+			"lat": 23.1405,
+			"lng": 113.25567,
+			"tags": ["博物馆", "历史"],
+			"indoor": true,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B0L22ZZBJY",
+				"name": "西汉南越王博物馆",
+				"type": "科教文化服务;博物馆;博物馆",
+				"address": "象岗山与解放北路辅路交叉口西北140米",
+				"district": "越秀区",
+				"business_area": "解放北",
+				"location_gcj02": "113.260998,23.137824",
+				"rating": "4.2",
+				"opentime": "09:00-17:30(16:45停止入场)每年周二月和8月会有天闭馆检修",
+				"tel": "020-36181885;020-36182920"
+			}
+		},
+		{
+			"id": "gz_yongqingfang",
+			"city": "guangzhou",
+			"name": "永庆坊",
+			"aliases": [],
+			"area": "荔湾区",
+			"lat": 23.1175,
+			"lng": 113.23217,
+			"tags": ["街区", "历史", "美食"],
+			"indoor": false,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B0IUPDSJHU",
+				"name": "永庆坊",
+				"type": "风景名胜;风景名胜;风景名胜",
+				"address": "恩宁路99号",
+				"district": "荔湾区",
+				"business_area": "多宝",
+				"location_gcj02": "113.237495,23.114821",
+				"rating": "4.8",
+				"opentime": "周一至周日 00:00-24:00",
+				"tel": "020-33370192"
+			}
+		},
+		{
+			"id": "gz_sunyatsen",
+			"city": "guangzhou",
+			"name": "中山纪念堂",
+			"aliases": [],
+			"area": "越秀区",
+			"lat": 23.13553,
+			"lng": 113.25936,
+			"tags": ["历史", "古建"],
+			"indoor": true,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B00140UFHC",
+				"name": "中山纪念堂",
+				"type": "风景名胜;风景名胜;纪念馆|风景名胜;风景名胜;国家级景点",
+				"address": "东风中路299号(纪念堂地铁站C口步行130米)",
+				"district": "越秀区",
+				"business_area": "解放北",
+				"location_gcj02": "113.264692,23.132860",
+				"rating": "4.7",
+				"tel": "020-83561631;020-83567966"
+			}
+		},
+		{
+			"id": "gz_cathedral",
+			"city": "guangzhou",
+			"name": "石室圣心大教堂",
+			"aliases": [],
+			"area": "越秀区",
+			"lat": 23.11727,
+			"lng": 113.25494,
+			"tags": ["历史", "古建"],
+			"indoor": true,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B00140UHIZ",
+				"name": "广州圣心大教堂",
+				"type": "风景名胜;风景名胜;教堂",
+				"address": "一德路旧部前56号",
+				"district": "越秀区",
+				"business_area": "海珠广场",
+				"location_gcj02": "113.260262,23.114589",
+				"rating": "4.8",
+				"opentime": "周一 全天关闭；周二至周三 09:00-11:00,15:00-17:00 01-01至12-19 周四至周五 09:00-11:00,15:00-17:00；01-01至12-19 周六 09:00-11:30,13:00-14:30；01-01至12-19 周日 13:00-14:30；12-20至12-20 周四至周日 全天关闭；12-21至12-23 周四至周五 09:00-11:00,15:00-17:00；12-21至12-23 周六 09:00-11:30,13:00-14:30；12-21至12-23 周日 13:00-14:30；12-24至12-27 周四至周日 全天关闭；12-28至12-31 周四至周五 09:00-11:00,15:00-17:00；12-28至12-31 周六 09:00-11:30,13:00-14:30；12-28至12-31 周日 13:00-14:30",
+				"tel": "020-83334180"
+			}
+		},
+		{
+			"id": "gz_zoo",
+			"city": "guangzhou",
+			"name": "广州动物园",
+			"aliases": [],
+			"area": "越秀区",
+			"lat": 23.14351,
+			"lng": 113.29996,
+			"tags": ["亲子", "自然"],
+			"indoor": false,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B00140UEO1",
+				"name": "广州动物园",
+				"type": "风景名胜;公园广场;动物园",
+				"address": "先烈中路120号",
+				"district": "越秀区",
+				"business_area": "动物园",
+				"location_gcj02": "113.305342,23.140884",
+				"rating": "4.7",
+				"opentime": "5月1日前 08:00-16:30停止入园；5月1日后 08:00-17:00停止入园",
+				"tel": "020-38377572"
+			}
+		},
+		{
+			"id": "gz_huacheng",
+			"city": "guangzhou",
+			"name": "花城广场",
+			"aliases": [],
+			"area": "天河区",
+			"lat": 23.12309,
+			"lng": 113.31917,
+			"tags": ["夜景", "公园", "地标"],
+			"indoor": false,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B00140WGV9",
+				"name": "花城广场",
+				"type": "风景名胜;公园广场;城市广场",
+				"address": "珠江新城CBD中心区花城大道89号",
+				"district": "天河区",
+				"business_area": "冼村",
+				"location_gcj02": "113.324593,23.120498",
+				"rating": "4.8",
+				"opentime": "周一至周日 00:00-24:00",
+				"tel": "020-85601882"
+			}
+		},
+		{
+			"id": "gz_haizhu_wetland",
+			"city": "guangzhou",
+			"name": "海珠国家湿地公园",
+			"aliases": [],
+			"area": "海珠区",
+			"lat": 23.06929,
+			"lng": 113.33105,
+			"tags": ["自然", "湿地", "公园"],
+			"indoor": false,
+			"rating": 4,
+			"visit_min": 90,
+			"hours": {
+				"open": "09:00",
+				"close": "17:00",
+				"last_entry": "16:30",
+				"closed_weekdays": [],
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"ticket": {
+				"adult": 0,
+				"senior": 0,
+				"child": 0,
+				"note": "待核对",
+				"source": "src_gz_review"
+			},
+			"queue": {
+				"weekday": [0, 0, 0],
+				"weekend": [0, 0, 0],
+				"source": "src_sample_queue"
+			},
+			"walking": {
+				"intensity": 2,
+				"walk_m": 1000,
+				"stairs": false,
+				"note": "待核对",
+				"source": "src_sample_walking"
+			},
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false,
+				"elevator": false,
+				"rest_seats": false,
+				"note": "无记录（待核对）",
+				"source": "src_sample_access"
+			},
+			"review": ["aliases", "rating", "visit_min", "hours", "ticket", "queue", "walking", "access"],
+			"amap": {
+				"id": "B0FFGC3HM3",
+				"name": "广州海珠国家湿地公园",
+				"type": "风景名胜;风景名胜;国家级景点",
+				"address": "新滘中路582号",
+				"district": "海珠区",
+				"location_gcj02": "113.336494,23.066696",
+				"rating": "4.6",
+				"opentime": "1/1-12/31 周一 全天不开放；1/1-12/31 周二–周日 09:00–17:00开放 最晚进入17:00；元旦节,春节,清明节,劳动节,端午节,中秋节,国庆节,元宵节,妇女节,五四青年节,父亲节,母亲节,建党节,建军节,除夕 09:00–17:00开放 最晚售票17:00 最晚进入17:00；每星期一闭园1天（节假日顺延），如遇雷雨、冰雹天气原因会临时闭园，具体以景区现场为准",
+				"tel": "020-89638182"
+			}
+		}
+	],
+	"restaurants": [
+		{
+			"id": "r_gz_01",
+			"city": "guangzhou",
+			"name": "银灯食府(丽丰国际中心店)",
+			"cuisine": "中餐厅",
+			"lat": 23.11554,
+			"lng": 113.25749,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 95.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0KUHUC53R",
+				"name": "银灯食府(丽丰国际中心店)",
+				"type": "餐饮服务;中餐厅;中餐厅",
+				"address": "解放南路33号丽丰国际中心3楼",
+				"district": "越秀区",
+				"business_area": "沿江路",
+				"location_gcj02": "113.262815,23.112855",
+				"rating": "4.8",
+				"cost": "95.00",
+				"opentime": "周一至周日 08:00-21:30",
+				"tel": "020-87761778"
+			}
+		},
+		{
+			"id": "r_gz_02",
+			"city": "guangzhou",
+			"name": "大鸽饭(北京路店)",
+			"cuisine": "广东菜(粤菜)",
+			"lat": 23.12591,
+			"lng": 113.26162,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 114.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0FFK8I5AR",
+				"name": "大鸽饭(北京路店)",
+				"type": "餐饮服务;中餐厅;广东菜(粤菜)",
+				"address": "西湖路68号201、301房",
+				"district": "越秀区",
+				"business_area": "建设",
+				"location_gcj02": "113.266956,23.123237",
+				"rating": "4.7",
+				"cost": "114.00",
+				"opentime": "周一至周日 11:00-21:30"
+			}
+		},
+		{
+			"id": "r_gz_03",
+			"city": "guangzhou",
+			"name": "广州酒家(珠江国际大厦店)",
+			"cuisine": "广东菜(粤菜)",
+			"lat": 23.13237,
+			"lng": 113.2622,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 113.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B00141S1EU",
+				"name": "广州酒家(珠江国际大厦店)",
+				"type": "餐饮服务;中餐厅;广东菜(粤菜)",
+				"address": "越华路112号珠江国际大厦5-6层",
+				"district": "越秀区",
+				"business_area": "东风",
+				"location_gcj02": "113.267529,23.129696",
+				"rating": "4.6",
+				"cost": "113.00",
+				"opentime": "周一至周日 09:00-14:30,17:00-21:00"
+			}
+		},
+		{
+			"id": "r_gz_04",
+			"city": "guangzhou",
+			"name": "点都德(北京路贰店)",
+			"cuisine": "餐饮相关",
+			"lat": 23.12925,
+			"lng": 113.26362,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 86.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0FFK6QJP6",
+				"name": "点都德(北京路贰店)",
+				"type": "购物服务;特色商业街;特色商业街|餐饮服务;餐饮相关场所;餐饮相关",
+				"address": "北京路352、354号",
+				"district": "越秀区",
+				"business_area": "广卫",
+				"location_gcj02": "113.268955,23.126571",
+				"rating": "4.6",
+				"cost": "86.00",
+				"opentime": "周一至周日 08:00-16:00,16:30-21:00",
+				"tel": "020-83522927;4001382828"
+			}
+		},
+		{
+			"id": "r_gz_05",
+			"city": "guangzhou",
+			"name": "陶陶居酒家(解放北路店)",
+			"cuisine": "中餐厅",
+			"lat": 23.13642,
+			"lng": 113.25628,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 110.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0FFIMKET4",
+				"name": "陶陶居酒家(解放北路店)",
+				"type": "餐饮服务;中餐厅;中餐厅",
+				"address": "解放北路801号桂冠大厦二楼",
+				"district": "越秀区",
+				"business_area": "解放北",
+				"location_gcj02": "113.261610,23.133744",
+				"rating": "4.6",
+				"cost": "110.00",
+				"opentime": "周一至周日 08:30-16:30,17:00-21:00",
+				"tel": "020-83643043;020-83643379"
+			}
+		},
+		{
+			"id": "r_gz_06",
+			"city": "guangzhou",
+			"name": "稻香(四季天地店)",
+			"cuisine": "广东菜(粤菜)",
+			"lat": 23.10269,
+			"lng": 113.3223,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 89.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0JUO1I41S",
+				"name": "稻香(四季天地店)",
+				"type": "餐饮服务;中餐厅;广东菜(粤菜)",
+				"address": "赤岗北路118号四季天地南座2层F01号",
+				"district": "海珠区",
+				"business_area": "新港",
+				"location_gcj02": "113.327732,23.100089",
+				"rating": "4.5",
+				"cost": "89.00",
+				"opentime": "周一至周日 08:00-15:00,17:30-22:00",
+				"tel": "020-32781411"
+			}
+		},
+		{
+			"id": "r_gz_07",
+			"city": "guangzhou",
+			"name": "六个大厨·秘制粤菜(广州塔店)",
+			"cuisine": "广东菜(粤菜)",
+			"lat": 23.1029,
+			"lng": 113.32289,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 85.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0FFG1DGDV",
+				"name": "六个大厨·秘制粤菜(广州塔店)",
+				"type": "餐饮服务;中餐厅;广东菜(粤菜)",
+				"address": "赤岗北路118号四季天地南座2层",
+				"district": "海珠区",
+				"business_area": "赤岗",
+				"location_gcj02": "113.328316,23.100303",
+				"rating": "4.6",
+				"cost": "85.00",
+				"opentime": "周一至周日 11:00-14:00,17:00-21:00",
+				"tel": "19966209065"
+			}
+		},
+		{
+			"id": "r_gz_08",
+			"city": "guangzhou",
+			"name": "陶陶居·雅园(凯华国际中心店)",
+			"cuisine": "中餐厅",
+			"lat": 23.12019,
+			"lng": 113.32212,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 146.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0FFKYRZE1",
+				"name": "陶陶居·雅园(凯华国际中心店)",
+				"type": "餐饮服务;中餐厅;中餐厅",
+				"address": "珠江新城冼村路5号凯华国际中心六楼",
+				"district": "天河区",
+				"business_area": "冼村",
+				"location_gcj02": "113.327546,23.117594",
+				"rating": "4.7",
+				"cost": "146.00",
+				"opentime": "周一至周日 09:00-16:30,17:00-21:00",
+				"tel": "020-88521688"
+			}
+		},
+		{
+			"id": "r_gz_09",
+			"city": "guangzhou",
+			"name": "利苑酒家(合景国际金融广场店)",
+			"cuisine": "广东菜(粤菜)",
+			"lat": 23.11907,
+			"lng": 113.31639,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 265.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B00140SY5D",
+				"name": "利苑酒家(合景国际金融广场店)",
+				"type": "餐饮服务;中餐厅;广东菜(粤菜)",
+				"address": "珠江新城华夏路8号合景国际金融广场4楼",
+				"district": "天河区",
+				"business_area": "珠江新城",
+				"location_gcj02": "113.321805,23.116467",
+				"rating": "4.7",
+				"cost": "265.00",
+				"opentime": "周一至周日 11:30-14:30,17:30-21:30",
+				"tel": "020-85500028"
+			}
+		},
+		{
+			"id": "r_gz_10",
+			"city": "guangzhou",
+			"name": "张记·特色粤菜",
+			"cuisine": "广东菜(粤菜)",
+			"lat": 23.14329,
+			"lng": 113.29743,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 105.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B00140AIYN",
+				"name": "张记·特色粤菜",
+				"type": "餐饮服务;中餐厅;广东菜(粤菜)",
+				"address": "云鹤北街30巷2号",
+				"district": "越秀区",
+				"business_area": "动物园",
+				"location_gcj02": "113.302810,23.140660",
+				"rating": "4.5",
+				"cost": "105.00",
+				"opentime": "周一至周日 09:00-14:30,17:00-21:00",
+				"tel": "020-38376241;020-38376822;18122700054"
+			}
+		},
+		{
+			"id": "r_gz_11",
+			"city": "guangzhou",
+			"name": "欣怡美食川粤菜",
+			"cuisine": "中餐厅",
+			"lat": 23.14497,
+			"lng": 113.29696,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 67.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0GK7142AZ",
+				"name": "欣怡美食川粤菜",
+				"type": "餐饮服务;中餐厅;中餐厅",
+				"address": "云鹤北街与先烈中路交叉口东南80米",
+				"district": "越秀区",
+				"business_area": "黄花岗",
+				"location_gcj02": "113.302335,23.142339",
+				"rating": "3.8",
+				"cost": "67.00",
+				"opentime": "周一至周日 10:00-14:30,17:00-21:30",
+				"tel": "13538883049;13826278948"
+			}
+		},
+		{
+			"id": "r_gz_12",
+			"city": "guangzhou",
+			"name": "岭馆",
+			"cuisine": "广东菜(粤菜)",
+			"lat": 23.18945,
+			"lng": 113.2737,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 85.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0FFF5KMTG",
+				"name": "岭馆",
+				"type": "餐饮服务;中餐厅;广东菜(粤菜)",
+				"address": "白云大道南1039-1045号白云国际会议中心5号楼2层(近广州体育馆)",
+				"district": "白云区",
+				"business_area": "白云大道",
+				"location_gcj02": "113.279050,23.186809",
+				"rating": "4.3",
+				"cost": "85.00",
+				"opentime": "周六至周日 10:00-14:00,17:00-21:30；周一至周五 11:00-14:00,17:00-21:30",
+				"tel": "020-88800888"
+			}
+		},
+		{
+			"id": "r_gz_13",
+			"city": "guangzhou",
+			"name": "观云阁(白云山店)",
+			"cuisine": "餐饮相关",
+			"lat": 23.17956,
+			"lng": 113.29477,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 45.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0FFLEDGVK",
+				"name": "观云阁(白云山店)",
+				"type": "餐饮服务;餐饮相关场所;餐饮相关",
+				"address": "广园中路白云山国家级风景名胜区内",
+				"district": "白云区",
+				"business_area": "白云大道",
+				"location_gcj02": "113.300150,23.176947",
+				"rating": "3.8",
+				"cost": "45.00"
+			}
+		},
+		{
+			"id": "r_gz_14",
+			"city": "guangzhou",
+			"name": "粤顺粤德(土华店)",
+			"cuisine": "中餐厅",
+			"lat": 23.08064,
+			"lng": 113.34107,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 65.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0JDBSI1UP",
+				"name": "粤顺粤德(土华店)",
+				"type": "餐饮服务;中餐厅;中餐厅",
+				"address": "华洲路26号时代方舟东区3栋101(牌坊旁)",
+				"district": "海珠区",
+				"business_area": "华洲",
+				"location_gcj02": "113.346529,23.078064",
+				"rating": "4.5",
+				"cost": "65.00",
+				"opentime": "周一至周日 11:00-14:30,17:00-21:30",
+				"tel": "020-38280882;17724201861;18142845612"
+			}
+		},
+		{
+			"id": "r_gz_15",
+			"city": "guangzhou",
+			"name": "伟东鱼仔店",
+			"cuisine": "特色/地方风味餐厅",
+			"lat": 23.08551,
+			"lng": 113.33703,
+			"open": "10:00",
+			"close": "21:00",
+			"avg_price": 67.0,
+			"access": {
+				"wheelchair": false,
+				"accessible_toilet": false,
+				"aed": false,
+				"parking": false
+			},
+			"source": "src_amap_poi",
+			"review": ["cuisine", "open", "close", "avg_price", "access"],
+			"amap": {
+				"id": "B0LAXC4I9J",
+				"name": "伟东鱼仔店",
+				"type": "餐饮服务;中餐厅;特色/地方风味餐厅",
+				"address": "石榴岗路29号104铺(龙潭地铁站C口步行470米)",
+				"district": "海珠区",
+				"business_area": "赤岗",
+				"location_gcj02": "113.342491,23.082929",
+				"rating": "4.5",
+				"cost": "67.00",
+				"opentime": "周一至周日 11:00-14:00,17:00-03:00",
+				"tel": "15322232721"
+			}
+		}
+	],
+	"hotels": [
+		{
+			"id": "h_gz_01",
+			"city": "guangzhou",
+			"name": "广州泰安旅店",
+			"area": "增城区·新塘",
+			"lat": 23.12272,
+			"lng": 113.60035,
+			"tier": "经济型",
+			"rating": 4.8,
+			"price_per_night": 0,
+			"access": {
+				"accessible_room": false,
+				"parking": false,
+				"aed": false,
+				"elevator": false
+			},
+			"source": "src_amap_poi",
+			"review": ["price_per_night", "access"],
+			"amap": {
+				"id": "B00140MJCK",
+				"name": "广州泰安旅店",
+				"type": "住宿服务;旅馆招待所;旅馆招待所|住宿服务;宾馆酒店;宾馆酒店",
+				"address": "新塘镇新业路10号",
+				"district": "增城区",
+				"business_area": "新塘",
+				"location_gcj02": "113.605426,23.119852",
+				"rating": "4.8",
+				"tel": "020-82689244"
+			}
+		},
+		{
+			"id": "h_gz_02",
+			"city": "guangzhou",
+			"name": "广州泰安旅店",
+			"area": "增城区·新塘",
+			"lat": 23.12272,
+			"lng": 113.60035,
+			"tier": "高档型",
+			"rating": 4.8,
+			"price_per_night": 0,
+			"access": {
+				"accessible_room": false,
+				"parking": false,
+				"aed": false,
+				"elevator": false
+			},
+			"source": "src_amap_poi",
+			"review": ["price_per_night", "access"],
+			"amap": {
+				"id": "B00140MJCK",
+				"name": "广州泰安旅店",
+				"type": "住宿服务;旅馆招待所;旅馆招待所|住宿服务;宾馆酒店;宾馆酒店",
+				"address": "新塘镇新业路10号",
+				"district": "增城区",
+				"business_area": "新塘",
+				"location_gcj02": "113.605426,23.119852",
+				"rating": "4.8",
+				"tel": "020-82689244"
+			}
+		},
+		{
+			"id": "h_gz_03",
+			"city": "guangzhou",
+			"name": "广州瑰丽府邸",
+			"area": "天河区·冼村",
+			"lat": 23.12036,
+			"lng": 113.32025,
+			"tier": "豪华型",
+			"rating": 4.5,
+			"price_per_night": 0,
+			"access": {
+				"accessible_room": false,
+				"parking": false,
+				"aed": false,
+				"elevator": false
+			},
+			"source": "src_amap_poi",
+			"review": ["price_per_night", "access"],
+			"amap": {
+				"id": "B0FFJIUCYQ",
+				"name": "广州瑰丽府邸",
+				"type": "住宿服务;宾馆酒店;宾馆酒店",
+				"address": "珠江东路6号广州周大福金融中心F68层",
+				"district": "天河区",
+				"business_area": "冼村",
+				"location_gcj02": "113.325675,23.117766",
+				"rating": "4.5",
+				"tel": "020-88528888"
+			}
+		}
+	]
+}

@@ -26,6 +26,10 @@ export const EXAMPLES: Array<{ text: string; label: string }> = [
 		label: "指定景点与平缓路线冲突 · 预计下雨",
 	},
 	{
+		text: "下周二在广州玩一天，想吃早茶，看看陈家祠和广州塔",
+		label: "广州 · 当地特色 · 周二闭馆（仅 Cloudflare 版）",
+	},
+	{
 		text: "帮我找 3 个『AED 在 200 米内、有无障碍厕所、旁边能停车』的地方；如果数据里没有，就直说没有，别糊弄我",
 		label: "按条件找地点 · 诚实说明数据局限",
 	},

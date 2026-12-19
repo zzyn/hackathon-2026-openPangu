@@ -988,7 +988,10 @@ export class Planner {
 			lng: chosen.lng,
 			cost: chosen.avg_price * g,
 			currency: this.currency,
-			formula: `人均 ${money(chosen.avg_price, this.currency)}（样例）× ${g} 人`,
+			// 高德等实时接口取到的人均是真实参考价，只有样例数据才标「样例」
+			formula: `人均 ${money(chosen.avg_price, this.currency)}${
+				this.repo.sources([chosen.source])[0]?.kind === "api" ? "（高德参考）" : "（样例）"
+			}× ${g} 人`,
 			need_flags: flags,
 			warnings: flags.filter((f) => !f.ok).map((f) => `⚠ 餐厅无${f.label}记录`),
 			source: chosen.source,

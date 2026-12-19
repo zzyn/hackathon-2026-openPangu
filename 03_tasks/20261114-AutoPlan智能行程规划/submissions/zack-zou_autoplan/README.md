@@ -117,7 +117,7 @@ zack-zou_autoplan/
         ├── app/             # 行程规划 / 规划历史 / 数据与来源
         └── components/      # ui/（shadcn 风格基础组件）、planner/（业务组件）、侧边栏、主题
 cloudflare/                  # Cloudflare Workers 部署版（见「☁️ Cloudflare 部署」）
-├── migrations/              # D1 迁移：0001 表结构 + 种子数据（scripts/build_d1_seed.py 生成）、0002 实时天气、0003 路程矩阵、0004 全国出发地
+├── migrations/              # D1 迁移：0001 表结构 + 种子数据（scripts/build_d1_seed.py 生成）、0002 实时天气、0003 路程矩阵、0004 全国出发地、0005 广州目的地（scripts/build_guangzhou_migration.py 生成）
 ├── src/
 │   ├── repo.ts              # 查询接口（对应 db.py）：每次请求从 D1 一次读入各表，规划历史读写 D1
 │   ├── request-parser.ts    # 需求解析（对应 request_parser.py）
@@ -177,19 +177,20 @@ uv run python -m unittest discover tests                 # 单元测试
 - **接口与页面不变**：与 `server.py` 相同的 7 个接口，前端直接使用 `code/web/out` 的静态导出；页面上的模型名改由 `/api/meta` 返回（Python 版仍显示 openPangu）。
 - **实时天气（仅 Cloudflare 版）**：接入 [Open-Meteo](https://open-meteo.com/)（免费、无需 Key、数据采用 CC BY 4.0 许可）。每次请求开始时检查 4 个目的地城市的预报，超过 3 小时才合并成一次请求重新抓取，写入 D1 的 `weather` 表；抓取失败时沿用已有数据，不影响规划。每行实时天气都指向来源 `src_open_meteo`（新增的来源类型 `api`，页面显示为「实时接口」）并记录抓取时间；天气现象由 WMO 天气代码换算为中文，风力等级按蒲福风级换算，字段缺失的日期不入库。规划器、数字溯源与数据库回查无需改动。
 - **基准日期**：使用北京时间的真实今天，可规划今天起 16 天内的天气；更远的日期会提示「不在天气数据范围」。请求可传 `"today": "YYYY-MM-DD"` 固定基准日期用于复现评测：此时使用数据库中保留的天气样例，不使用高德路程矩阵、不扩充出发地，传 2026-11-14 时结果与 Python 版逐项一致。
-- **高德路径规划（仅 Cloudflare 版，北京 / 杭州 / 上海）**：定时任务（每 15 分钟）分批调用高德「距离测量」接口，为每个城市的景点、餐厅、酒店、车站与市中心建立驾车 / 步行的真实距离与耗时矩阵（约 3900 条），存入 D1，每月刷新；每次最多 40 次调用、相邻调用间隔 350 毫秒（高德个人开发者并发上限为每秒 3 次），全部建完约 150 次调用，远低于每月 15 万次的配额。规划时按城市读入矩阵：打车按真实驾车距离套用官方运价计费，步行用真实步行耗时（行动不便者按步速放宽），地铁仍按距离估算但改用真实驾车距离；公式中注明「高德驾车 / 步行路程」，来源为 `src_amap_route`。Key 与数字签名私钥存放在 Worker Secret（`AMAP_KEY` / `AMAP_SECRET`），数据库坐标（WGS-84）在请求前换算为 GCJ-02。东京及矩阵中没有的路段回退到原来的估算。
+- **高德路径规划（仅 Cloudflare 版，北京 / 杭州 / 上海 / 广州）**：定时任务（每 15 分钟）分批调用高德「距离测量」接口，为每个城市的景点、餐厅、酒店、车站与市中心建立驾车 / 步行的真实距离与耗时矩阵（约 3900 条），存入 D1，每月刷新；每次最多 40 次调用、相邻调用间隔 350 毫秒（高德个人开发者并发上限为每秒 3 次），全部建完约 150 次调用，远低于每月 15 万次的配额。规划时按城市读入矩阵：打车按真实驾车距离套用官方运价计费，步行用真实步行耗时（行动不便者按步速放宽），地铁仍按距离估算但改用真实驾车距离；公式中注明「高德驾车 / 步行路程」，来源为 `src_amap_route`。Key 与数字签名私钥存放在 Worker Secret（`AMAP_KEY` / `AMAP_SECRET`），数据库坐标（WGS-84）在请求前换算为 GCJ-02。东京及矩阵中没有的路段回退到原来的估算。
 - **全国出发地（仅 Cloudflare 版）**：定时任务每月调用一次高德「行政区域查询」，把全国地级行政区（约 370 个）存入 D1 的 `origin_cities`，页面的出发地下拉框按省份分组列出，「从武汉去杭州」这类说法也能识别出发地。数据库没有收录班次的线路，按两地直线距离估算高铁（1200 km 以内）或航班的时长并假设每小时一班，行程中标注「估算班次」；**票价不估算**（公式写明「票价未收录，请以 12306 / 航司为准」，不计入费用合计），估算规则登记为来源 `src_estimate_intercity`。
+- **广州目的地（仅 Cloudflare 版，半自动收录）**：`scripts/fetch_city_draft.py` 用高德「关键字搜索 / 周边搜索」生成草稿（坐标、地址、营业时间原文、餐厅人均），人工逐项核对官方渠道后写入 `scripts/build_guangzhou_migration.py`，生成迁移 0005；核对记录见 `cloudflare/drafts/guangzhou-review.md`。共 13 个景点（门票、开放时间、闭馆日来自官方或标明第三方，有冲突时取保守值；石室圣心大教堂开放规则不稳定，暂不上线）、14 家真实餐厅（高德，营业时间按多时段取最晚开门与最早打烊，人均标注「高德参考」）、3 家虚构样例酒店；出租车与地铁按广州官方运价。无障碍 / AED / 排队等字段没有核对，行程中写「无记录」。
 - **额度保护**：每个 IP 每分钟最多 3 次规划。Workers AI 免费额度每天 10,000 Neurons，与同账号下的分诊台、差旅 Agent 共用；AutoPlan 一次规划会带上较长的景点列表并多轮思考，比另外两个应用耗额度得多。额度用完后页面会提示改用「离线规则模式」（不调用模型，不产生费用），次日 UTC 0 点（北京时间 8 点）重置。
 
 ```bash
 cd code/web && pnpm install && pnpm build    # 先构建前端
 cd ../../cloudflare
 npm install
-npm test                                     # 54 个测试（与 Python 版逐项比对 + 编排循环 + 本地 D1 接口 + 实时天气 + 高德路径规划 + 出发地扩充）
+npm test                                     # 59 个测试（与 Python 版逐项比对 + 编排循环 + 本地 D1 接口 + 实时天气 + 高德路径规划 + 出发地扩充 + 广州目的地）
 npm run check                                # 格式、lint、类型检查
 cf deploy                                    # 部署（首次会自动创建名为 autoplan 的 D1 数据库）
 cf d1 list                                   # 查到 autoplan 的 uuid
-cf d1 migrations apply <uuid>                # 建表并导入种子数据；之后新增的迁移（0002–0004）需先于新代码执行
+cf d1 migrations apply <uuid>                # 建表并导入种子数据；之后新增的迁移（0002–0005）需先于新代码执行
 cf workers secrets update AMAP_KEY --worker autoplan --type secret_text --text "$AMAP_KEY"      # 高德 Key（值从环境变量读入，不写进命令历史）
 cf workers secrets update AMAP_SECRET --worker autoplan --type secret_text --text "$AMAP_SECRET" # 数字签名私钥
 ```

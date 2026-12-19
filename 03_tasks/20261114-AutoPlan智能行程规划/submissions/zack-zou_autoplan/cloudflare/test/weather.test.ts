@@ -69,18 +69,18 @@ describe("缓存到 D1", () => {
 	beforeAll(applyMigrations);
 	const today = isoDate(todayInChina());
 
-	it("写入 4 个目的地城市 × 16 天，3 小时内不重复抓取", async () => {
+	it("写入全部目的地城市 × 16 天，3 小时内不重复抓取", async () => {
 		const fake = fakeOpenMeteo(today);
 		const now = Date.now();
 		const data = await refreshWeather(env.DB, await loadDataset(env.DB), today, fake.fetcher, now);
 		expect(fake.calls()).toBe(1);
 		const live = data.weather.filter((w) => w.source === WEATHER_SOURCE);
-		expect(live).toHaveLength(4 * 16);
+		expect(live).toHaveLength(5 * 16); // 北京、杭州、上海、东京、广州
 		expect(live.find((w) => w.city_id === "beijing" && w.date === today)?.condition).toBe("小雨");
 
 		// 写入的数据能从 D1 读回
 		const reloaded = await loadDataset(env.DB);
-		expect(reloaded.weather.filter((w) => w.source === WEATHER_SOURCE)).toHaveLength(4 * 16);
+		expect(reloaded.weather.filter((w) => w.source === WEATHER_SOURCE)).toHaveLength(5 * 16);
 
 		// 3 小时内再次请求：不抓取
 		await refreshWeather(env.DB, reloaded, today, fake.fetcher, now + 3_600_000);

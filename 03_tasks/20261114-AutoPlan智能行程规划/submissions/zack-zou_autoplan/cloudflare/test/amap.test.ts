@@ -113,7 +113,9 @@ describe("分批刷新路程矩阵（假接口 + 本地 D1）", () => {
 			MAX_CALLS_PER_RUN,
 			0,
 		);
-		expect(first.pending).toBe((30 + 26 + 20) * 2);
+		// 每个国内目的地城市的全部地点 × 驾车 / 步行（广州的地点数随数据更新变化，按实际计算）
+		const places = routeCities(data).reduce((n, c) => n + routePlaces(data, c).length, 0);
+		expect(first.pending).toBe(places * 2);
 		expect(first.done).toBe(MAX_CALLS_PER_RUN);
 		expect(fake.urls).toHaveLength(MAX_CALLS_PER_RUN);
 		const q = new URL(fake.urls[0] ?? "").searchParams;
