@@ -57,7 +57,7 @@
 ## 📁 目录结构
 
 ```
-zack-zou_travel-plan-agent/
+zack-zou_biz-travel-plan-agent/
 ├── README.md
 ├── docs/
 │   ├── requirements.md     # 需求说明（含 5 条测试用例）
@@ -66,18 +66,28 @@ zack-zou_travel-plan-agent/
 │   ├── tasks.md            # 任务列表
 │   └── issues.md           # 当前问题
 ├── reports/                # 评测报告（cli.py --batch --save 生成）
-└── code/
-    ├── agent.py            # Agent 核心：提示词、流式模型调用、工具调用循环、离线编排
-    ├── tools.py            # 工具实现与 JSON Schema、预算核算、参考方案
-    ├── trip_parser.py      # 一句话需求解析（城市、相对日期、天数/晚数、预算、事由）
-    ├── travel_data.py      # 航班/酒店查询接口（模拟数据源）
-    ├── cases.py            # 题目给定的 5 条测试用例及期望
-    ├── server.py           # Web 服务：/api/meta、/api/plan/stream（SSE）
-    ├── cli.py              # 命令行：单条规划 / 批量评测
-    ├── static/index.html   # 前端页面
-    ├── tests/test_agent.py # 离线单元测试（mock 模型 SSE）
-    ├── pyproject.toml      # uv 项目配置（Python >= 3.12，无第三方依赖）
-    └── .python-version
+├── code/
+│   ├── agent.py            # Agent 核心：提示词、流式模型调用、工具调用循环、离线编排
+│   ├── tools.py            # 工具实现与 JSON Schema、预算核算、参考方案
+│   ├── trip_parser.py      # 一句话需求解析（城市、相对日期、天数/晚数、预算、事由）
+│   ├── travel_data.py      # 航班/酒店查询接口（模拟数据源）
+│   ├── cases.py            # 题目给定的 5 条测试用例及期望
+│   ├── server.py           # Web 服务：/api/meta、/api/plan/stream（SSE）
+│   ├── cli.py              # 命令行：单条规划 / 批量评测
+│   ├── static/index.html   # 前端页面（Cloudflare 版共用）
+│   ├── tests/test_agent.py # 离线单元测试（mock 模型 SSE）
+│   ├── pyproject.toml      # uv 项目配置（Python >= 3.12，无第三方依赖）
+│   └── .python-version
+└── cloudflare/             # Cloudflare Workers 部署版（见「☁️ Cloudflare 部署」）
+    ├── src/agent.ts        # 编排循环、提示词、离线编排（对应 agent.py）
+    ├── src/tools.ts        # 工具、Schema、预算核算、参考方案（对应 tools.py）
+    ├── src/trip-parser.ts  # 需求解析（对应 trip_parser.py）
+    ├── src/travel-data.ts  # 模拟航班 / 酒店数据（对应 travel_data.py）
+    ├── src/pyrandom.ts     # 复刻 Python random（MT19937）与 md5，保证模拟数据逐条一致
+    ├── src/index.ts        # Worker 入口：接口、Workers AI 流式 function calling、SSE、限流
+    ├── test/               # 与 Python 版逐项比对 + 编排循环测试（假模型，不调用真实接口）
+    ├── scripts/gen_parity_fixtures.py  # 用 Python 版生成比对用的标准答案
+    └── cloudflare.config.ts            # Worker 名称、Workers AI / 限流绑定、模型配置
 ```
 
 ## 🚀 运行指南
@@ -109,6 +119,28 @@ uv run cli.py --batch --thinking off      # 关闭思考模式对比
 ```bash
 cd code && uv run python -m unittest discover tests     # 29 个用例
 ```
+
+## ☁️ Cloudflare 部署
+
+`cloudflare/` 是部署到 Cloudflare Workers 免费版的版本，在线地址：https://travel-plan-agent.zzyn125.workers.dev
+
+- **模型**：Workers 免费版用不了 openPangu，这里换成 Workers AI 的 `@cf/zai-org/glm-4.7-flash`。它在免费版可用，支持 function calling，用中文思考，单价最低。不需要另配 API Key。
+- **逻辑与 Python 版一致**：4 个工具、提示词、编排循环、离线规则编排都按 Python 版逐个模块移植。模拟数据用 TS 复刻了 Python 的 `random`（MT19937）和 md5 种子，同样的城市和日期得到同样的航班号与价格。`test/parity.test.ts` 会和 Python 版生成的标准答案逐项比对，包括 84 组航班、120 组酒店、60 条需求解析，以及 5 条用例的参考方案和离线方案全文。
+- **接口与页面不变**：`/api/meta`、`/api/plan/stream` 与 Python 版一致，页面直接复用 `code/static/index.html`。请求可额外带 `"today": "YYYY-MM-DD"` 固定基准日期，便于复现评测。
+- **额度保护**：一次规划会多轮调用模型，比分诊台更耗额度，每个 IP 每分钟限 5 次。免费额度（每天 10,000 Neurons，与同账号下的分诊台共用）用完后接口会提示改用「离线规则模式」，不会产生费用。
+
+```bash
+cd cloudflare
+npm install
+npm test                    # 22 个离线测试（含与 Python 版逐项比对）
+npm run check               # 格式、lint、类型检查
+cf dev                      # 本地运行（会调用远程 Workers AI，消耗当日额度）
+cf deploy                   # 部署
+```
+
+Python 版的模拟数据或解析规则有改动时，先重新生成标准答案：`cd code && uv run python ../cloudflare/scripts/gen_parity_fixtures.py`。
+
+**实测**（2026-12-19，线上部署，GLM-4.7-Flash，思考模式开启，以 2026-11-14 为“今天”）：5 条用例 **5/5 通过**，解析、工具链、晚数、预算、提示各项检查全部正确，单次 12~65 秒（中位数 56 秒）。用例 5 预算内无解，模型多次尝试更便宜的组合后正确提示超标。
 
 ## 🧪 测试结果
 

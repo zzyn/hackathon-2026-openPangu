@@ -90,7 +90,7 @@
 <div class="wrap">
   <header>
     <h1>差旅方案编排 Agent</h1>
-    <p>一句话描述出差需求，openPangu 自动 查航班 → 查酒店 → 算预算 → 输出方案</p>
+    <p>一句话描述出差需求，<span id="model-label">大模型</span>自动 查航班 → 查酒店 → 算预算 → 输出方案</p>
   </header>
 
   <section class="panel">
@@ -144,6 +144,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const STEP_ORDER = ["parse_trip", "search_flight", "search_hotel", "calc_budget", "final"];
 let timer = null;
+let MODEL_SHORT = "模型";
 
 function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
@@ -165,6 +166,11 @@ async function init() {
       $("status").textContent = "服务端未配置 OPENPANGU_API_KEY，仅可使用离线模式";
     } else {
       $("status").textContent = "模型：" + meta.model;
+    }
+    // 模型名由后端告知（openPangu 或 Cloudflare Workers AI），页面不写死
+    if (meta.modelLabel) {
+      $("model-label").textContent = meta.modelLabel + " ";
+      MODEL_SHORT = meta.modelShort || meta.modelLabel;
     }
   } catch (e) { $("error").textContent = "无法连接服务"; }
   // 支持 ?q=需求 直接发起规划，便于分享演示链接
@@ -219,7 +225,7 @@ function renderMarkdown(md) {
 
 function renderFinal(ev) {
   $("result").classList.remove("hidden");
-  $("mode").textContent = ev.mode === "agent" ? "openPangu 编排" : "离线规则编排";
+  $("mode").textContent = ev.mode === "agent" ? MODEL_SHORT + " 编排" : "离线规则编排";
   $("answer").innerHTML = renderMarkdown(ev.answer);
   const p = ev.plan;
   document.querySelectorAll(".grid, .budget:not(:last-child)").forEach((el) => el.classList.toggle("hidden", !p));

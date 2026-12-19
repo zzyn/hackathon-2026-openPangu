@@ -45,4 +45,4 @@ openPangu 造物工坊 · 实训营任务 2「差旅方案编排 Agent」（2026
 
 - **密钥安全**：API Key 只放在服务端环境变量里，不出现在前端代码或仓库中
 - **可复现**：模拟数据确定性生成；评测固定基准日期；Python ≥ 3.12，用 uv 管理，无第三方依赖
-- **提交位置**：`03_tasks/20261114-差旅方案编排Agent/submissions/zack-zou_travel-plan-agent/`
+- **提交位置**：`03_tasks/20261114-差旅方案编排Agent/submissions/zack-zou_biz-travel-plan-agent/`

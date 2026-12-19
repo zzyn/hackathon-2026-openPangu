@@ -43,7 +43,7 @@
 
 | 作品 | 作者 | 简介 |
 |------|------|------|
-| [zack-zou_travel-plan-agent](./submissions/zack-zou_travel-plan-agent/README.md) | @Zack_Zou | 4 个工具的流式 function calling 循环；相对日期按规则换算；预算只按航班号与酒店 ID 取价，模型无法编造价格；附离线规则编排对照 |
+| [zack-zou_biz-travel-plan-agent](./submissions/zack-zou_biz-travel-plan-agent/README.md) | @Zack_Zou | 4 个工具的流式 function calling 循环；相对日期按规则换算；预算只按航班号与酒店 ID 取价，模型无法编造价格；附离线规则编排对照。[在线体验](https://travel-plan-agent.zzyn125.workers.dev)（Cloudflare Workers + GLM-4.7-Flash） |
 
 ## 📁 目录结构
 
@@ -53,7 +53,7 @@
 ├── docs/               # 任务说明书
 ├── resources/          # 相关资源
 └── submissions/        # 作品提交目录
-    └── zack-zou_travel-plan-agent/
+    └── zack-zou_biz-travel-plan-agent/
 ```
 
 作品提交规范见 [CONTRIBUTING.md](../../CONTRIBUTING.md)。

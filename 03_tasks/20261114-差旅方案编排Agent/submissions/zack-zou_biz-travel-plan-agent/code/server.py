@@ -45,6 +45,9 @@ class Handler(SimpleHTTPRequestHandler):
                 "thinkingDefault": self.server.config.thinking,
                 "hasApiKey": bool(self.server.config.api_key),
                 "model": self.server.config.model,
+                # 页面据此显示当前模型；简称取型号前缀，如 openPangu-2.0-Flash → openPangu
+                "modelLabel": self.server.config.model,
+                "modelShort": self.server.config.model.split("-")[0],
             })
         else:
             super().do_GET()
