@@ -6,6 +6,9 @@
  * 要么由本文件顶部的模型常量按公式算出（交通耗时、车费），并在结果里附带公式与来源 ID。
  * 模型只负责理解需求、调整参数和讲解，不产生任何数字。
  */
+import { ROUTE_SOURCE, centerKey } from "./amap.ts";
+import { ESTIMATE_SOURCE } from "./origins.ts";
+import type { RouteLeg, RouteMode } from "./amap.ts";
 import type {
 	City,
 	HotelRow,
@@ -91,14 +94,20 @@ export function money(v: number, currency: string): string {
 	return `${fmtG(v)} ${CURRENCY_UNIT[currency] ?? currency}`;
 }
 
-class Place {
+export class Place {
 	constructor(
 		readonly name: string,
 		readonly lat: number,
 		readonly lng: number,
 		readonly kind = "place", // place / hub / hotel / poi / restaurant
 		readonly ref: string | null = null,
+		/** 路程矩阵中的地点键（仅内部使用，不写入输出）；默认同 ref */
+		private readonly routeKey: string | null = null,
 	) {}
+
+	get key(): string | null {
+		return this.routeKey ?? this.ref;
+	}
 
 	toDict() {
 		return { name: this.name, lat: this.lat, lng: this.lng, kind: this.kind, ref: this.ref };
@@ -248,7 +257,7 @@ export type DayPlan = {
 };
 
 type HotelPick = HotelRow & { missing: Array<string> };
-type Hub = { name: string; lat: number; lng: number; kind: string };
+type Hub = { id?: string; name: string; lat: number; lng: number; kind: string };
 
 export type CostLine = {
 	category: string;
@@ -358,36 +367,61 @@ export class Planner {
 	}
 
 	// ================================================================ 交通
+	/** 两地之间的真实路程（高德距离矩阵，仅国内城市）；没有数据时返回 undefined，回退到估算。 */
+	private realLeg(mode: RouteMode, a: Place, b: Place): RouteLeg | undefined {
+		if (!a.key || !b.key || a.key === b.key) {
+			return undefined;
+		}
+		return this.repo.routeLeg(this.city.id, mode, a.key, b.key);
+	}
+
 	leg(a: Place, b: Place, depart: number): TravelItem {
-		const km = haversineKm(a, b) * DETOUR;
-		const distM = pyRound(km * 1000);
+		const estimateKm = haversineKm(a, b) * DETOUR;
+		const walkReal = this.realLeg("walk", a, b);
+		const driveReal = this.realLeg("drive", a, b);
+		const walkKm = walkReal ? walkReal.distance_m / 1000 : estimateKm;
+		const driveKm = driveReal ? driveReal.distance_m / 1000 : estimateKm;
 		const n = groupSize(this.req);
 		const walkKmh = this.slow ? SLOW_WALK_KMH : WALK_KMH;
 		let mode: TravelItem["mode"] = "walk";
-		if (distM > WALK_MAX_M[this.walkProfile]) {
+		// 按步行路程判断是否改乘交通工具
+		if (pyRound(walkKm * 1000) > WALK_MAX_M[this.walkProfile]) {
 			mode =
 				this.req.transport === "drive" ? "drive" : this.req.transport === "taxi" ? "taxi" : "metro";
 			if (mode === "metro" && this.slow) {
 				mode = "taxi"; // 行动不便：地铁换乘步行多，改打车
 			}
 		}
+		const real = mode === "walk" ? walkReal : driveReal;
+		const km = mode === "walk" ? walkKm : driveKm;
+		const distM = pyRound(km * 1000);
+		const realMin = real ? real.duration_s / 60 : 0;
+		// 公式里注明路程来自高德，便于核对
+		const via = real ? `高德${mode === "walk" ? "步行" : "驾车"}路程 ` : "";
+		if (real) {
+			this.sources.add(ROUTE_SOURCE);
+		}
 		let cost = 0;
 		let formula: string;
 		let walkM = 0;
 		let minutes: number;
 		if (mode === "walk") {
-			minutes = Math.max(1, pyRound((km / walkKmh) * 60));
+			// 高德按常规步速计时；行动不便者按步速比例放宽
+			minutes = Math.max(1, pyRound(real ? realMin * (WALK_KMH / walkKmh) : (km / walkKmh) * 60));
 			walkM = distM;
-			formula = `${fixed1(km)} km ÷ ${fmtG(walkKmh)} km/h`;
+			formula = real
+				? `${via}${fixed1(km)} km，约 ${pyRound(realMin)} 分钟` +
+					(this.slow ? `（按慢行步速放宽为 ${minutes} 分钟）` : "")
+				: `${fixed1(km)} km ÷ ${fmtG(walkKmh)} km/h`;
 		} else if (mode === "taxi") {
-			minutes = pyRound((km / TAXI_KMH) * 60 + TAXI_WAIT_MIN);
+			minutes = pyRound(real ? realMin + TAXI_WAIT_MIN : (km / TAXI_KMH) * 60 + TAXI_WAIT_MIN);
 			const c = this.city;
 			let fare = c.taxi_base_fare + Math.max(0, km - c.taxi_base_km) * c.taxi_per_km;
 			fare = this.currency === "JPY" ? pyRoundTens(fare) : pyRound1(fare);
 			const cars = Math.ceil(n / TAXI_SEATS);
 			cost = fare * cars;
 			formula =
-				`起步 ${fmtG(c.taxi_base_fare)}（${fmtG(c.taxi_base_km)} km）+ ${fixed1(Math.max(0, km - c.taxi_base_km))} km` +
+				`${via ? `${via}${fixed1(km)} km：` : ""}起步 ${fmtG(c.taxi_base_fare)}（${fmtG(c.taxi_base_km)} km）+ ${fixed1(Math.max(0, km - c.taxi_base_km))} km` +
 				` × ${fmtG(c.taxi_per_km)} ≈ ${money(fare, this.currency)} × ${cars} 辆`;
 			this.sources.add(c.taxi_source);
 		} else if (mode === "metro") {
@@ -395,11 +429,13 @@ export class Planner {
 			const fare = this.metroFare(km);
 			cost = fare * n;
 			walkM = METRO_ACCESS_WALK_M;
-			formula = `${fixed1(km)} km 计程票价 ${money(fare, this.currency)} × ${n} 人`;
+			formula = `${via}${fixed1(km)} km 计程票价 ${money(fare, this.currency)} × ${n} 人`;
 			this.sources.add(this.city.metro_source);
 		} else {
-			minutes = pyRound((km / DRIVE_KMH) * 60 + PARK_MIN);
-			formula = `${fixed1(km)} km ÷ ${DRIVE_KMH} km/h + 停车 ${PARK_MIN} 分钟；停车费以现场为准`;
+			minutes = pyRound(real ? realMin + PARK_MIN : (km / DRIVE_KMH) * 60 + PARK_MIN);
+			formula = real
+				? `${via}${fixed1(km)} km，约 ${pyRound(realMin)} 分钟 + 停车 ${PARK_MIN} 分钟；停车费以现场为准`
+				: `${fixed1(km)} km ÷ ${DRIVE_KMH} km/h + 停车 ${PARK_MIN} 分钟；停车费以现场为准`;
 		}
 		return {
 			type: "travel",
@@ -701,7 +737,7 @@ export class Planner {
 			if (visited.has(poi.id)) {
 				continue;
 			}
-			const leg = this.leg(here, new Place(poi.name, poi.lat, poi.lng), t);
+			const leg = this.leg(here, new Place(poi.name, poi.lat, poi.lng, "place", null, poi.id), t);
 			const arrive = toMin(leg.arrive);
 			if (arrive > toMin(poi.last_entry)) {
 				continue;
@@ -730,7 +766,7 @@ export class Planner {
 				e = toMin(poi.close_time);
 				shortened = true;
 			}
-			const home = this.leg(new Place(poi.name, poi.lat, poi.lng), end, e);
+			const home = this.leg(new Place(poi.name, poi.lat, poi.lng, "place", null, poi.id), end, e);
 			if (e + home.minutes > deadline) {
 				continue;
 			}
@@ -880,7 +916,8 @@ export class Planner {
 		let bestVal = 1e9;
 		for (const r of this.repo.restaurants(this.city.id)) {
 			const km = haversineKm(here, r);
-			const arrive = t + this.leg(here, new Place(r.name, r.lat, r.lng), t).minutes;
+			const arrive =
+				t + this.leg(here, new Place(r.name, r.lat, r.lng, "place", null, r.id), t).minutes;
 			if (!(toMin(r.open_time) <= arrive && arrive + MEAL_MIN <= toMin(r.close_time))) {
 				continue;
 			}
@@ -997,7 +1034,18 @@ export class Planner {
 		if (!this.req.origin) {
 			return [null, false];
 		}
-		const routes = this.repo.routes(this.req.origin, this.city.id);
+		let routes = this.repo.routes(this.req.origin, this.city.id);
+		// 仅 Cloudflare 版：数据库没有收录班次时按距离估算（复现评测时不估算，与 Python 版一致）
+		const estimated = routes.length
+			? undefined
+			: this.repo.estimatedRoute(this.req.origin, this.city.id);
+		if (estimated) {
+			routes = [estimated];
+			this.notes.push(
+				`数据库未收录 ${this.req.origin_name ?? ""}→${this.city.name} 的班次，已按约 ${estimated.distance_km ?? 0} km 的距离估算` +
+					`${estimated.mode}约 ${estimated.duration_min} 分钟、每小时一班；实际车次与票价请以 12306 / 航司为准`,
+			);
+		}
 		if (!routes.length) {
 			this.warnings.push(
 				`数据库中没有 ${this.req.origin_name ?? ""}→${this.city.name} 的城际班次，按已在当地规划`,
@@ -1051,7 +1099,10 @@ export class Planner {
 			tz_shift_min: shift,
 			cost: total,
 			currency: route.currency,
-			formula: `${parts.join(" + ")} = ${money(total, route.currency)}`,
+			// 估算班次不编造票价
+			formula: route.estimated
+				? `估算班次：直线约 ${route.distance_km ?? 0} km，按估算规则约 ${route.duration_min} 分钟；票价未收录，请以 12306 / 航司为准`
+				: `${parts.join(" + ")} = ${money(total, route.currency)}`,
 			source: route.source,
 			path: [
 				[frm.lat, frm.lng],
@@ -1105,6 +1156,8 @@ export class Planner {
 			this.city.lat,
 			this.city.lng,
 			"place",
+			null,
+			centerKey(this.city.id),
 		);
 		const home = hotel ? new Place(hotel.name, hotel.lat, hotel.lng, "hotel", hotel.id) : center;
 
@@ -1140,7 +1193,7 @@ export class Planner {
 				go = this.intercityLeg(route, d, dep, false);
 				pre.push(go);
 				const hub = route.to_hub;
-				start = new Place(hub.name, hub.lat, hub.lng, "hub");
+				start = new Place(hub.name, hub.lat, hub.lng, "hub", null, hub.id);
 				startT = toMin(go.arrive) + (HUB_EXIT_MIN[hub.kind] ?? 0);
 			}
 			const leave = i === days - 1 && req.depart_at !== null;
@@ -1148,7 +1201,14 @@ export class Planner {
 			let hubPlace: Place | null = null;
 			if (leave) {
 				leaveHub = this.cityHub(req.depart_kind);
-				hubPlace = new Place(leaveHub.name, leaveHub.lat, leaveHub.lng, "hub");
+				hubPlace = new Place(
+					leaveHub.name,
+					leaveHub.lat,
+					leaveHub.lng,
+					"hub",
+					null,
+					leaveHub.id ?? null,
+				);
 				if (req.hotel_by && hotel) {
 					end = home;
 					deadline = toMin(req.hotel_by);
@@ -1162,7 +1222,7 @@ export class Planner {
 				const dep = lastDeparture(route.back_departures, latest);
 				if (dep) {
 					back = this.intercityLeg(route, d, dep, true);
-					end = new Place(hub.name, hub.lat, hub.lng, "hub");
+					end = new Place(hub.name, hub.lat, hub.lng, "hub", null, hub.id);
 					deadline = toMin(dep) - (HUB_CHECKIN_MIN[hub.kind] ?? 0);
 					post.push(back);
 				} else {
@@ -1488,7 +1548,8 @@ export class Planner {
 						currency: x.currency,
 						formula: x.formula,
 					});
-				} else if (x.type === "intercity") {
+				} else if (x.type === "intercity" && x.source !== ESTIMATE_SOURCE) {
+					// 估算班次没有票价，不计入费用（避免显示为 0 元）
 					lines.push({
 						category: "城际交通",
 						label: `${x.mode} ${x.from} → ${x.to}`,

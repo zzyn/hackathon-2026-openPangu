@@ -275,6 +275,8 @@ export interface Meta {
   paces: Record<Pace, string>;
   transports: Record<Transport, string>;
   weatherRange: [string, string];
+  /** 扩充的全国出发地（Cloudflare 版，高德行政区域查询）；旧版后端没有这个字段 */
+  originCities?: { id: string; name: string; province: string }[];
 }
 
 export type StreamEvent =

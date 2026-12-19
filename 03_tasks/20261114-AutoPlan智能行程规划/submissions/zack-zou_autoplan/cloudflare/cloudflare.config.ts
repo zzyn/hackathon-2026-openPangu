@@ -1,4 +1,4 @@
-import { bindings, defineConfig } from "cf/config";
+import { bindings, defineConfig, triggers } from "cf/config";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
 export default defineConfig({
@@ -30,6 +30,11 @@ export default defineConfig({
 				namespace: "1003",
 				simple: { limit: 3, period: 60 },
 			}),
+			// 高德 Web 服务 Key 与数字签名私钥：用 `cf workers secrets update` 存入，值不出现在代码与仓库中
+			AMAP_KEY: bindings.secret(),
+			AMAP_SECRET: bindings.secret(),
 		},
+		// 每 15 分钟分批刷新高德路程矩阵（缺失或超过一个月的才调用接口，平时基本不发请求）
+		triggers: [triggers.scheduled({ schedule: "*/15 * * * *" })],
 	},
 });

@@ -5,6 +5,10 @@
  * 因此每次请求先用 loadDataset() 把这几张小表（共约 800 行）一次读入内存，再由 Repo 提供
  * 与 Python 版相同的查询（排序与 SQL 的 ORDER BY 一致）。规划历史 plans 表直接读写 D1。
  */
+import { routeKey } from "./amap.ts";
+import type { RouteLeg, RouteMode, RouteTable } from "./amap.ts";
+import { estimateRoute } from "./origins.ts";
+import type { OriginCity } from "./origins.ts";
 import { compareText } from "./util.ts";
 
 // ---------------------------------------------------------------- 表行（与 schema.sql 一一对应）
@@ -169,6 +173,8 @@ export type Dataset = {
 	weather: Array<WeatherRow>;
 	intercity_routes: Array<RouteRow>;
 	intercity_departures: Array<DepartureRow>;
+	/** 全国地级行政区（可选出发地，高德行政区域查询，仅 Cloudflare 版） */
+	origin_cities?: Array<OriginCity>;
 };
 
 export const SEED_TABLES = [
@@ -238,6 +244,9 @@ export type Route = {
 	source: string;
 	go_departures: Array<string>;
 	back_departures: Array<string>;
+	/** 估算线路（数据库没有收录班次时按距离估算，仅 Cloudflare 版） */
+	estimated?: boolean;
+	distance_km?: number;
 };
 
 function parseJsonArray<T>(text: string, guard: (v: unknown) => v is T): Array<T> {
@@ -285,10 +294,11 @@ export class Repo {
 
 	/**
 	 * @param options.weatherFrom 只把该日期及以后的天气计入可用范围（线上为今天：数据库里还保留着过去日期的样例行）
+	 * @param options.extendOrigins 允许全国城市作为出发地，并为未收录班次的线路估算城际交通（复现评测时关闭）
 	 */
 	constructor(
 		readonly data: Dataset,
-		private readonly options: { weatherFrom?: string } = {},
+		private readonly options: { weatherFrom?: string; extendOrigins?: boolean } = {},
 	) {
 		this.citiesByRow = data.cities.map(decodeCity);
 		this.citiesSorted = this.citiesByRow.toSorted(
@@ -315,6 +325,22 @@ export class Repo {
 				list.toSorted((a, b) => b.rating - a.rating || compareText(a.id, b.id)),
 			);
 		}
+	}
+
+	// ---------------------------------------------------------------- 路程矩阵（高德，仅 Cloudflare 版）
+	private readonly routeTables = new Map<string, RouteTable>();
+
+	/** 挂上某城市的真实路程矩阵；未挂载的城市（以及复现评测时）回退到估算。 */
+	attachRoutes(cityId: string, table: RouteTable): void {
+		this.routeTables.set(cityId, table);
+	}
+
+	hasRoutes(cityId: string): boolean {
+		return this.routeTables.has(cityId);
+	}
+
+	routeLeg(cityId: string, mode: RouteMode, from: string, to: string): RouteLeg | undefined {
+		return this.routeTables.get(cityId)?.get(routeKey(mode, from, to));
 	}
 
 	// ---------------------------------------------------------------- 城市
@@ -377,6 +403,40 @@ export class Repo {
 
 	// ---------------------------------------------------------------- 城际交通
 	/** a→b 的城际线路（双向存储：库中 b→a 的线路以 inbound/outbound 互换的方式返回）。 */
+	// ---------------------------------------------------------------- 扩充的出发地（仅 Cloudflare 版）
+	/** 按 id、简称或全称查找全国城市；与数据库城市同名时以数据库为准（返回 undefined）。 */
+	originCity(key: string): OriginCity | undefined {
+		if (!this.options.extendOrigins || this.city(key)) {
+			return undefined;
+		}
+		return this.data.origin_cities?.find(
+			(o) => o.id === key || o.name === key || o.full_name === key,
+		);
+	}
+
+	/** 可选出发地（不含数据库已有的城市），按省份、行政区划代码排序。 */
+	originCities(): Array<OriginCity> {
+		if (!this.options.extendOrigins) {
+			return [];
+		}
+		const known = new Set(this.citiesByRow.map((c) => c.name));
+		return (this.data.origin_cities ?? [])
+			.filter((o) => !known.has(o.name))
+			.toSorted((a, b) => compareText(a.adcode, b.adcode));
+	}
+
+	/** 数据库没有收录班次时的估算线路；未开启扩充或出发地未知时返回 undefined。 */
+	estimatedRoute(originKey: string, cityId: string): Route | undefined {
+		if (!this.options.extendOrigins) {
+			return undefined;
+		}
+		const city = this.city(cityId);
+		const origin = this.city(originKey) ?? this.originCity(originKey);
+		return city && origin && origin.id !== city.id
+			? estimateRoute(origin, city, this.hubs(city.id))
+			: undefined;
+	}
+
 	routes(a: string, b: string): Array<Route> {
 		const rows = this.data.intercity_routes
 			.filter(
@@ -434,7 +494,7 @@ function isPeriod(p: string): p is "morning" | "midday" | "afternoon" {
 /** 一次往返读出全部种子表（D1 batch），每次请求调用一次。 */
 export async function loadDataset(db: D1Database): Promise<Dataset> {
 	const results = await db.batch(
-		SEED_TABLES.map((t) => db.prepare(`SELECT * FROM ${t} ORDER BY rowid`)),
+		[...SEED_TABLES, "origin_cities"].map((t) => db.prepare(`SELECT * FROM ${t} ORDER BY rowid`)),
 	);
 	const rows = (i: number) => results[i]?.results ?? [];
 	return {
@@ -451,6 +511,7 @@ export async function loadDataset(db: D1Database): Promise<Dataset> {
 			.map(withoutNullFetchedAt),
 		intercity_routes: rows(8).filter(isRow<RouteRow>),
 		intercity_departures: rows(9).filter(isRow<DepartureRow>),
+		origin_cities: rows(10).filter(isRow<OriginCity>),
 	};
 }
 

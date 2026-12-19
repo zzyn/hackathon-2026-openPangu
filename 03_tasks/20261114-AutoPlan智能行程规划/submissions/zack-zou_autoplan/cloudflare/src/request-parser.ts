@@ -396,16 +396,17 @@ export function parseRequest(input: string, today: number, repo: Repo): TripRequ
 		.filter((c) => text.includes(c.name))
 		.map((c) => ({ pos: text.indexOf(c.name), c }))
 		.toSorted((a, b) => a.pos - b.pos);
-	let origin = undefined as (typeof cities)[number] | undefined;
+	// 出发地先在数据库城市中查找，再查扩充的全国城市（仅 Cloudflare 版开启）
+	const findOrigin = (name: string): { id: string; name: string } | undefined =>
+		cities.find((c) => c.name === name) ?? repo.originCity(name);
+	let origin: { id: string; name: string } | undefined;
 	let m = /从\s*(\S{2,3}?)\s*(?:出发)?\s*(?:去|到|飞|坐高铁去|前往)/.exec(text);
 	if (m) {
-		const name = m[1];
-		origin = cities.find((c) => c.name === name);
+		origin = findOrigin(m[1] ?? "");
 	} else {
 		m = /(\S{2,3}?)\s*出发/.exec(text);
 		if (m) {
-			const name = m[1];
-			origin = cities.find((c) => c.name === name);
+			origin = findOrigin(m[1] ?? "");
 		}
 	}
 	const plannable = hits
@@ -640,7 +641,8 @@ export function applyOverrides(
 				break;
 			}
 			case "origin": {
-				const city = pyBool(value) ? repo.city(pyStr(value)) : undefined;
+				const key = pyStr(value);
+				const city = pyBool(value) ? (repo.city(key) ?? repo.originCity(key)) : undefined;
 				req.origin = city ? city.id : null;
 				req.origin_name = city ? city.name : null;
 				break;

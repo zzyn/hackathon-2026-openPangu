@@ -2,6 +2,8 @@
 import { env } from "cloudflare:workers";
 import schemaAndSeed from "../migrations/0001_schema_and_seed.sql?raw";
 import liveWeather from "../migrations/0002_live_weather.sql?raw";
+import amapRoutes from "../migrations/0003_amap_routes.sql?raw";
+import originCities from "../migrations/0004_origin_cities.sql?raw";
 
 let applied = false;
 
@@ -9,7 +11,7 @@ export async function applyMigrations(): Promise<void> {
 	if (applied) {
 		return;
 	}
-	for (const migration of [schemaAndSeed, liveWeather]) {
+	for (const migration of [schemaAndSeed, liveWeather, amapRoutes, originCities]) {
 		const statements = migration
 			.split(/;\s*\n/)
 			.map((s) => s.replaceAll(/^--.*$/gm, "").trim())

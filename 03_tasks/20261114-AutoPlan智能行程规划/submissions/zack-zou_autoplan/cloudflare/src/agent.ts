@@ -98,7 +98,35 @@ export type PlanOptions = {
 	today: number;
 	uiOverrides?: Record<string, unknown>;
 	save?: PlanSaver;
+	/** 规划某城市之前的异步准备（线上为加载该城市的高德路程矩阵）；规划器本身保持同步 */
+	prepareCity?: (cityId: string) => Promise<void>;
 };
+
+/** plan_itinerary 可能用到的城市：页面确认的城市、模型 overrides 中的城市、解析出的城市。 */
+async function prepareForPlan(
+	session: Session,
+	args: unknown,
+	options: PlanOptions,
+): Promise<void> {
+	if (!options.prepareCity) {
+		return;
+	}
+	const names = [
+		prop(options.uiOverrides, "city"),
+		prop(prop(args, "overrides"), "city"),
+		session.request?.city,
+	];
+	const ids = new Set<string>();
+	for (const name of names) {
+		const city = typeof name === "string" && name ? session.repo.city(name.trim()) : undefined;
+		if (city) {
+			ids.add(city.id);
+		}
+	}
+	for (const id of ids) {
+		await options.prepareCity(id);
+	}
+}
 
 // ---------------------------------------------------------------- 提示词
 
@@ -228,6 +256,9 @@ export async function* planStream(
 			});
 			for (const call of toolCalls) {
 				yield { type: "tool_call", name: call.name, arguments: call.arguments };
+				if (call.name === "plan_itinerary") {
+					await prepareForPlan(session, call.arguments, options);
+				}
 				const result = session.run(call.name, call.arguments);
 				yield { type: "tool_result", name: call.name, result };
 				messages.push({ role: "tool", tool_call_id: call.id, content: toolResultText(result) });
@@ -358,6 +389,7 @@ export async function* planOffline(input: string, options: PlanOptions): AsyncGe
 	if ((typeof days === "number" ? days : 1) > 1 || originName) {
 		step("search_hotels", { city });
 	}
+	await prepareForPlan(session, {}, options);
 	const result = step("plan_itinerary", {});
 	yield* flush();
 	const error = prop(result, "error");

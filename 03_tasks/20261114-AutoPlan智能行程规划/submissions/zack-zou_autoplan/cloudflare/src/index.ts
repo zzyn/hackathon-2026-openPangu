@@ -31,6 +31,8 @@ import {
 } from "./request-parser.ts";
 import { TOOL_SCHEMAS } from "./tools.ts";
 import { refreshWeather } from "./weather.ts";
+import { loadRoutes, refreshRoutes, routeCities } from "./amap.ts";
+import { refreshOrigins } from "./origins.ts";
 import { asString, errorMessage, isoDate, parseIsoDate, prop, todayInChina } from "./util.ts";
 
 const MAX_BODY = 8192;
@@ -63,7 +65,30 @@ async function openRepo(todayOverride?: unknown): Promise<{ repo: Repo; today: n
 	const realToday = todayInChina();
 	const today = parseIsoDate(asString(todayOverride) ?? "") ?? realToday;
 	const data = await refreshWeather(env.DB, await loadDataset(env.DB), isoDate(realToday));
-	return { repo: new Repo(data, { weatherFrom: isoDate(today) }), today };
+	// 复现评测（固定了 today）时不扩充出发地、不估算城际交通，结果与 Python 版一致
+	const reproducible = parseIsoDate(asString(todayOverride) ?? "") !== undefined;
+	return {
+		repo: new Repo(data, { weatherFrom: isoDate(today), extendOrigins: !reproducible }),
+		today,
+	};
+}
+
+/**
+ * 规划前按城市加载高德路程矩阵。复现评测（请求固定了 today）时不加载，只用估算，结果与 Python 版一致。
+ */
+function routePreparer(
+	repo: Repo,
+	reproducible: boolean,
+): ((cityId: string) => Promise<void>) | undefined {
+	if (reproducible) {
+		return undefined;
+	}
+	const cities = new Set(routeCities(repo.data));
+	return async (cityId) => {
+		if (cities.has(cityId) && !repo.hasRoutes(cityId)) {
+			repo.attachRoutes(cityId, await loadRoutes(env.DB, cityId));
+		}
+	};
 }
 
 export default {
@@ -87,6 +112,26 @@ export default {
 			}
 			throw error;
 		}
+	},
+
+	/** 定时任务：分批刷新高德路程矩阵（每次最多 40 次调用，缺失或超过一个月的才抓取）。 */
+	async scheduled(): Promise<void> {
+		if (!env.AMAP_KEY || !env.AMAP_SECRET) {
+			console.warn("未配置 AMAP_KEY / AMAP_SECRET，跳过高德数据刷新");
+			return;
+		}
+		const cred = { key: env.AMAP_KEY, secret: env.AMAP_SECRET };
+		// 两项刷新互不影响：一项失败时另一项照常进行
+		try {
+			const count = await refreshOrigins(env.DB, cred);
+			if (count) {
+				console.log(`全国出发地列表已刷新：${count} 个城市`);
+			}
+		} catch (error) {
+			console.warn(`全国出发地列表刷新失败：${errorMessage(error)}`);
+		}
+		const report = await refreshRoutes(env.DB, await loadDataset(env.DB), cred);
+		console.log(`高德路程矩阵刷新：${JSON.stringify(report)}`);
 	},
 } satisfies ExportedHandler;
 
@@ -114,6 +159,10 @@ async function handleGet(path: string, url: URL): Promise<Response> {
 			paces: PACE_LABELS,
 			transports: TRANSPORT_LABELS,
 			weatherRange: repo.weatherRange(),
+			// 扩充的全国出发地（仅 Cloudflare 版），前端按省份分组显示
+			originCities: repo
+				.originCities()
+				.map((o) => ({ id: o.id, name: o.name, province: o.province })),
 		});
 	}
 	if (path === "/api/plans") {
@@ -186,6 +235,7 @@ async function handlePost(path: string, request: Request): Promise<Response> {
 		today,
 		uiOverrides,
 		save: (record: Parameters<typeof savePlan>[1]) => savePlan(env.DB, record),
+		prepareCity: routePreparer(repo, prop(body, "today") !== undefined),
 	};
 	const events =
 		prop(body, "offline") === true

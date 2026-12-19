@@ -234,6 +234,21 @@ export function RequestForm(p: Props) {
                     {c.name}
                   </option>
                 ))}
+              {/* 扩充的全国城市按省份分组；这些城市的城际交通为估算班次 */}
+              {Object.entries(
+                (meta?.originCities ?? []).reduce<Record<string, { id: string; name: string }[]>>((groups, c) => {
+                  (groups[c.province] ??= []).push(c);
+                  return groups;
+                }, {}),
+              ).map(([province, list]) => (
+                <optgroup key={province} label={`${province}（城际为估算班次）`}>
+                  {list.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
             </select>
           </Field>
           <Field label="日期" dirty={dirty.has("date")} hint={meta ? `天气数据 ${meta.weatherRange[0].slice(5)}~${meta.weatherRange[1].slice(5)}` : undefined}>

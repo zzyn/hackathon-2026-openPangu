@@ -433,12 +433,33 @@ export class Session {
 	}
 
 	private getIntercity(origin: unknown, city: unknown): ToolResult {
-		const a = this.cityOf(origin);
+		// 出发地可以是扩充的全国城市（仅 Cloudflare 版）
+		const a = this.repo.originCity(pyStr(origin).trim()) ?? this.cityOf(origin);
 		const b = this.cityOf(city);
+		const stored = this.repo.routes(a.id, b.id);
+		const estimated = stored.length ? undefined : this.repo.estimatedRoute(a.id, b.id);
+		if (estimated) {
+			return {
+				origin: a.name,
+				city: b.name,
+				estimated: true,
+				note: "数据库未收录这两地之间的班次，以下为按距离估算的时长（每小时一班），不代表真实车次；票价未收录，请以 12306 / 航司为准",
+				routes: [
+					{
+						mode: estimated.mode,
+						from: estimated.from_hub.name,
+						to: estimated.to_hub.name,
+						distance_km: estimated.distance_km,
+						duration_min: estimated.duration_min,
+						source: estimated.source,
+					},
+				],
+			};
+		}
 		return {
 			origin: a.name,
 			city: b.name,
-			routes: this.repo.routes(a.id, b.id).map((r) => ({
+			routes: stored.map((r) => ({
 				mode: r.mode,
 				from: r.from_hub.name,
 				to: r.to_hub.name,

@@ -279,7 +279,7 @@ describe("接口（本地 D1 + 假 Open-Meteo）", () => {
 			await exports.default.fetch("https://example.com/api/db/stats")
 		).json();
 		expect(prop(prop(stats, "stats"), "pois")).toBe(46);
-		expect(prop(prop(stats, "stats"), "sources")).toBe(52); // 51 条种子来源 + Open-Meteo
+		expect(prop(prop(stats, "stats"), "sources")).toBe(55); // 51 条种子来源 + Open-Meteo + 高德距离测量 + 高德行政区划 + 城际估算规则
 		const table: unknown = await (
 			await exports.default.fetch("https://example.com/api/db/table/sources?limit=5")
 		).json();
