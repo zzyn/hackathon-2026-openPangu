@@ -63,15 +63,21 @@ zack-zou_smart-ticket-triage/
 │   ├── tasks.md           # 任务列表
 │   └── issues.md          # 当前问题
 ├── reports/               # 评测报告（`cli.py --batch --save` 生成，按时间戳命名）
-└── code/
-    ├── server.py          # Web 服务：/api/meta、/api/triage、/api/triage/stream（SSE）
-    ├── cli.py             # 命令行入口：单条分诊 / 批量评测
-    ├── triage.py          # 分诊核心逻辑（提示词、模型调用、校验）
-    ├── static/index.html  # 前端页面（结果卡片、五部门队列、分诊历史）
-    ├── tests/test_triage.py  # 离线单元测试
-    ├── pyproject.toml     # uv 项目配置（Python >= 3.12，无第三方依赖）
-    ├── uv.lock            # uv 锁文件
-    └── .python-version    # 指定 Python 3.12
+├── code/
+│   ├── server.py          # Web 服务：/api/meta、/api/triage、/api/triage/stream（SSE）
+│   ├── cli.py             # 命令行入口：单条分诊 / 批量评测
+│   ├── triage.py          # 分诊核心逻辑（提示词、模型调用、校验）
+│   ├── static/index.html  # 前端页面（结果卡片、五部门队列、分诊历史），Cloudflare 版共用
+│   ├── tests/test_triage.py  # 离线单元测试
+│   ├── pyproject.toml     # uv 项目配置（Python >= 3.12，无第三方依赖）
+│   ├── uv.lock            # uv 锁文件
+│   └── .python-version    # 指定 Python 3.12
+└── cloudflare/            # Cloudflare Workers 部署版（见「☁️ Cloudflare 部署」）
+    ├── src/triage.ts      # 分诊核心逻辑，按 triage.py 逐条移植
+    ├── src/index.ts       # Worker 入口：同样的 3 个接口，模型换成 Workers AI
+    ├── test/index.test.ts # 离线单元测试（与 test_triage.py 对应，不调用模型）
+    ├── cloudflare.config.ts  # Worker 名称、Workers AI / 限流绑定、模型配置
+    └── vite.config.ts     # 构建配置，静态页面直接取自 ../code/static
 ```
 
 ## 🚀 运行指南
@@ -122,6 +128,33 @@ uv run cli.py --batch --repeat 3 --save        # 同时把报告保存到 report
 cd code
 uv run python -m unittest discover tests
 ```
+
+## ☁️ Cloudflare 部署
+
+`cloudflare/` 是部署到 Cloudflare Workers 免费版的版本，在线地址：https://smart-ticket-triage.zzyn125.workers.dev
+
+- **模型**：Workers 免费版用不了 openPangu，这里换成 Workers AI 的 `@cf/zai-org/glm-4.7-flash`。它在免费版可用、单价最低，并且用中文思考，页面上的思维链可以直接阅读。不需要另配 API Key。
+- **接口与页面不变**：`/api/meta`、`/api/triage`、`/api/triage/stream` 的请求和返回格式与 Python 版一致，页面直接复用 `code/static/index.html`。页面显示的模型名来自 `/api/meta`，所以 Python 版仍显示 openPangu。
+- **规则不变**：提示词、同义词映射、`reason` 截断和重试策略都从 `triage.py` 逐条移植。
+- **额度保护**：Workers AI 免费版每天 10,000 Neurons，按一次分诊的 token 用量估算，每天约可免费调用 300 次。额度用完后接口返回「今日免费模型额度已用完」，不会产生费用。另外，每个 IP 每分钟限 10 次请求（Cloudflare 的限流按机房近似计数，短时间突发可能放过少量请求）。
+
+**环境**：Node.js ≥ 22.19 和 Cloudflare 的 [`cf` 命令行工具](https://developers.cloudflare.com/cf/get-started/)。
+
+```bash
+npm install --global cf     # 安装 cf
+cf auth login               # 登录 Cloudflare 账号（浏览器授权）
+
+cd cloudflare
+npm install
+npm test                    # 离线单元测试（22 个，不调用模型）
+npm run check               # 格式、lint、类型检查
+cf dev                      # 本地运行 http://localhost:8787（会调用远程 Workers AI，消耗当日额度）
+cf deploy                   # 部署到 <worker 名>.<账号子域>.workers.dev
+```
+
+换模型只需修改 `cloudflare.config.ts` 里的 `MODEL`、`MODEL_LABEL`、`MODEL_SHORT` 三项。可以用 `cf ai models list` 查看模型，但部分模型（如 DeepSeek V4.1 Flash、GLM-5.3）仅对 Workers 付费版开放。
+
+**实测**（2026-12-19，GLM-4.7-Flash，思考模式开启，每条 1 次）：「🧪 测试结果」中的 10 条用例命中 9 条。两条活动指定用例都正确，单次 4~18 秒。唯一未命中的是「显示器一直闪屏」：部门正确，紧急度判为「高」，期望是「一般」，与 openPangu 评测中出现过的分歧相同。所有输出都恰好 3 个字段，`reason` 不超过 20 字。
 
 ## 🧪 测试结果
 

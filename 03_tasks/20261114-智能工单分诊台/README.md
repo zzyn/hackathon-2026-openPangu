@@ -43,7 +43,7 @@
 
 | 作品 | 作者 | 简介 |
 |------|------|------|
-| [zack-zou_smart-ticket-triage](./submissions/zack-zou_smart-ticket-triage/README.md) | @Zack_Zou | 流式展示思维链；枚举规范化与同义词映射保证 3 字段输出；过载与超时自动重试；离线单元测试 44 个 |
+| [zack-zou_smart-ticket-triage](./submissions/zack-zou_smart-ticket-triage/README.md) | @Zack_Zou | 流式展示思维链；枚举规范化与同义词映射保证 3 字段输出；过载与超时自动重试；离线单元测试 44 个。[在线体验](https://smart-ticket-triage.zzyn125.workers.dev)（Cloudflare Workers + GLM-4.7-Flash） |
 
 ## 📁 目录结构
 
