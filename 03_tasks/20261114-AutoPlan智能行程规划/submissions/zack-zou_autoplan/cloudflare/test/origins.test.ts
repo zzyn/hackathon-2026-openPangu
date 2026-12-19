@@ -152,7 +152,9 @@ describe("出发地扩充（本地 D1）", () => {
 		expect(go?.from).toBe("武汉站");
 		expect(go?.formula).toContain("票价未收录");
 		expect(final.plan.cost.lines.some((l) => l.category === "城际交通")).toBe(false);
-		expect(final.plan.notes.some((n) => n.includes("已按约") && n.includes("估算"))).toBe(true);
+		const note = final.plan.notes.find((n) => n.includes("已按约"));
+		expect(note).toMatch(/的距离估算高铁约 \d+ 分钟/);
+		expect(note).not.toContain("（估算）");
 		expect(final.plan.title).toContain("武汉→杭州");
 		expect(final.audit.plan_checks?.ok).toBe(true);
 

@@ -1043,7 +1043,8 @@ export class Planner {
 			routes = [estimated];
 			this.notes.push(
 				`数据库未收录 ${this.req.origin_name ?? ""}→${this.city.name} 的班次，已按约 ${estimated.distance_km ?? 0} km 的距离估算` +
-					`${estimated.mode}约 ${estimated.duration_min} 分钟、每小时一班；实际车次与票价请以 12306 / 航司为准`,
+					// 方式名自带「（估算）」标注，句中已说明是估算，这里去掉避免重复
+					`${estimated.mode.replace("（估算）", "")}约 ${estimated.duration_min} 分钟、每小时一班；实际车次与票价请以 12306 / 航司为准`,
 			);
 		}
 		if (!routes.length) {
